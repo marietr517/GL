@@ -1,0 +1,19 @@
+// Description : 
+// Cast d'un objet parent en objet fille (après allocation correcte).
+//
+// Résultat : 
+// Affiche "Child method called!" sur le terminal.
+
+class Parent {}
+
+class Child extends Parent {
+    void afficher() {
+        println("Child method called!");
+    }
+}
+
+{
+    Parent objParent = new Child();
+    Child objChild = (Child)(objParent);
+    objChild.afficher();
+}

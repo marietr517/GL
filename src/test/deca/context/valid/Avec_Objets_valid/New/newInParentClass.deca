@@ -1,0 +1,16 @@
+// Description :
+//    Déclaration d'une instance avec `new` dans une classe parent.
+//
+// Résultats :
+//    ok
+//
+
+class Y {
+    X objetX = new X(); // Création d'une instance de X
+}
+
+class X extends Y {
+    protected int entier = -1;
+    float decimal = entier;
+    boolean actif = true;
+}

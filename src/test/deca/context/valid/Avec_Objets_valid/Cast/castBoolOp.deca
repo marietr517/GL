@@ -1,0 +1,10 @@
+// Description :
+//      Cast dans une condition
+//
+// Résultat :
+//      ok
+
+{
+    int x = 5;
+    boolean result = (boolean) (x > 3);
+}

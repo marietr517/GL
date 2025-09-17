@@ -1,0 +1,11 @@
+{
+    boolean b1=false;
+    boolean b2=false;
+
+    if(b1==b2){
+        println("true");
+
+    }else{
+        println("false");
+    }
+}

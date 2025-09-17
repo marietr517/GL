@@ -1,0 +1,15 @@
+//Description
+//  accès interdit à un champ protected 
+//Resultat ; 
+//  Error :14:7: On ne peut pas accéder à  l'attribut x dans main car il s'agit d'un attribut protected !
+class A{
+	protected int x;
+}
+class B extends A{}
+
+class C extends B{}
+
+{
+	B a=new C();
+	int y=a.x;
+}

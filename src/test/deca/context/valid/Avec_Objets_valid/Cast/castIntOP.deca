@@ -1,0 +1,10 @@
+// Description :
+//      Cast dans une expression arithmétique
+//
+// Résultat :
+//      ok
+
+{
+    int x = 5;
+    float result = (float) (x * 2);
+}

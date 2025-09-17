@@ -1,0 +1,10 @@
+//  Description
+//  Cast d'un float en float
+//
+//  Résultat : 
+//  ok
+
+{
+    float valeur = 1.0;
+    float resultat = (float)(valeur);
+}

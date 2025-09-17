@@ -1,0 +1,21 @@
+// Description : 
+// Cast entre float et int dans une méthode d'une classe enfant.
+//
+// Résultat : 
+// Affiche "Valeur entière : 15" sur le terminal.
+
+class Parent {
+    float valeur = 15.9;
+}
+
+class Enfant extends Parent {
+    void afficherEntier() {
+        int entier = (int)(valeur);
+        println("Valeur entière : " , entier);
+    }
+}
+
+{
+    Enfant obj = new Enfant();
+    obj.afficherEntier();
+}

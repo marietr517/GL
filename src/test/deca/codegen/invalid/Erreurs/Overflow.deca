@@ -1,0 +1,5 @@
+{
+    float a = 1.0e+20;
+    float result = a * a;
+    println (result);
+}

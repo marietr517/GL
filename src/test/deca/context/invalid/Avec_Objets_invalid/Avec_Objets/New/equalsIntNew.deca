@@ -1,0 +1,12 @@
+//Description
+//  class dans un int
+//Resultat : 
+//  Error :11:8: pas de compatibilité dans l'initialisation 
+
+class A {
+    int a;
+}
+
+{
+    int a = new A();
+}

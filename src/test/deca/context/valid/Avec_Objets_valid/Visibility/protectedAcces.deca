@@ -1,0 +1,58 @@
+// Description :
+//    Accès à un champ protégé et redéfinition de méthodes dans une hiérarchie de classes.
+//
+// Résultats :
+//    ok
+//
+
+class A {
+    protected float x;
+
+    float getX() {
+        return this.x; // Retourne la valeur du champ protégé
+    }
+
+    void setX(float n) {
+        this.x = n; // Modifie la valeur du champ protégé
+    }
+}
+
+class B extends A {}
+
+class C extends B {
+    void setX(float n) {
+        this.x = n + 1; // Modifie la valeur avec un ajustement supplémentaire
+    }
+}
+
+class D extends A {
+    void setX(float y) {
+        this.x = y; // Redéfinition directe dans une sous-classe
+    }
+}
+{
+    float xa;
+    float xb;
+    float xc;
+    float xd;
+    A a = new A();
+    B b = new B();
+    C c = new C();
+    D d = new D();
+
+    // Modifications et accès via A
+    a.setX(10.0);
+    xa= a.getX(); // 10.0
+
+    // Modifications et accès via B
+    b.setX(20.0);
+    xb = b.getX(); // 20.0
+
+    // Modifications et accès via C
+    c.setX(30.0);
+    xc = c.getX(); // 31.0 (30.0 + 1)
+
+    // Modifications et accès via D
+    d.setX(40.0);
+    xd = d.getX(); // 40.0
+}

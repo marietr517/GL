@@ -1,0 +1,45 @@
+// Description:
+//    Test mixte avec des comparaisons de floats et d'int utilisant > et >=.
+//
+// Résultats:
+//    true ou false selon les cas.
+
+{
+    int a = 3, b = 5;
+    float x = 2.5, y = 2.5, z = 7.3;
+
+    // Comparaison 1 : int > int
+    if (a > b) {
+        println("a > b : true");
+    } else {
+        println("a > b : false");
+    }
+
+    // Comparaison 2 : float >= float (égalité)
+    if (x >= y) {
+        println("x >= y : true");
+    } else {
+        println("x >= y : false");
+    }
+
+    // Comparaison 3 : float > int
+    if (z > a) {
+        println("z > a : true");
+    } else {
+        println("z > a : false");
+    }
+
+    // Comparaison 4 : int >= float
+    if (b >= x) {
+        println("b >= x : true");
+    } else {
+        println("b >= x : false");
+    }
+
+    // Comparaison 5 : int > float
+    if (a > z) {
+        println("a > z : true");
+    } else {
+        println("a > z : false");
+    }
+}

@@ -1,0 +1,12 @@
+class A {
+    void testAsm() asm("
+        LOAD #20, R0       ; Charger 20 dans R0
+        SUB #5, R0         ; Soustraire 5 de R0 (R0 devient 15)
+        LOAD R0, R1    ; Charger la valeur stockée à l'adresse 40(GB) dans R1
+        WINT          ; Afficher la valeur de R1 (15)
+    ");
+}
+{
+A a=new A();
+a.testAsm();
+}

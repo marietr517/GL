@@ -1,0 +1,19 @@
+{
+    // Cas 1 : Cast d'un entier positif
+    int a = 42;
+    int b = (int)(a);
+    int c = -42;
+    int d = (int)(c);
+    int e = 0;
+    int f = (int)(e);
+    println(b);
+
+    // Cas 2 : Cast d'un entier négatif
+    
+    println(d);
+
+    // Cas 3 : Cast de 0
+    
+    println(f);
+}
+

@@ -1,0 +1,15 @@
+// Description:
+//    Test de déclaration de booléen avec une comparaison.
+//
+// Résultats:
+//    false
+
+{
+    int x = 34, y = 245;
+
+    if (x > y) {
+        println("true");
+    } else {
+        println("false");
+    }
+}

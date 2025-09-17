@@ -1,0 +1,17 @@
+// Description : 
+// Champ float avec calcul dans une méthode.
+//
+// Résultat : 
+// Affiche "Surface : 78.5" sur le terminal.
+
+class Cercle {
+    float rayon = 5.0;
+    void surface() {
+        println("Surface : " , (3.14 * rayon * rayon));
+    }
+}
+
+{
+    Cercle obj = new Cercle();
+    obj.surface();
+}

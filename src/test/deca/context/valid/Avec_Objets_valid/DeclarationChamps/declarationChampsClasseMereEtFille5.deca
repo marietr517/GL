@@ -1,0 +1,13 @@
+//   Description :
+//    Déclaration de champs portant le même nom entre une classe mère et une classe fille.
+//
+// Résultats :
+//    Compilation réussie.
+
+class A {
+    boolean bool;
+}
+
+class B extends A {
+    boolean bool ; // Champ redéfini dans la classe fille
+}

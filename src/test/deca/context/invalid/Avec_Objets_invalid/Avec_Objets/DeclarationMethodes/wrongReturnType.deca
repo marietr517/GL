@@ -1,0 +1,11 @@
+//Description
+//  Unknown return Type
+//resultat : 
+//  Error :8:4: Le type n'est pas défini dans l'environnement type.
+
+
+class A{
+    innnnt test(int a){
+        return a;
+    }
+}

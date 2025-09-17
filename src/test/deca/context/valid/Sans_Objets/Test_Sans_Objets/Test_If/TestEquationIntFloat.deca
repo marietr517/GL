@@ -1,0 +1,10 @@
+//gl 54
+// test valide pour un if(equation int == float)
+
+{
+    int i = 3 ;
+    float j = 3.0 ; 
+    if(j==i){
+        println(" TestIfComparaisonIntFloat je dois apparaitre");
+    }
+}

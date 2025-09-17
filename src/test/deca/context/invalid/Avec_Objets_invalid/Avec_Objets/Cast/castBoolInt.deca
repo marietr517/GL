@@ -1,0 +1,11 @@
+//Description
+//  Cast d'un int en boolean
+//
+//Résultat : 
+//  Error  :10:12: Le type initial (int) ne peut pas se transformer en (boolean)
+
+
+{
+    int valeur = 1;
+    boolean resultat = (boolean)(valeur);
+}

@@ -1,0 +1,8 @@
+//gl54
+//test valide pour if(true)
+
+{
+    if(true){
+        println("TestIf Print");
+    }
+}

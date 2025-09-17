@@ -1,0 +1,11 @@
+class A {
+    void testAsm() asm("
+    	
+        LOAD #3, R1        ; Charger 3 dans R1
+        WINT            ; Afficher la valeur de R1 (3)
+    ");
+}
+{
+A a=new A();
+a.testAsm();
+}

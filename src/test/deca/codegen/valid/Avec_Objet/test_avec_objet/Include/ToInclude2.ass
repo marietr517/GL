@@ -1,0 +1,117 @@
+	TSTO #10
+	BOV pile_pleine
+	ADDSP #10
+; start main program
+; Construction des tables des methodes
+; table de méthode object
+	LOAD #null, R0
+	STORE R0, 1(GB)
+	LOAD code.Object.equals, R0
+	STORE R0, 2(GB)
+; table de méthode String
+	LEA 1(GB), R0
+	STORE R0, 3(GB)
+	LOAD code.Object.equals, R0
+	STORE R0, 4(GB)
+; table de méthode Utilisateur
+	LEA 3(GB), R0
+	STORE R0, 5(GB)
+	LOAD code.Object.equals, R0
+	STORE R0, 6(GB)
+	LOAD code.Utilisateur.initialiser, R0
+	STORE R0, 7(GB)
+; table de méthode Systeme
+	LEA 1(GB), R0
+	STORE R0, 8(GB)
+	LOAD code.Object.equals, R0
+	STORE R0, 9(GB)
+	LOAD code.Systeme.enregistrer, R0
+	STORE R0, 10(GB)
+; Main program
+	HALT
+; End Main program
+; code de la méthode equals de la classe Object
+code.Object.equals:
+	TSTO #1
+	BOV pile_pleine
+	PUSH R2
+	LOAD -2(LB), R2
+	LOAD -3(LB), R0
+	CMP R2, R0
+	BEQ object.EqualTrue
+	LOAD #0, R0
+	BRA equals.End
+object.EqualTrue:
+	LOAD #1, R0
+equals.End:
+	POP R2
+	RTS
+; Initialiasation des champs de  String
+init.String:
+	RTS
+; Initialiasation des champs de  Utilisateur
+init.Utilisateur:
+	TSTO #3
+	BOV pile_pleine
+	LOAD -2(LB), R1
+; Initialisation de  Utilisateur.nom
+	LOAD #null, R0
+	STORE R0, 1(R1)
+; Appel de l'initialisation des champs hérités de String
+	PUSH R1
+	BSR init.String
+	SUBSP #1
+	RTS
+; code de la méthode initialiser
+code.Utilisateur.initialiser:
+	TSTO #2
+	BOV pile_pleine
+	PUSH R2
+	PUSH R3
+	LOAD -3(LB), R2
+	LOAD -2(LB), R3
+	CMP #null, R3
+	BEQ dereferencement.null
+	STORE R2, 1(R3)
+fin.Utilisateur.initialiser:
+	POP R3
+	POP R2
+	RTS
+; Initialiasation des champs de  Systeme
+init.Systeme:
+	RTS
+; code de la méthode enregistrer
+code.Systeme.enregistrer:
+	TSTO #2
+	BOV pile_pleine
+	PUSH R2
+	PUSH R3
+	LOAD -3(LB), R2
+	LOAD #null, R3
+	CMP R3, R2
+	SNE R2
+	CMP #0, R2
+	BEQ Else_14_8
+	LOAD #1, R0
+	BRA fin.Systeme.enregistrer
+	BRA EndIf_14_8
+Else_14_8:
+	LOAD #0, R0
+	BRA fin.Systeme.enregistrer
+EndIf_14_8:
+	WSTR "Erreur : sortie de la méthode Systeme.enregistrer sans return"
+	WNL
+	ERROR
+fin.Systeme.enregistrer:
+	POP R3
+	POP R2
+	RTS
+pile_pleine:
+	WSTR "la pile est pleine"
+	WNL
+	ERROR
+dereferencement.null:
+	WSTR "Erreur : dereferencement de null"
+	WNL
+	ERROR
+; end main program

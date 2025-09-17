@@ -1,0 +1,18 @@
+//  Description
+//      cast d'un null retourné par une méthode vers une classe
+//
+//  Résultat 
+//      ok
+//
+class A {}
+
+class B {
+    A getNull() {
+        return null;
+    }
+}
+
+{
+    B b = new B();
+    A a = (A) (b.getNull()); // Cast valide : null peut être casté en n'importe quelle classe
+}

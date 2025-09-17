@@ -1,0 +1,1 @@
+On a bien accedé à l'attribut de B 

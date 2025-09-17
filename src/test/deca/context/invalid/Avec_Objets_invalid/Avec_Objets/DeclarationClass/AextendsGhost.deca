@@ -1,0 +1,8 @@
+// Description:
+//   Declaration d'une classe qui etends une classe non défini
+//
+// Resultats:
+//    Error:8:0: Super classe introuvable
+
+
+class A extends Ghost{}

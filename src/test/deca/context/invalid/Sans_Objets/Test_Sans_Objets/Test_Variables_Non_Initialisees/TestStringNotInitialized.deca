@@ -1,0 +1,8 @@
+//gl54
+// test invalid avec un appel à un string non initialisé
+{
+    string s ;
+    println(s);
+
+    //doit generer une  erreur 
+}

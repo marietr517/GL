@@ -1,0 +1,18 @@
+// Description:
+//    Test du modulo entre deux int.
+//
+// Résultats:
+//    1
+
+{
+    // Déclarations
+    int a, b, c;
+
+    // Initialisations
+    a = 10;
+    b = 3;
+    c = a % b;
+
+    // Affichage
+    println(c);
+}

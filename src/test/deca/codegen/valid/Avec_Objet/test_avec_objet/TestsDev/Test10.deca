@@ -1,0 +1,63 @@
+class A {
+    int value;
+
+    void init(int value) {
+        this.value = value;
+    }
+}
+
+class B extends A {
+    float floatValue;
+
+    void init(int value) {
+        this.value = value;
+    }
+}
+
+{
+    A obj1 = new A();
+    A obj2 = new A();
+    A obj3 = obj1  ;
+    B objB = new B();
+
+    obj1  .init(5);
+    obj2.init(10);
+    objB.init(15);
+
+    if (obj1   == obj2){
+        print(1  );
+    }else{
+        print(0  );
+    }
+    println("  Rep attendue: faux obj1   obj2 pointent vers des objets différents");
+
+    if (obj1   == obj3){
+        print(1  );
+    }else{
+        print(0  );
+    }
+    println("  Rep attendue: true, car obj3 pointe vers le même objet que obj1  ");
+
+    if (obj1   != obj2){
+        print(1  );
+    }else{
+        print(0  );
+    }
+    println("  Rep attendue: true, car obj1   et obj2 sont différents");
+
+
+    if (obj1   == null){
+        print(1  );
+    }else{
+        print(0  );
+    }
+    println("  Rep attendue: false, car obj1   n'est pas null");
+
+    if (objB != null){
+        print(1  );
+    }else{
+        print(0  );
+    }
+    println("  Rep attendue: true objB n'est pas null");
+}
+

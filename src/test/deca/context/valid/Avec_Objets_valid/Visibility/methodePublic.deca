@@ -1,0 +1,49 @@
+// Description :
+//    Test de la visibilité public dans une classe indépendante avec des méthodes d'accès.
+//
+// Résultats :
+//    ok
+//
+
+class A {
+    int x = -1; // Champ public accessible directement
+
+    int getX() {
+        return this.x; // Retourne la valeur du champ x
+    }
+
+    void setX(int value) {
+        this.x = value; // Modifie la valeur du champ x
+    }
+}
+
+class B {
+    A a = new A(); // Instance de la classe A
+    int x;
+
+    void setX() {
+        x = a.getX(); // Utilise la méthode getX pour accéder au champ x de A
+    }
+
+    void copyXToA(int value) {
+        a.setX(value); // Utilise la méthode setX pour modifier le champ x de A
+    }
+}
+
+{
+    A aInstance;
+    B bInstance;
+    int directAccess;
+    int modifiedValue;
+
+    // Initialisation des instances et tests
+    aInstance = new A();
+    bInstance = new B();
+
+    // Accès direct au champ public
+    directAccess = aInstance.x; // -1
+
+    // Modification et accès via méthodes
+    bInstance.copyXToA(10); // Modifie x de A via B
+    modifiedValue = bInstance.a.getX(); // 10
+}

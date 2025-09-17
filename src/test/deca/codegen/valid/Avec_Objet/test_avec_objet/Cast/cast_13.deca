@@ -1,0 +1,19 @@
+// Description : 
+// Cast et initialisation avec un champ commun dans plusieurs classes.
+//
+// Résultat : 
+// Affiche "10, 20" sur le terminal.
+
+class Parent {
+    int commun = 10;
+}
+
+class Fille extends Parent {
+    int commun = 20;
+}
+
+{
+    Parent p = new Fille();
+    int val = ((Fille)(p)).commun;
+    println(p.commun , ", " , val);
+}

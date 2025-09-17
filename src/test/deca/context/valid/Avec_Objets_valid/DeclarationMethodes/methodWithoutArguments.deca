@@ -1,0 +1,13 @@
+// Description :
+//    Déclaration d'une méthode sans argument qui retourne une valeur.
+//
+// Résultats :
+//    ok
+//
+class A {
+
+    boolean estClasse() {
+        int a;
+        return false; // Retourne une valeur booléenne fixe
+    }
+}

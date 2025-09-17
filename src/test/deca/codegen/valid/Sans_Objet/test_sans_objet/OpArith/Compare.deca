@@ -1,0 +1,50 @@
+{
+
+    int a = 5;
+    int b = 10;
+    int x = 7;
+    int y = 7;
+    float f = 5.0;
+    float f1 = 5.5;
+    float f2 = 5.5;
+    float f3 = 1/3;
+    float f4 = 1/3;
+    // Cas 1 : Comparaison de deux entiers différents
+    if (a != b) {
+        println("a et b sont différents.");
+    } else {
+        println("a et b sont égaux.");
+    }
+
+    // Cas 2 : Comparaison de deux entiers égaux
+    
+    if (x != y) {
+        println("x et y sont différents.");
+    } else {
+        println("x et y sont égaux.");
+    }
+
+    // Cas 3 : Comparaison d'un entier et d'un float
+    
+    if ((int)(f) != a) {
+        println("f et a sont différents.");  // Attendu : f et a sont égaux
+    } else {
+        println("f et a sont égaux.");
+    }
+
+    // Cas 4 : Comparaison de deux flottants
+    
+    if (f1 != f2) {
+        println("f1 et f2 sont différents.");
+    } else {
+        println("f1 et f2 sont égaux.");  // Attendu : f1 et f2 sont égaux.
+    }
+
+// Cas 5 : Comparaison de deux flottants
+    
+    if (f3 != f4) {
+        println("f3 et f4 sont différents.");
+    } else {
+        println("f3 et f4 sont égaux.");  // Attendu : f3 et f4 sont égaux.
+    }
+}

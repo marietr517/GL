@@ -1,0 +1,18 @@
+// Description : 
+// Appel de méthode sur une classe héritée.
+//
+// Résultat : 
+// Affiche "Bonjour du parent !" sur le terminal.
+
+class Parent {
+    void bonjour() {
+        println(" Bonjour de parent !");
+    }
+}
+
+class Child extends Parent {}
+
+{
+    Child child = new Child();
+    child.bonjour();
+}

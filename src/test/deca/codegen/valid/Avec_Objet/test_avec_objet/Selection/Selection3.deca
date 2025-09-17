@@ -1,0 +1,20 @@
+class A {
+    int x = 10;
+
+    void printX() {
+        println(this.x);
+    }
+}
+
+class B extends A {
+    int x = 20;
+
+    void printX() {
+        println(this.x);
+    }
+}
+
+{
+    B b = new B();
+    b.printX();
+}

@@ -1,0 +1,16 @@
+// Description:
+//    Vérifie qu'une récursion infinie provoque une erreur de débordement de pile.
+//
+// Résultat attendu :
+//    Une erreur d'exécution est générée par l'IMA.
+
+class A {
+    int recursiveMethod() {
+        return recursiveMethod(); // Récursion infinie
+    }
+}
+
+{
+    A a = new A();
+    println(a.recursiveMethod()); // Erreur à l'exécution
+}

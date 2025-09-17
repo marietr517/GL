@@ -1,0 +1,54 @@
+class InputTester {
+    int intValue;
+    float floatValue;
+
+    void readInputs() {
+        print("Entrez un entier : ");
+        this.intValue = readInt();
+
+        print("Entrez un flottant : ");
+        this.floatValue = readFloat();
+    }
+
+    void displayResults() {
+        int castedFloat;
+        print("Entier lu : ", this.intValue);
+        print("");
+        println("Flottant lu : ", this.floatValue);
+
+        // Opérations simples
+        println("Addition de l'entier et du flottant : ", this.intValue + this.floatValue);
+        println("Soustraction : ", this.intValue - this.floatValue);
+
+        // Cast explicite
+        castedFloat = (int)(this.floatValue);
+        println("Flottant converti en entier : ", castedFloat);
+
+        // Comparaison
+        if (this.intValue == castedFloat) {
+            println("L'entier est égal au flottant converti.");
+        } else {
+            println("L'entier est différent du flottant converti.");
+        }
+        print("");
+        // Valeurs négatives
+        if (this.intValue < 0) {
+            print("L'entier est négatif.");
+        } else {
+            print("L'entier est positif ou nul.");
+        }
+    }
+}
+
+{
+    InputTester tester = new InputTester();
+
+    // Lecture des entrées utilisateur
+    tester.readInputs();
+
+    // Affichage des résultats
+    tester.displayResults();
+}
+
+
+

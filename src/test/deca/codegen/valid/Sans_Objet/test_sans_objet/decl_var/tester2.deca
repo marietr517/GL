@@ -1,0 +1,6 @@
+{
+    float a = 1.0e+31;
+    float b = 1.0e+20;
+    float result = a / b;
+    println (result);
+}

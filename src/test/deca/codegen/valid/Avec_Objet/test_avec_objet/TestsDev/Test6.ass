@@ -1,0 +1,1012 @@
+	TSTO #45
+	BOV pile_pleine
+	ADDSP #45
+; start main program
+; Construction des tables des methodes
+; table de méthode object
+	LOAD #null, R0
+	STORE R0, 1(GB)
+	LOAD code.Object.equals, R0
+	STORE R0, 2(GB)
+; table de méthode Shape
+	LEA 1(GB), R0
+	STORE R0, 3(GB)
+	LOAD code.Object.equals, R0
+	STORE R0, 4(GB)
+	LOAD code.Shape.computeArea, R0
+	STORE R0, 5(GB)
+	LOAD code.Shape.computePerimeter, R0
+	STORE R0, 6(GB)
+	LOAD code.Shape.describe, R0
+	STORE R0, 7(GB)
+; table de méthode Circle
+	LEA 3(GB), R0
+	STORE R0, 8(GB)
+	LOAD code.Object.equals, R0
+	STORE R0, 9(GB)
+	LOAD code.Circle.computeArea, R0
+	STORE R0, 10(GB)
+	LOAD code.Circle.computePerimeter, R0
+	STORE R0, 11(GB)
+	LOAD code.Circle.describe, R0
+	STORE R0, 12(GB)
+	LOAD code.Circle.setRadius, R0
+	STORE R0, 13(GB)
+	LOAD code.Circle.getRadius, R0
+	STORE R0, 14(GB)
+; table de méthode Rectangle
+	LEA 3(GB), R0
+	STORE R0, 15(GB)
+	LOAD code.Object.equals, R0
+	STORE R0, 16(GB)
+	LOAD code.Rectangle.computeArea, R0
+	STORE R0, 17(GB)
+	LOAD code.Rectangle.computePerimeter, R0
+	STORE R0, 18(GB)
+	LOAD code.Rectangle.describe, R0
+	STORE R0, 19(GB)
+	LOAD code.Rectangle.setDimensions, R0
+	STORE R0, 20(GB)
+; table de méthode Triangle
+	LEA 3(GB), R0
+	STORE R0, 21(GB)
+	LOAD code.Object.equals, R0
+	STORE R0, 22(GB)
+	LOAD code.Triangle.computeArea, R0
+	STORE R0, 23(GB)
+	LOAD code.Triangle.computePerimeter, R0
+	STORE R0, 24(GB)
+	LOAD code.Triangle.describe, R0
+	STORE R0, 25(GB)
+	LOAD code.Triangle.setDimensions, R0
+	STORE R0, 26(GB)
+; table de méthode AdvancedShape
+	LEA 15(GB), R0
+	STORE R0, 27(GB)
+	LOAD code.Object.equals, R0
+	STORE R0, 28(GB)
+	LOAD code.Rectangle.computeArea, R0
+	STORE R0, 29(GB)
+	LOAD code.Rectangle.computePerimeter, R0
+	STORE R0, 30(GB)
+	LOAD code.AdvancedShape.describe, R0
+	STORE R0, 31(GB)
+	LOAD code.Rectangle.setDimensions, R0
+	STORE R0, 32(GB)
+	LOAD code.AdvancedShape.computeDiagonal, R0
+	STORE R0, 33(GB)
+; Main program
+; Beginning of main instructions:
+	LOAD #null, R2
+	STORE R2, 34(GB)
+	LOAD #null, R2
+	STORE R2, 35(GB)
+	LOAD #null, R2
+	STORE R2, 36(GB)
+	LOAD #null, R2
+	STORE R2, 37(GB)
+	LOAD #null, R2
+	STORE R2, 38(GB)
+	LOAD #null, R2
+	STORE R2, 40(GB)
+	NEW #4, R2
+	BOV tas_plein
+	LEA 8(GB), R0
+	STORE R0, 0(R2)
+	PUSH R2
+	BSR init.Circle
+	POP R2
+	STORE R2, 35(GB)
+	NEW #5, R2
+	BOV tas_plein
+	LEA 15(GB), R0
+	STORE R0, 0(R2)
+	PUSH R2
+	BSR init.Rectangle
+	POP R2
+	STORE R2, 36(GB)
+	NEW #7, R2
+	BOV tas_plein
+	LEA 21(GB), R0
+	STORE R0, 0(R2)
+	PUSH R2
+	BSR init.Triangle
+	POP R2
+	STORE R2, 37(GB)
+	NEW #6, R2
+	BOV tas_plein
+	LEA 27(GB), R0
+	STORE R0, 0(R2)
+	PUSH R2
+	BSR init.AdvancedShape
+	POP R2
+	STORE R2, 38(GB)
+	WSTR "Initialization and calculations:"
+	WNL
+	ADDSP #2
+	LOAD 35(GB), R2
+	STORE R2, 0(SP)
+	LOAD #0x1.4p2, R2
+	STORE R2, -1(SP)
+	LOAD 0(SP), R2
+	CMP #null, R2
+	BEQ dereferencement_null
+	LOAD 0(R2), R2
+	BSR 5(R2)
+	SUBSP #2
+	ADDSP #1
+	LOAD 35(GB), R2
+	STORE R2, 0(SP)
+	LOAD 0(SP), R2
+	CMP #null, R2
+	BEQ dereferencement_null
+	LOAD 0(R2), R2
+	BSR 2(R2)
+	SUBSP #1
+	ADDSP #1
+	LOAD 35(GB), R2
+	STORE R2, 0(SP)
+	LOAD 0(SP), R2
+	CMP #null, R2
+	BEQ dereferencement_null
+	LOAD 0(R2), R2
+	BSR 3(R2)
+	SUBSP #1
+	ADDSP #1
+	LOAD 35(GB), R2
+	STORE R2, 0(SP)
+	LOAD 0(SP), R2
+	CMP #null, R2
+	BEQ dereferencement_null
+	LOAD 0(R2), R2
+	BSR 4(R2)
+	SUBSP #1
+	ADDSP #3
+	LOAD 36(GB), R2
+	STORE R2, 0(SP)
+	LOAD #0x1.4p3, R2
+	STORE R2, -1(SP)
+	LOAD #0x1.4p2, R2
+	STORE R2, -2(SP)
+	LOAD 0(SP), R2
+	CMP #null, R2
+	BEQ dereferencement_null
+	LOAD 0(R2), R2
+	BSR 5(R2)
+	SUBSP #3
+	ADDSP #1
+	LOAD 36(GB), R2
+	STORE R2, 0(SP)
+	LOAD 0(SP), R2
+	CMP #null, R2
+	BEQ dereferencement_null
+	LOAD 0(R2), R2
+	BSR 2(R2)
+	SUBSP #1
+	ADDSP #1
+	LOAD 36(GB), R2
+	STORE R2, 0(SP)
+	LOAD 0(SP), R2
+	CMP #null, R2
+	BEQ dereferencement_null
+	LOAD 0(R2), R2
+	BSR 3(R2)
+	SUBSP #1
+	ADDSP #1
+	LOAD 36(GB), R2
+	STORE R2, 0(SP)
+	LOAD 0(SP), R2
+	CMP #null, R2
+	BEQ dereferencement_null
+	LOAD 0(R2), R2
+	BSR 4(R2)
+	SUBSP #1
+	ADDSP #5
+	LOAD 37(GB), R2
+	STORE R2, 0(SP)
+	LOAD #0x1.8p2, R2
+	STORE R2, -1(SP)
+	LOAD #0x1.0p2, R2
+	STORE R2, -2(SP)
+	LOAD #0x1.4p2, R2
+	STORE R2, -3(SP)
+	LOAD #0x1.cp2, R2
+	STORE R2, -4(SP)
+	LOAD 0(SP), R2
+	CMP #null, R2
+	BEQ dereferencement_null
+	LOAD 0(R2), R2
+	BSR 5(R2)
+	SUBSP #5
+	ADDSP #1
+	LOAD 37(GB), R2
+	STORE R2, 0(SP)
+	LOAD 0(SP), R2
+	CMP #null, R2
+	BEQ dereferencement_null
+	LOAD 0(R2), R2
+	BSR 2(R2)
+	SUBSP #1
+	ADDSP #1
+	LOAD 37(GB), R2
+	STORE R2, 0(SP)
+	LOAD 0(SP), R2
+	CMP #null, R2
+	BEQ dereferencement_null
+	LOAD 0(R2), R2
+	BSR 3(R2)
+	SUBSP #1
+	ADDSP #1
+	LOAD 37(GB), R2
+	STORE R2, 0(SP)
+	LOAD 0(SP), R2
+	CMP #null, R2
+	BEQ dereferencement_null
+	LOAD 0(R2), R2
+	BSR 4(R2)
+	SUBSP #1
+	ADDSP #3
+	LOAD 38(GB), R2
+	STORE R2, 0(SP)
+	LOAD #0x1.0p3, R2
+	STORE R2, -1(SP)
+	LOAD #0x1.8p2, R2
+	STORE R2, -2(SP)
+	LOAD 0(SP), R2
+	CMP #null, R2
+	BEQ dereferencement_null
+	LOAD 0(R2), R2
+	BSR 5(R2)
+	SUBSP #3
+	ADDSP #1
+	LOAD 38(GB), R2
+	STORE R2, 0(SP)
+	LOAD 0(SP), R2
+	CMP #null, R2
+	BEQ dereferencement_null
+	LOAD 0(R2), R2
+	BSR 2(R2)
+	SUBSP #1
+	ADDSP #1
+	LOAD 38(GB), R2
+	STORE R2, 0(SP)
+	LOAD 0(SP), R2
+	CMP #null, R2
+	BEQ dereferencement_null
+	LOAD 0(R2), R2
+	BSR 3(R2)
+	SUBSP #1
+	ADDSP #1
+	LOAD 38(GB), R2
+	STORE R2, 0(SP)
+	LOAD 0(SP), R2
+	CMP #null, R2
+	BEQ dereferencement_null
+	LOAD 0(R2), R2
+	BSR 4(R2)
+	SUBSP #1
+	WSTR "Polymorphism and casting:"
+	WNL
+	LOAD 35(GB), R2
+	STORE R2, 34(GB)
+	ADDSP #1
+	LOAD 34(GB), R2
+	STORE R2, 0(SP)
+	LOAD 0(SP), R2
+	CMP #null, R2
+	BEQ dereferencement_null
+	LOAD 0(R2), R2
+	BSR 4(R2)
+	SUBSP #1
+	LOAD 36(GB), R2
+	STORE R2, 34(GB)
+	ADDSP #1
+	LOAD 34(GB), R2
+	STORE R2, 0(SP)
+	LOAD 0(SP), R2
+	CMP #null, R2
+	BEQ dereferencement_null
+	LOAD 0(R2), R2
+	BSR 4(R2)
+	SUBSP #1
+	LOAD 34(GB), R2
+	CMP #null, R2
+	BEQ instanceof_false163.14
+	LOAD 0(R2), R2
+	LEA 27(GB), R3
+instanceof_check163.14:
+	CMP R3, R2
+	BEQ instanceof_true163.14
+	CMP #null, R2
+	BEQ instanceof_false163.14
+	LOAD 0(R2), R2
+	BRA instanceof_check163.14
+instanceof_true163.14:
+	LOAD #1, R2
+	BRA instanceof_end163.14
+instanceof_false163.14:
+	LOAD #0, R2
+instanceof_end163.14:
+	CMP #0, R2
+	BEQ Else_163_4
+	LOAD 34(GB), R2
+	CMP #null, R2
+	BEQ Cast_Possible165.22
+	LOAD 0(R2), R3
+Cast_Check165.22:
+	LEA 27(GB), R4
+	CMP R3, R4
+	BEQ Cast_Possible165.22
+	CMP #null, R3
+	BEQ Cast_Not_Possible165.22
+	LOAD 0(R3), R3
+	BRA Cast_Check165.22
+Cast_Not_Possible165.22:
+	WSTR "Erreur : Cast non possible"
+	WNL
+	ERROR
+Cast_Possible165.22:
+Cast_End165.22:
+	STORE R2, 40(GB)
+	ADDSP #1
+	LOAD 40(GB), R2
+	STORE R2, 0(SP)
+	LOAD 0(SP), R2
+	CMP #null, R2
+	BEQ dereferencement_null
+	LOAD 0(R2), R2
+	BSR 4(R2)
+	SUBSP #1
+	BRA EndIf_163_4
+Else_163_4:
+	WSTR "Shape is not an advanced rectangle."
+	WNL
+EndIf_163_4:
+	WSTR "Loop and complex computation:"
+	WNL
+	LOAD #0, R2
+	STORE R2, 39(GB)
+E_Cond_175_4:
+	LOAD 39(GB), R2
+	CMP #3, R2
+	SLT R2
+	CMP #1, R2
+	BNE E_Sortie_175_4
+E_Debut_175_4:
+	WSTR "Iteration "
+	LOAD 39(GB), R1
+	WINT
+	WNL
+	ADDSP #5
+	LOAD 37(GB), R2
+	STORE R2, 0(SP)
+	LOAD 39(GB), R2
+	FLOAT R2, R2
+	MUL #0x1.0p1, R2
+	BOV overflow
+	STORE R2, -1(SP)
+	LOAD 39(GB), R2
+	FLOAT R2, R2
+	MUL #0x1.8p1, R2
+	BOV overflow
+	STORE R2, -2(SP)
+	LOAD 39(GB), R2
+	FLOAT R2, R2
+	ADD #0x1.0p1, R2
+	BOV overflow
+	STORE R2, -3(SP)
+	LOAD 39(GB), R2
+	FLOAT R2, R2
+	ADD #0x1.8p1, R2
+	BOV overflow
+	STORE R2, -4(SP)
+	LOAD 0(SP), R2
+	CMP #null, R2
+	BEQ dereferencement_null
+	LOAD 0(R2), R2
+	BSR 5(R2)
+	SUBSP #5
+	ADDSP #1
+	LOAD 37(GB), R2
+	STORE R2, 0(SP)
+	LOAD 0(SP), R2
+	CMP #null, R2
+	BEQ dereferencement_null
+	LOAD 0(R2), R2
+	BSR 2(R2)
+	SUBSP #1
+	ADDSP #1
+	LOAD 37(GB), R2
+	STORE R2, 0(SP)
+	LOAD 0(SP), R2
+	CMP #null, R2
+	BEQ dereferencement_null
+	LOAD 0(R2), R2
+	BSR 3(R2)
+	SUBSP #1
+	ADDSP #1
+	LOAD 37(GB), R2
+	STORE R2, 0(SP)
+	LOAD 0(SP), R2
+	CMP #null, R2
+	BEQ dereferencement_null
+	LOAD 0(R2), R2
+	BSR 4(R2)
+	SUBSP #1
+	LOAD 39(GB), R2
+	ADD #1, R2
+	BOV overflow
+	STORE R2, 39(GB)
+	BRA E_Cond_175_4
+E_Sortie_175_4:
+	WSTR "End of program."
+	WNL
+	HALT
+; End Main program
+; code de la méthode equals de la classe Object
+code.Object.equals:
+	TSTO #1
+	BOV pile_pleine
+	PUSH R2
+	LOAD -2(LB), R2
+	LOAD -3(LB), R0
+	CMP R2, R0
+	BEQ object.EqualTrue
+	LOAD #0, R0
+	BRA equals.End
+object.EqualTrue:
+	LOAD #1, R0
+equals.End:
+	POP R2
+	RTS
+; Initialiasation des champs de  Shape
+init.Shape:
+; Initialisation de  Shape.area
+	LOAD #0x0.0p0, R0
+	LOAD -2(LB), R1
+	STORE R0, 1(R1)
+; Initialisation de  Shape.perimeter
+	LOAD #0x0.0p0, R0
+	LOAD -2(LB), R1
+	STORE R0, 2(R1)
+	RTS
+; code de la méthode computeArea
+code.Shape.computeArea:
+	TSTO #2
+	BOV pile_pleine
+	PUSH R2
+	PUSH R3
+	LOAD #0x0.0p0, R2
+	LOAD -2(LB), R3
+	STORE R2, 1(R3)
+fin.Shape.computeArea:
+	POP R3
+	POP R2
+	RTS
+; code de la méthode computePerimeter
+code.Shape.computePerimeter:
+	TSTO #2
+	BOV pile_pleine
+	PUSH R2
+	PUSH R3
+	LOAD #0x0.0p0, R2
+	LOAD -2(LB), R3
+	STORE R2, 2(R3)
+fin.Shape.computePerimeter:
+	POP R3
+	POP R2
+	RTS
+; code de la méthode describe
+code.Shape.describe:
+	TSTO #2
+	BOV pile_pleine
+	PUSH R2
+	PUSH R3
+	WSTR "Shape: Area = "
+	LOAD -2(LB), R2
+	LOAD 1(R2), R1
+	WFLOAT
+	WSTR ", Perimeter = "
+	LOAD -2(LB), R2
+	LOAD 2(R2), R1
+	WFLOAT
+	WNL
+fin.Shape.describe:
+	POP R3
+	POP R2
+	RTS
+; Initialiasation des champs de  Circle
+init.Circle:
+	TSTO #3
+	BOV pile_pleine
+	LOAD -2(LB), R1
+; Initialisation de  Circle.radius
+	LOAD #0x0.0p0, R0
+	STORE R0, 3(R1)
+; Appel de l'initialisation des champs hérités de Shape
+	PUSH R1
+	BSR init.Shape
+	SUBSP #1
+	RTS
+; code de la méthode setRadius
+code.Circle.setRadius:
+	TSTO #2
+	BOV pile_pleine
+	PUSH R2
+	PUSH R3
+	LOAD -3(LB), R2
+	LOAD -2(LB), R3
+	STORE R2, 3(R3)
+fin.Circle.setRadius:
+	POP R3
+	POP R2
+	RTS
+; code de la méthode getRadius
+code.Circle.getRadius:
+	TSTO #2
+	BOV pile_pleine
+	PUSH R2
+	PUSH R3
+	LOAD -2(LB), R2
+	LOAD 3(R2), R0
+	BRA fin.Circle.getRadius
+	WSTR "Erreur : sortie de la méthode Circle.getRadius sans return"
+	WNL
+	ERROR
+fin.Circle.getRadius:
+	POP R3
+	POP R2
+	RTS
+; code de la méthode computeArea
+code.Circle.computeArea:
+	TSTO #2
+	BOV pile_pleine
+	PUSH R2
+	PUSH R3
+	LOAD #0x1.91eb86p1, R2
+	LOAD -2(LB), R4
+	LOAD 3(R4), R3
+	MUL R3, R2
+	BOV overflow
+	LOAD -2(LB), R4
+	LOAD 3(R4), R3
+	MUL R3, R2
+	BOV overflow
+	LOAD -2(LB), R3
+	STORE R2, 1(R3)
+fin.Circle.computeArea:
+	POP R3
+	POP R2
+	RTS
+; code de la méthode computePerimeter
+code.Circle.computePerimeter:
+	TSTO #2
+	BOV pile_pleine
+	PUSH R2
+	PUSH R3
+	LOAD #2, R2
+	FLOAT R2, R2
+	MUL #0x1.91eb86p1, R2
+	BOV overflow
+	LOAD -2(LB), R4
+	LOAD 3(R4), R3
+	MUL R3, R2
+	BOV overflow
+	LOAD -2(LB), R3
+	STORE R2, 2(R3)
+fin.Circle.computePerimeter:
+	POP R3
+	POP R2
+	RTS
+; code de la méthode describe
+code.Circle.describe:
+	TSTO #2
+	BOV pile_pleine
+	PUSH R2
+	PUSH R3
+	WSTR "Circle: Radius = "
+	LOAD -2(LB), R2
+	LOAD 3(R2), R1
+	WFLOAT
+	WSTR ", Area = "
+	LOAD -2(LB), R2
+	LOAD 1(R2), R1
+	WFLOAT
+	WSTR ", Perimeter = "
+	LOAD -2(LB), R2
+	LOAD 2(R2), R1
+	WFLOAT
+	WNL
+fin.Circle.describe:
+	POP R3
+	POP R2
+	RTS
+; Initialiasation des champs de  Rectangle
+init.Rectangle:
+	TSTO #3
+	BOV pile_pleine
+	LOAD -2(LB), R1
+; Initialisation de  Rectangle.length
+	LOAD #0x0.0p0, R0
+	STORE R0, 3(R1)
+; Initialisation de  Rectangle.width
+	LOAD #0x0.0p0, R0
+	STORE R0, 4(R1)
+; Appel de l'initialisation des champs hérités de Shape
+	PUSH R1
+	BSR init.Shape
+	SUBSP #1
+	RTS
+; code de la méthode setDimensions
+code.Rectangle.setDimensions:
+	TSTO #2
+	BOV pile_pleine
+	PUSH R2
+	PUSH R3
+	LOAD -3(LB), R2
+	LOAD -2(LB), R3
+	STORE R2, 3(R3)
+	LOAD -4(LB), R2
+	LOAD -2(LB), R3
+	STORE R2, 4(R3)
+fin.Rectangle.setDimensions:
+	POP R3
+	POP R2
+	RTS
+; code de la méthode computeArea
+code.Rectangle.computeArea:
+	TSTO #2
+	BOV pile_pleine
+	PUSH R2
+	PUSH R3
+	LOAD -2(LB), R3
+	LOAD 3(R3), R2
+	LOAD -2(LB), R4
+	LOAD 4(R4), R3
+	MUL R3, R2
+	BOV overflow
+	LOAD -2(LB), R3
+	STORE R2, 1(R3)
+fin.Rectangle.computeArea:
+	POP R3
+	POP R2
+	RTS
+; code de la méthode computePerimeter
+code.Rectangle.computePerimeter:
+	TSTO #2
+	BOV pile_pleine
+	PUSH R2
+	PUSH R3
+	LOAD #2, R2
+	FLOAT R2, R2
+	LOAD -2(LB), R4
+	LOAD 3(R4), R3
+	LOAD -2(LB), R5
+	LOAD 4(R5), R4
+	ADD R4, R3
+	BOV overflow
+	MUL R3, R2
+	BOV overflow
+	LOAD -2(LB), R3
+	STORE R2, 2(R3)
+fin.Rectangle.computePerimeter:
+	POP R3
+	POP R2
+	RTS
+; code de la méthode describe
+code.Rectangle.describe:
+	TSTO #2
+	BOV pile_pleine
+	PUSH R2
+	PUSH R3
+	WSTR "Rectangle: Length = "
+	LOAD -2(LB), R2
+	LOAD 3(R2), R1
+	WFLOAT
+	WSTR ", Width = "
+	LOAD -2(LB), R2
+	LOAD 4(R2), R1
+	WFLOAT
+	WSTR ", Area = "
+	LOAD -2(LB), R2
+	LOAD 1(R2), R1
+	WFLOAT
+	WSTR ", Perimeter = "
+	LOAD -2(LB), R2
+	LOAD 2(R2), R1
+	WFLOAT
+	WNL
+fin.Rectangle.describe:
+	POP R3
+	POP R2
+	RTS
+; Initialiasation des champs de  Triangle
+init.Triangle:
+	TSTO #3
+	BOV pile_pleine
+	LOAD -2(LB), R1
+; Initialisation de  Triangle.base
+	LOAD #0x0.0p0, R0
+	STORE R0, 3(R1)
+; Initialisation de  Triangle.height
+	LOAD #0x0.0p0, R0
+	STORE R0, 4(R1)
+; Initialisation de  Triangle.sideA
+	LOAD #0x0.0p0, R0
+	STORE R0, 5(R1)
+; Initialisation de  Triangle.sideB
+	LOAD #0x0.0p0, R0
+	STORE R0, 6(R1)
+; Appel de l'initialisation des champs hérités de Shape
+	PUSH R1
+	BSR init.Shape
+	SUBSP #1
+	RTS
+; code de la méthode setDimensions
+code.Triangle.setDimensions:
+	TSTO #2
+	BOV pile_pleine
+	PUSH R2
+	PUSH R3
+	LOAD -3(LB), R2
+	LOAD -2(LB), R3
+	STORE R2, 3(R3)
+	LOAD -4(LB), R2
+	LOAD -2(LB), R3
+	STORE R2, 4(R3)
+	LOAD -5(LB), R2
+	LOAD -2(LB), R3
+	STORE R2, 5(R3)
+	LOAD -6(LB), R2
+	LOAD -2(LB), R3
+	STORE R2, 6(R3)
+fin.Triangle.setDimensions:
+	POP R3
+	POP R2
+	RTS
+; code de la méthode computeArea
+code.Triangle.computeArea:
+	TSTO #2
+	BOV pile_pleine
+	PUSH R2
+	PUSH R3
+	LOAD -2(LB), R3
+	LOAD 3(R3), R2
+	LOAD -2(LB), R4
+	LOAD 4(R4), R3
+	MUL R3, R2
+	BOV overflow
+	LOAD #2, R3
+	FLOAT R3, R3
+	LOAD R3, R4
+	CMP #0x0.0p0, R4
+	BEQ zero_div_error_
+	DIV R3, R2
+	LOAD -2(LB), R3
+	STORE R2, 1(R3)
+fin.Triangle.computeArea:
+	POP R3
+	POP R2
+	RTS
+; code de la méthode computePerimeter
+code.Triangle.computePerimeter:
+	TSTO #2
+	BOV pile_pleine
+	PUSH R2
+	PUSH R3
+	LOAD -2(LB), R3
+	LOAD 3(R3), R2
+	LOAD -2(LB), R4
+	LOAD 5(R4), R3
+	ADD R3, R2
+	BOV overflow
+	LOAD -2(LB), R4
+	LOAD 6(R4), R3
+	ADD R3, R2
+	BOV overflow
+	LOAD -2(LB), R3
+	STORE R2, 2(R3)
+fin.Triangle.computePerimeter:
+	POP R3
+	POP R2
+	RTS
+; code de la méthode describe
+code.Triangle.describe:
+	TSTO #2
+	BOV pile_pleine
+	PUSH R2
+	PUSH R3
+	WSTR "Triangle: Base = "
+	LOAD -2(LB), R2
+	LOAD 3(R2), R1
+	WFLOAT
+	WSTR ", Height = "
+	LOAD -2(LB), R2
+	LOAD 4(R2), R1
+	WFLOAT
+	WSTR ", Area = "
+	LOAD -2(LB), R2
+	LOAD 1(R2), R1
+	WFLOAT
+	WSTR ", Perimeter = "
+	LOAD -2(LB), R2
+	LOAD 2(R2), R1
+	WFLOAT
+	WNL
+fin.Triangle.describe:
+	POP R3
+	POP R2
+	RTS
+; Initialiasation des champs de  AdvancedShape
+init.AdvancedShape:
+	TSTO #3
+	BOV pile_pleine
+	LOAD -2(LB), R1
+; Initialisation de  AdvancedShape.diagonal
+	LOAD #0x0.0p0, R0
+	STORE R0, 5(R1)
+; Appel de l'initialisation des champs hérités de Rectangle
+	PUSH R1
+	BSR init.Rectangle
+	SUBSP #1
+	RTS
+; code de la méthode computeDiagonal
+code.AdvancedShape.computeDiagonal:
+	TSTO #6
+	BOV pile_pleine
+	ADDSP #4
+	PUSH R2
+	PUSH R3
+	LOAD -2(LB), R3
+	LOAD 3(R3), R2
+	LOAD -2(LB), R4
+	LOAD 3(R4), R3
+	MUL R3, R2
+	BOV overflow
+	STORE R2, 1(LB)
+	LOAD -2(LB), R3
+	LOAD 4(R3), R2
+	LOAD -2(LB), R4
+	LOAD 4(R4), R3
+	MUL R3, R2
+	BOV overflow
+	STORE R2, 2(LB)
+	LOAD 1(LB), R2
+	LOAD 2(LB), R3
+	ADD R3, R2
+	BOV overflow
+	LOAD -2(LB), R3
+	STORE R2, 5(R3)
+	LOAD -2(LB), R3
+	LOAD 5(R3), R2
+	LOAD #2, R3
+	FLOAT R3, R3
+	LOAD R3, R4
+	CMP #0x0.0p0, R4
+	BEQ zero_div_error_
+	DIV R3, R2
+	STORE R2, 3(LB)
+	LOAD #0x1.a36e2ep-14, R2
+	STORE R2, 4(LB)
+E_Cond_107_8:
+	LOAD 3(LB), R2
+	LOAD 3(LB), R3
+	MUL R3, R2
+	BOV overflow
+	LOAD -2(LB), R4
+	LOAD 5(R4), R3
+	SUB R3, R2
+	BOV overflow
+	LOAD 4(LB), R3
+	CMP R3, R2
+	SGT R2
+	CMP #1, R2
+	BEQ true_or_107_58
+	LOAD -2(LB), R3
+	LOAD 5(R3), R2
+	LOAD 3(LB), R3
+	LOAD 3(LB), R4
+	MUL R4, R3
+	BOV overflow
+	SUB R3, R2
+	BOV overflow
+	LOAD 4(LB), R3
+	CMP R3, R2
+	SGT R2
+	CMP #1, R2
+	BEQ true_or_107_58
+	LOAD #0, R2
+	BRA end_or_107_58
+true_or_107_58:
+	LOAD #1, R2
+end_or_107_58:
+	CMP #1, R2
+	BNE E_Sortie_107_8
+E_Debut_107_8:
+	LOAD 3(LB), R2
+	LOAD -2(LB), R4
+	LOAD 5(R4), R3
+	LOAD 3(LB), R4
+	LOAD R4, R5
+	CMP #0x0.0p0, R5
+	BEQ zero_div_error_
+	DIV R4, R3
+	ADD R3, R2
+	BOV overflow
+	LOAD #2, R3
+	FLOAT R3, R3
+	LOAD R3, R4
+	CMP #0x0.0p0, R4
+	BEQ zero_div_error_
+	DIV R3, R2
+	STORE R2, 3(LB)
+	BRA E_Cond_107_8
+E_Sortie_107_8:
+	LOAD 3(LB), R2
+	LOAD -2(LB), R3
+	STORE R2, 5(R3)
+fin.AdvancedShape.computeDiagonal:
+	POP R3
+	POP R2
+	RTS
+; code de la méthode describe
+code.AdvancedShape.describe:
+	TSTO #2
+	BOV pile_pleine
+	PUSH R2
+	PUSH R3
+	ADDSP #1
+	LOAD -2(LB), R2
+	STORE R2, 0(SP)
+	LOAD 0(SP), R2
+	CMP #null, R2
+	BEQ dereferencement_null
+	LOAD 0(R2), R2
+	BSR 6(R2)
+	SUBSP #1
+	WSTR "Advanced Rectangle: Length = "
+	LOAD -2(LB), R2
+	LOAD 3(R2), R1
+	WFLOAT
+	WSTR ", Width = "
+	LOAD -2(LB), R2
+	LOAD 4(R2), R1
+	WFLOAT
+	WSTR ", Diagonal = "
+	LOAD -2(LB), R2
+	LOAD 5(R2), R1
+	WFLOAT
+	WSTR ", Area = "
+	LOAD -2(LB), R2
+	LOAD 1(R2), R1
+	WFLOAT
+	WSTR ", Perimeter = "
+	LOAD -2(LB), R2
+	LOAD 2(R2), R1
+	WFLOAT
+	WNL
+fin.AdvancedShape.describe:
+	POP R3
+	POP R2
+	RTS
+overflow:
+	WSTR "dépassement dans le calcul:overflow"
+	WNL
+	ERROR
+pile_pleine:
+	WSTR "la pile est pleine"
+	WNL
+	ERROR
+dereferencement_null:
+	WSTR "Erreur : dereferencement de null"
+	WNL
+	ERROR
+zero_div_error_:
+	WSTR "Erreur : Division par zéro détectée à la ligne 108.56"
+	WNL
+	ERROR
+tas_plein:
+	WSTR "le tas est plein"
+	WNL
+	ERROR
+; end main program

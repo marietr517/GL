@@ -1,0 +1,6 @@
+{
+    float x = 5.9;
+    int y = (int)(x);
+    println("Flottant : ", x);
+    println("Entier après cast : ", y);
+}

@@ -1,0 +1,15 @@
+//description :
+//accès à un champs inconnu
+//resultat  :
+//  Error : 14:4: L'attribut b est introuvable dans la classe et ses classes sup !
+//identificateur non défini
+class Test{
+
+    protected int u;
+
+}
+
+{
+    Test t=new Test();
+    t.b;
+}

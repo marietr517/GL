@@ -1,0 +1,20 @@
+// Description:
+//    Test de comparaison entre deux floats littéraux.
+//
+// Résultats:
+//    vrai
+
+{
+    // Déclarations des variables flottantes
+    float valeur1 = 0.4, valeur2 = 0.2;
+
+    // Évaluation de la condition
+    boolean comparaison = (valeur1 > valeur2);
+
+    // Affichage du résultat
+    if (comparaison) {
+        println("vrai");
+    } else {
+        println("faux");
+    }
+}

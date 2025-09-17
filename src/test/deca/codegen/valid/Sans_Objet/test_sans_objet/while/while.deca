@@ -1,0 +1,8 @@
+{
+    int compteur = 0;
+    println("Début de la boucle while :");
+    while (compteur < 5) {
+        println("Compteur :", compteur);
+        compteur = compteur + 1;
+    }
+}

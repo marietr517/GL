@@ -1,0 +1,20 @@
+//Description
+//  override d'une methode avec une signature différente
+//resultat:
+//  Error :17:4: redéfinition invalide on a pas la meme signature 
+
+class A{
+
+    int x;
+
+    void setX(int y){
+        x = y;
+    }
+}
+
+class B extends A{
+
+    void setX(int y, int f){
+        x = y*f;
+    }
+}

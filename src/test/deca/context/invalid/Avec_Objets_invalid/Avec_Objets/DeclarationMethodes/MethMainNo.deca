@@ -1,0 +1,21 @@
+//Description : 
+//  Appel d'une methode pas sur l'objet appelant 
+//Resultat:
+//  Error :20:4: on peut pas appeler  une méthode dans le main sans préciser d'objet appelant
+
+class Test{
+    int x;
+    void setX(int y){
+        x=y;
+    }
+
+    void test(int y){
+        setX(y);
+        equals(this);
+    }
+}
+
+{
+    Test t=new Test();
+    setX(5);
+}

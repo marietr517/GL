@@ -1,0 +1,10 @@
+//Description
+//  Cast de deux classes qui extend Object
+//Résultat : 
+// Error : 9:6: le cast ici n'est pas possible
+
+class X {}
+class Y {}
+{
+    Y y = new X();
+}

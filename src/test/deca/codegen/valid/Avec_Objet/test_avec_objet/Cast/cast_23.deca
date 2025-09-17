@@ -1,0 +1,21 @@
+// Description : 
+// Cast entre float et int dans une méthode polymorphique.
+//
+// Résultat : 
+// Affiche "Valeur entière : 50" sur le terminal.
+
+class Parent {
+    float valeur = 50.5;
+
+    void afficher() {
+        int entier = (int)(valeur);
+        println("Valeur entière : " , entier);
+    }
+}
+
+class Enfant extends Parent {}
+
+{
+    Parent p = new Enfant();
+    p.afficher();
+}

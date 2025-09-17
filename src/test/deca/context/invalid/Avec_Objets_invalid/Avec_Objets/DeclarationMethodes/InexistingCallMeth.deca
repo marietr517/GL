@@ -1,0 +1,13 @@
+//Description : 
+//  appel d'une methode qui n'existe pas dans la classe
+//Resultat : 
+//  Error :12:11: La méthode equal est introuvable dans la classe et ses classes sup !
+
+
+
+
+class A{}
+{
+    A a = new A();
+    a.equal(a);
+}

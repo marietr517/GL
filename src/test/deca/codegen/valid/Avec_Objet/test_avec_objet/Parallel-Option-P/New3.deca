@@ -1,0 +1,11 @@
+//on va tester la génération avec l'option -P
+class A {
+    int x = 5;
+}
+
+{
+    A a;
+    if (a==null){
+        println(0);    // Devrait afficher null
+    } 
+}

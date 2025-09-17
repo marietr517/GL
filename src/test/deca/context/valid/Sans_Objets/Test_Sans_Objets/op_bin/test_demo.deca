@@ -1,0 +1,62 @@
+{
+    // ---------------------
+    // DÉCLARATIONS
+    // ---------------------
+    int  y, i=0, castZ;
+    float z,x;
+    boolean bothPositive;
+    int a = 10;
+    int b = 3;
+    float c = 2.5;
+    // ---------------------
+    // INSTRUCTIONS
+    // ---------------------
+    println("=== Demo pour compiler Deca ===");
+    println("Entrez un float x : ");
+    x = readFloat();
+    println("Entrez un int y : ");
+    y = readInt();
+    i=(5+3*9+6*5)/4*6-1+2+3;
+    if (y == 0) {
+        println("y == 0, impossible de calculer x / y !");
+    } else {
+        println("x / y = " , (x / y));
+    }
+    bothPositive = (x > 0) && (y > 0);
+    if (bothPositive) {
+        println("Les deux entiers saisis sont positifs !");
+    } else {
+        println("Au moins l'un des entiers n'est pas positif.");
+    }
+    println("Entrez un nombre flottant z : ");
+    z = readFloat();
+    castZ = (int)(z);
+    println("Valeur de z castée en int : " ,castZ);
+    if (castZ < 0) {
+        println("castZ est négatif.");
+    } else if (castZ == 0) {
+        println("castZ est égal à 0.");
+    } else {
+        println("castZ est positif.");
+    }
+    println("Comptons de 0 jusqu'à x (si x > 0) :");
+    while (i < x) {
+        println("i = " , i);
+        i = i + 1;
+    }
+    // --------------------
+    // Vérifications des calculs booléens et arithmétiques
+    // --------------------
+    println("=== Vérification des calculs ===");
+    println("Test des opérations arithmétiques :");
+    println("Les valeurs initiales sont :");
+    println("a = " , a , ", b = " , b , ", c = " , c);
+    println("Addition : a + b = " , (a + b)); // 10 + 3 = 13
+    println("Soustraction : a - b = " , (a - b)); // 10 - 3 = 7
+    println("Multiplication : a * b = " , (a * b)); // 10 * 3 = 30
+    println("Division entière : a / b = " , (a / b)); // 10 / 3 = 3
+    println("Division flottante : a / c = " , (a / c)); // 10 / 2.5 = 4.0
+    println("Modulo : a % b = " , (a % b)); // 10 % 3 = 1
+    println("=== Fin de la vérification ===");
+
+}

@@ -1,0 +1,7 @@
+//Description
+//classe fantome
+//resultat : 
+//Error :6:10: new doit etre utilisée avec une classe
+{
+    float f=new float();
+}

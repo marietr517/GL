@@ -1,0 +1,139 @@
+#include "Math.decah"
+
+{
+    // Déclaration des variables
+    float x;
+    float result;
+    Math M = new Math();
+    int entier;
+
+    // Test pour x = 0
+    x = 0.0;
+    result = M.cos(x);
+    println("cos(0) = ", result);
+
+    // Test pour 0.00001
+    x = 0.00001;
+    result = M.cos(x);
+    println("cos(0.00001) = ", result);
+
+    // Test pour 0.001
+    x = 0.001;
+    result = M.cos(x);
+    println("cos(0.001) = ", result);
+
+    // Test pour 0.1
+    x = 0.1;
+    result = M.cos(x);
+    println("cos(0.1) = ", result);
+
+    // Test pour 0.2
+    x = 0.2;
+    result = M.cos(x);
+    println("cos(0.2) = ", result);
+
+    // Test pour 0.3
+    x = 0.3;
+    result = M.cos(x);
+    println("cos(0.3) = ", result);
+
+    // Test pour 0.4
+    x = 0.4;
+    result = M.cos(x);
+    println("cos(0.4) = ", result);
+    
+    // Test pour 0.5
+    x = 0.5;
+    result = M.cos(x);
+    println("cos(0.5) = ", result);
+
+    // Test pour 0.8
+    x = 0.8;
+    result = M.cos(x);
+    println("cos(1.3) = ", result);
+
+    // Test pour pi/2
+    x = 3.1415927 / 2;
+    result = M.cos(x);
+    println("cos(pi/2) = ", result);
+
+    // Test pour pi
+    x = 3.1415927;
+    result = M.cos(x);
+    println("cos(pi) = ", result);
+
+    // Test pour -pi/2
+    x = -3.1415927 / 2;
+    result = M.cos(x);
+    println("cos(-pi/2) = ", result);
+
+
+    // Test pour partie entiere :
+    entier = M._partieEntiere(1.2);
+    println("E(1.2) = ", entier);
+
+    entier = M._partieEntiere(1.0);
+    println("E(1) = ", entier);
+
+    entier = M._partieEntiere(0.0);
+    println("E(0) = ", entier);
+
+    entier = M._partieEntiere(-1.2);
+    println("E(-1.2) = ", entier);
+
+    entier = M._partieEntiere(-1.0);
+    println("E(-1) = ", entier);
+
+    entier = M._logBase2(2.0);
+    println("log(2) = ", entier);
+
+    entier = M._logBase2(3.0);
+    println("log(3) = ", entier);
+
+    entier = M._logBase2(4.0);
+    println("log(4) = ", entier);
+
+    entier = M._logBase2(5.0);
+    println("log(5.0) = ", entier);
+
+    result = M._puissance(5);
+    println("2 puissance 5 = ", result);
+
+    // Test avec des valeurs différentes
+    x = 0.0;
+    result = M.ulp(x);
+    println("ULP(0.0) = ", result);
+
+    x = 1.0;
+    result = M.ulp(x);
+    println("ULP(1.0) = ", result);
+
+    x = 0.5;
+    result = M.ulp(x);
+    println("ULP(0.5) = ", result);
+    M._afficher(result);
+
+    x = 10.0;
+    result = M.ulp(x);
+    println("ULP(10.0) = ", result);
+    M._afficher(result);
+
+    x = -10.0;
+    result = M.ulp(x);
+    println("ULP(-10.0) = ", result);
+    M._afficher(1.7654321);
+
+    x = 1.17549435e-38; // Plus petit flottant positif normalisé
+    result = M.ulp(x);
+    println("ULP(smallest positive) = ", result);
+
+
+
+    //println("sin(0) = ", M.sin(0.0));
+    //println("sin(pi/6) = ", M.sin(3.1415927 / 6));
+    //println("sin(pi/4) = ", M.sin(3.1415927 / 4));
+    //println("sin(pi/3) = ", M.sin(3.1415927 / 3));
+    //println("sin(pi/2) = ", M.sin(3.1415927 / 2));
+    //println("sin(pi) = ", M.sin(3.1415927));
+
+}

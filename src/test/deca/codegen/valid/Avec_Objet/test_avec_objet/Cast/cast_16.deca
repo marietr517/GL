@@ -1,0 +1,17 @@
+// Description : 
+// Cast valide pour manipuler un champ partagé.
+//
+// Résultat : 
+// Affiche "Valeur : 50" sur le terminal.
+
+class General {
+    int valeur = 50;
+}
+
+class Specific extends General {}
+
+{
+    General g = new Specific();
+    int v = ((Specific)(g)).valeur;
+    println("Valeur : " , v);
+}

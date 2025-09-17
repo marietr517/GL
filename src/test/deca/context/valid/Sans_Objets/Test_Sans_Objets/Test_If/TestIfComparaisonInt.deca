@@ -1,0 +1,10 @@
+//gl 54
+// test valide pour un if(comparaison int)
+
+{
+    int i = 3 ;
+    int j = 2 ; 
+    if(j<i){
+        println(" TestIfComparaison je dois apparaitre");
+    }
+}

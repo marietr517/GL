@@ -1,0 +1,16 @@
+//Description : 
+//  instance of float
+//resultat : 
+//  Error :15:10: Le type cible de Instanceof n'est pas classe
+
+
+class A{
+    Object o=new A();
+}
+
+
+{
+    A a=new A();
+    boolean x;
+    x=a.o instanceof void;
+}

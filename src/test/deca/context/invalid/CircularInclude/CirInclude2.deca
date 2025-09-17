@@ -1,0 +1,22 @@
+//affiche une erreur à cause de l'importation circulaire
+#include "CirInclude1.deca"
+
+class Person {
+    int age;
+    void setAge(int age){
+        this.age = age;
+    }
+}
+
+{
+    Animal animal1 = new Animal();
+    Animal animal2 = new Animal();
+    animal1.setNbPattes(4);
+    animal2.setNbPattes(6);
+    
+    if (animal1.equals(animal2)) {
+        println("Test échoué : Les objets sont égaux.");
+    } else {
+        println("Test réussi : Les objets ne sont pas égaux.");
+    }
+}

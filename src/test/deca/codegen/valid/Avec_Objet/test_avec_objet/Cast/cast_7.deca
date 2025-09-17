@@ -1,0 +1,19 @@
+// Description : 
+// Cast pour appeler une méthode avec un paramètre.
+//
+// Résultat : 
+// Affiche "Aire : 50.0" sur le terminal.
+
+class Forme {}
+
+class Rectangle extends Forme {
+    float aire(float longueur, float largeur) {
+        return longueur * largeur;
+    }
+}
+
+{
+    Forme f = new Rectangle();
+    float a = ((Rectangle)(f)).aire(10.0, 5.0);
+    println("Aire : " , a);
+}

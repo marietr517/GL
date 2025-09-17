@@ -1,0 +1,11 @@
+// Description :
+//    declarations de champs avec visibilité par default et protected
+//
+// Results :
+//   compilation ok
+
+class X {
+    protected int integerField;
+    float floatField = 1.0f; // Default visibility
+    protected boolean booleanField;
+}

@@ -1,0 +1,14 @@
+//gl54
+// test invalide pour une expression invalide dans l'instruction
+
+
+{
+    int a = 1 ;
+    int b = 4 ;
+    int c ;
+
+    c = a && b ; 
+    //expression invalide 
+    //doit generer une erreur 
+
+}

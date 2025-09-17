@@ -1,0 +1,11 @@
+{
+    boolean test = true;
+    while(test){
+        println("Une itération de while");
+        test = false;
+    }
+
+    if (test == false){
+        println("La condition de sortie a été remplie, test = ", "false");
+    }
+}

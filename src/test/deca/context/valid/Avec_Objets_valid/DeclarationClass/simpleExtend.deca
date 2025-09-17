@@ -1,0 +1,9 @@
+// Description :
+//    Deux classes, une qui hérite de l'autre. Rien d'autre.
+//
+// Résultat :
+//    ok
+
+
+class Y {}
+class X extends Y {}

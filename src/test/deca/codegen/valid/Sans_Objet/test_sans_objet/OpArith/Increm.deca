@@ -1,0 +1,6 @@
+{int a = 5;
+int b = 10;
+println("Avant la mise à jour : ", a, " + ", b, " = ", a + b);
+a = a + 1;
+println("Après la mise à jour : ", a, " + ", b, " = ", a + b);
+}

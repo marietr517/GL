@@ -1,0 +1,398 @@
+	TSTO #19
+	BOV pile_pleine
+	ADDSP #19
+; start main program
+; Construction des tables des methodes
+; table de méthode object
+	LOAD #null, R0
+	STORE R0, 1(GB)
+	LOAD code.Object.equals, R0
+	STORE R0, 2(GB)
+; table de méthode A
+	LEA 1(GB), R0
+	STORE R0, 3(GB)
+	LOAD code.Object.equals, R0
+	STORE R0, 4(GB)
+	LOAD code.A.get, R0
+	STORE R0, 5(GB)
+	LOAD code.A.set, R0
+	STORE R0, 6(GB)
+; table de méthode B
+	LEA 3(GB), R0
+	STORE R0, 7(GB)
+	LOAD code.Object.equals, R0
+	STORE R0, 8(GB)
+	LOAD code.A.get, R0
+	STORE R0, 9(GB)
+	LOAD code.A.set, R0
+	STORE R0, 10(GB)
+	LOAD code.B.printValues, R0
+	STORE R0, 11(GB)
+	LOAD code.B.incrementValues, R0
+	STORE R0, 12(GB)
+; Main program
+; Beginning of main instructions:
+	NEW #3, R2
+	BOV tas_plein
+	LEA 3(GB), R0
+	STORE R0, 0(R2)
+	PUSH R2
+	BSR init.A
+	POP R2
+	STORE R2, 13(GB)
+	NEW #4, R2
+	BOV tas_plein
+	LEA 7(GB), R0
+	STORE R0, 0(R2)
+	PUSH R2
+	BSR init.B
+	POP R2
+	STORE R2, 14(GB)
+	LOAD #0, R2
+	STORE R2, 15(GB)
+	LOAD #null, R2
+	STORE R2, 16(GB)
+	LOAD #null, R2
+	STORE R2, 17(GB)
+	WSTR "Initial values of A:"
+	WNL
+	ADDSP #1
+	LOAD 13(GB), R1
+	STORE R1, 0(SP)
+	LOAD 0(SP), R1
+	CMP #null, R1
+	BEQ dereferencement_null
+	LOAD 0(R1), R1
+	BSR 2(R1)
+	LOAD R0, R1
+	SUBSP #1
+	WINT
+	WNL
+	ADDSP #2
+	LOAD 13(GB), R2
+	STORE R2, 0(SP)
+	LOAD #42, R2
+	STORE R2, -1(SP)
+	LOAD 0(SP), R2
+	CMP #null, R2
+	BEQ dereferencement_null
+	LOAD 0(R2), R2
+	BSR 3(R2)
+	SUBSP #2
+	WSTR "After setting x to 42:"
+	WNL
+	ADDSP #1
+	LOAD 13(GB), R1
+	STORE R1, 0(SP)
+	LOAD 0(SP), R1
+	CMP #null, R1
+	BEQ dereferencement_null
+	LOAD 0(R1), R1
+	BSR 2(R1)
+	LOAD R0, R1
+	SUBSP #1
+	WINT
+	WNL
+	WSTR "Initial values of B:"
+	WNL
+	ADDSP #1
+	LOAD 14(GB), R2
+	STORE R2, 0(SP)
+	LOAD 0(SP), R2
+	CMP #null, R2
+	BEQ dereferencement_null
+	LOAD 0(R2), R2
+	BSR 4(R2)
+	SUBSP #1
+E_Cond_22_4:
+	LOAD 15(GB), R2
+	CMP #3, R2
+	SLT R2
+	CMP #1, R2
+	BNE E_Sortie_22_4
+E_Debut_22_4:
+	WSTR "Iteration: "
+	LOAD 15(GB), R1
+	WINT
+	WNL
+	ADDSP #1
+	LOAD 14(GB), R2
+	STORE R2, 0(SP)
+	LOAD 0(SP), R2
+	CMP #null, R2
+	BEQ dereferencement_null
+	LOAD 0(R2), R2
+	BSR 5(R2)
+	SUBSP #1
+	ADDSP #1
+	LOAD 14(GB), R2
+	STORE R2, 0(SP)
+	LOAD 0(SP), R2
+	CMP #null, R2
+	BEQ dereferencement_null
+	LOAD 0(R2), R2
+	BSR 4(R2)
+	SUBSP #1
+	LOAD 15(GB), R2
+	ADD #1, R2
+	BOV overflow
+	STORE R2, 15(GB)
+	BRA E_Cond_22_4
+E_Sortie_22_4:
+	LOAD 14(GB), R2
+	CMP #null, R2
+	BEQ dereferencement.null
+	LOAD 3(R2), R2
+	CMP #0x1.4p2, R2
+	SGT R2
+	CMP #0, R2
+	BEQ Else_30_4
+	WSTR "z in B is greater than 5"
+	WNL
+	BRA EndIf_30_4
+Else_30_4:
+	WSTR "z in B is less than or equal to 5"
+	WNL
+EndIf_30_4:
+	LOAD 14(GB), R2
+	STORE R2, 16(GB)
+	WSTR "Accessing x from ref:"
+	WNL
+	ADDSP #1
+	LOAD 16(GB), R1
+	STORE R1, 0(SP)
+	LOAD 0(SP), R1
+	CMP #null, R1
+	BEQ dereferencement_null
+	LOAD 0(R1), R1
+	BSR 2(R1)
+	LOAD R0, R1
+	SUBSP #1
+	WINT
+	WNL
+	LOAD 16(GB), R2
+	CMP #null, R2
+	BEQ instanceof_false42.12
+	LOAD 0(R2), R2
+	LEA 7(GB), R3
+instanceof_check42.12:
+	CMP R3, R2
+	BEQ instanceof_true42.12
+	CMP #null, R2
+	BEQ instanceof_false42.12
+	LOAD 0(R2), R2
+	BRA instanceof_check42.12
+instanceof_true42.12:
+	LOAD #1, R2
+	BRA instanceof_end42.12
+instanceof_false42.12:
+	LOAD #0, R2
+instanceof_end42.12:
+	CMP #0, R2
+	BEQ Else_42_4
+	LOAD 16(GB), R2
+	CMP #null, R2
+	BEQ Cast_Possible43.18
+	LOAD 0(R2), R3
+Cast_Check43.18:
+	LEA 7(GB), R4
+	CMP R3, R4
+	BEQ Cast_Possible43.18
+	CMP #null, R3
+	BEQ Cast_Not_Possible43.18
+	LOAD 0(R3), R3
+	BRA Cast_Check43.18
+Cast_Not_Possible43.18:
+	WSTR "Erreur : Cast non possible"
+	WNL
+	ERROR
+Cast_Possible43.18:
+Cast_End43.18:
+	STORE R2, 17(GB)
+	WSTR "Casted successfully to B:"
+	WNL
+	ADDSP #1
+	LOAD 17(GB), R2
+	STORE R2, 0(SP)
+	LOAD 0(SP), R2
+	CMP #null, R2
+	BEQ dereferencement_null
+	LOAD 0(R2), R2
+	BSR 4(R2)
+	SUBSP #1
+	BRA EndIf_42_4
+Else_42_4:
+	WSTR "Cast failed"
+	WNL
+EndIf_42_4:
+	HALT
+; End Main program
+; code de la méthode equals de la classe Object
+code.Object.equals:
+	TSTO #1
+	BOV pile_pleine
+	PUSH R2
+	LOAD -2(LB), R2
+	LOAD -3(LB), R0
+	CMP R2, R0
+	BEQ object.EqualTrue
+	LOAD #0, R0
+	BRA equals.End
+object.EqualTrue:
+	LOAD #1, R0
+equals.End:
+	POP R2
+	RTS
+; Initialiasation des champs de  A
+init.A:
+; Initialisation de  A.x
+	LOAD #1, R0
+	LOAD -2(LB), R1
+	STORE R0, 1(R1)
+; Initialisation de  A.y
+	LOAD #2, R0
+	LOAD -2(LB), R1
+	STORE R0, 2(R1)
+	RTS
+; code de la méthode get
+code.A.get:
+	TSTO #2
+	BOV pile_pleine
+	PUSH R2
+	PUSH R3
+	LOAD -2(LB), R0
+	CMP #null, R0
+	BEQ dereferencement.null
+	LOAD 1(R0), R0
+	BRA fin.A.get
+	WSTR "Erreur : sortie de la méthode A.get sans return"
+	WNL
+	ERROR
+fin.A.get:
+	POP R3
+	POP R2
+	RTS
+; code de la méthode set
+code.A.set:
+	TSTO #2
+	BOV pile_pleine
+	PUSH R2
+	PUSH R3
+	LOAD -3(LB), R2
+	LOAD -2(LB), R3
+	CMP #null, R3
+	BEQ dereferencement.null
+	STORE R2, 1(R3)
+fin.A.set:
+	POP R3
+	POP R2
+	RTS
+; Initialiasation des champs de  B
+init.B:
+	TSTO #3
+	BOV pile_pleine
+	LOAD -2(LB), R1
+; Initialisation de  B.z
+	LOAD #0x0.0p0, R0
+	STORE R0, 3(R1)
+; Appel de l'initialisation des champs hérités de A
+	PUSH R1
+	BSR init.A
+	SUBSP #1
+; Initialisation explicite de  B.z
+	LOAD -2(LB), R1
+	LOAD #0x1.91eb86p1, R0
+	STORE R0, 3(R1)
+	RTS
+; code de la méthode printValues
+code.B.printValues:
+	TSTO #2
+	BOV pile_pleine
+	PUSH R2
+	PUSH R3
+	WSTR "x = "
+	LOAD -2(LB), R1
+	CMP #null, R1
+	BEQ dereferencement.null
+	LOAD 1(R1), R1
+	WINT
+	WNL
+	WSTR "y = "
+	LOAD -2(LB), R1
+	CMP #null, R1
+	BEQ dereferencement.null
+	LOAD 2(R1), R1
+	WINT
+	WNL
+	WSTR "z = "
+	LOAD -2(LB), R1
+	CMP #null, R1
+	BEQ dereferencement.null
+	LOAD 3(R1), R1
+	WFLOAT
+	WNL
+fin.B.printValues:
+	POP R3
+	POP R2
+	RTS
+; code de la méthode incrementValues
+code.B.incrementValues:
+	TSTO #2
+	BOV pile_pleine
+	PUSH R2
+	PUSH R3
+	LOAD -2(LB), R2
+	CMP #null, R2
+	BEQ dereferencement.null
+	LOAD 1(R2), R2
+	ADD #1, R2
+	BOV overflow
+	LOAD -2(LB), R3
+	CMP #null, R3
+	BEQ dereferencement.null
+	STORE R2, 1(R3)
+	LOAD -2(LB), R2
+	CMP #null, R2
+	BEQ dereferencement.null
+	LOAD 2(R2), R2
+	ADD #1, R2
+	BOV overflow
+	LOAD -2(LB), R3
+	CMP #null, R3
+	BEQ dereferencement.null
+	STORE R2, 2(R3)
+	LOAD -2(LB), R2
+	CMP #null, R2
+	BEQ dereferencement.null
+	LOAD 3(R2), R2
+	ADD #0x1.0p0, R2
+	BOV overflow
+	LOAD -2(LB), R3
+	CMP #null, R3
+	BEQ dereferencement.null
+	STORE R2, 3(R3)
+fin.B.incrementValues:
+	POP R3
+	POP R2
+	RTS
+overflow:
+	WSTR "dépassement dans le calcul:overflow"
+	WNL
+	ERROR
+pile_pleine:
+	WSTR "la pile est pleine"
+	WNL
+	ERROR
+dereferencement_null:
+	WSTR "Erreur : dereferencement de null"
+	WNL
+	ERROR
+dereferencement.null:
+	WSTR "Erreur : dereferencement de null"
+	WNL
+	ERROR
+tas_plein:
+	WSTR "le tas est plein"
+	WNL
+	ERROR
+; end main program

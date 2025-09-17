@@ -1,0 +1,21 @@
+	TSTO #2
+	BOV pile_pleine
+; start main program
+; Main program
+; Beginning of main instructions:
+	ADDSP #1
+	LOAD #1, R2
+	CMP #2, R2
+	SEQ R2
+	STORE R2, 1(GB)
+	ADDSP #1
+	LOAD #1, R2
+	CMP #1, R2
+	SEQ R2
+	STORE R2, 2(GB)
+	HALT
+pile_pleine:
+	WSTR "la pile est pleine"
+	WNL
+	ERROR
+; end main program

@@ -1,0 +1,16 @@
+
+//Description : 
+//probleme de polymorphisme B ne peut pas etre un A 
+
+//resultat :  
+//  Error :16:6:le cast ici n'est pas possible
+
+class B {}
+
+class A extends B{
+    int x;
+}
+
+{
+    A x = new B();
+}

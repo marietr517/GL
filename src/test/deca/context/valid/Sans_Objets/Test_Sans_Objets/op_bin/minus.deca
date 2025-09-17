@@ -1,0 +1,19 @@
+// Description:
+//    Programme minimaliste utilisant println pour tester minus.
+//
+// Resultats:
+//    2
+//    2.0
+//    -8
+//    -8.0
+//
+// Historique:
+//    cree le 02/01/2025
+
+{
+        println(5 - 3);
+        println(5 - 3.0);
+        println(-5 - 3);
+        println(-5 - 3.0);
+
+}

@@ -1,0 +1,8 @@
+//gl54
+//test valide pour une division de int par int 
+
+{
+    int i = 3 ;
+    int j = 1;
+    println(j/i);
+}

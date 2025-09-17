@@ -1,0 +1,22 @@
+// Description : 
+// Utilisation d'un constructeur avec paramètres.
+//
+// Résultat : 
+// Affiche "Valeur : 10" sur le terminal.
+//
+
+class MyClass {
+    int value;
+    void MyClass (int v) {
+        this.value = v;
+    }
+    void display() {
+        println("Valeur : " , this.value);
+    }
+}
+
+{
+    MyClass obj = new MyClass();
+    obj.MyClass(10);
+    obj.display();
+}

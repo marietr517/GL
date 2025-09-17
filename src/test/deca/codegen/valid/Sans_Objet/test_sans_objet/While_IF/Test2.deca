@@ -1,0 +1,22 @@
+{
+    int i = 1;
+    while (i <= 5) {
+        println("Premier while : itération ", i);
+        i = i + 1;
+    }
+
+    while (i > 2) {
+        if (i % 2 == 0) {
+            println("Deuxième while : i est pair, i=", i);
+        } else {
+            println("Deuxième while : i est impair, i=", i);
+        }
+        i = i - 1;
+    }
+
+    while (i == 2) {
+        println("Troisième while : i est égal à 2, on double i");
+        i = i * 2;
+    }
+
+}

@@ -1,0 +1,16 @@
+// Description : 
+// Appel d'une méthode avec des arguments float.
+//
+// Résultat : 
+// Affiche "Somme des floats : 3.6" sur le terminal.
+
+class Operateur {
+    void addition(float a, float b) {
+        println("Somme des floats : " , (a + b));
+    }
+}
+
+{
+    Operateur obj = new Operateur();
+    obj.addition(1.1, 2.5);
+}

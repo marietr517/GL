@@ -1,0 +1,7 @@
+//gl54
+//test invalide pour un assigne de string à un float
+
+{
+    float x ;
+    x = "Texte" ; 
+}

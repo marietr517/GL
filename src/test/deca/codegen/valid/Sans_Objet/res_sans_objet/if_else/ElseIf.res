@@ -1,0 +1,1 @@
+Condition égalité zéro

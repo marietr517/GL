@@ -1,0 +1,7 @@
+//gl54
+// test invalide pour un assign de striIntng à un boolean
+
+{
+    boolean b ;
+    b = 4 ; 
+}

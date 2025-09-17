@@ -1,0 +1,19 @@
+// Description : 
+// Cast utilisé avec une méthode générique.
+//
+// Résultat : 
+// Affiche "Hello World!" sur le terminal.
+
+class Parent {
+    void direBonjour() {
+        println("Hello World!");
+    }
+}
+
+class Fille extends Parent {}
+
+{
+    Parent p = new Fille();
+    Fille f = (Fille)(p);
+    f.direBonjour();
+}

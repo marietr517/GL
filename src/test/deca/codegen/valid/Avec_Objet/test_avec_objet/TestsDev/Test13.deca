@@ -1,0 +1,32 @@
+class A {
+    float value;
+
+    void init(float value) {
+        this.value = value;
+    }
+}
+
+class B extends A {
+    float floatValue;
+
+    void init(float value) {
+        this.value = value;
+    }
+}
+
+{
+    A objA = new A();
+    B objB = new B();
+    float negA;
+    float negB;
+
+    objA.init(10.0);
+    objB.init(-15.0);
+
+    negA = -objA.value;
+    negB = -(objB.value);
+
+    print("L'opposé de 10 est :  " , negA); // Affiche -10
+    println("");
+    print("L'opposé de -15 est :  " , negB); // Affiche  15
+}

@@ -1,0 +1,8 @@
+//gl 54
+//test invalid pour un condition du if pas boolean
+
+{
+    if("True"){
+        println("Testinvalid");
+    }
+}

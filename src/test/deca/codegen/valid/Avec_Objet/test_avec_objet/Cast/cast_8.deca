@@ -1,0 +1,17 @@
+// Description : 
+// Cast pour accéder à un champ spécifique lors de l'initialisation.
+//
+// Résultat : 
+// Affiche "Longueur : 20.0" sur le terminal.
+
+class Forme {}
+
+class Rectangle extends Forme {
+    float longueur = 20.0;
+}
+
+{
+    Forme f = new Rectangle();
+    float l = ((Rectangle)(f)).longueur;
+    println("Longueur : " , l);
+}

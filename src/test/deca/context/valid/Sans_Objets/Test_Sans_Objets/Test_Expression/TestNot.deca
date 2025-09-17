@@ -1,0 +1,7 @@
+//gl54
+//test valid pour not bool
+
+{
+    boolean bool ;
+    bool = !true ;
+}

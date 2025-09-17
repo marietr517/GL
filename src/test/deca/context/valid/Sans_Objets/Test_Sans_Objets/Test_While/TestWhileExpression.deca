@@ -1,0 +1,12 @@
+//gl54
+//test valid pour boucle while (expressionbool)
+
+{
+    boolean bool = true ;
+    while(!(!bool)){
+        println("TestWhileExpression je dois apparaitre  ");
+        bool = false ; 
+    }
+    println("J'ai quitte la boucle while bien ");
+    
+}

@@ -1,0 +1,16 @@
+//Description
+//  instanceof d'un champ inexistant 
+//Resultat : 
+//  Error :15:6: L'attribut xest introuvable dans la classe et ses classes sup !
+
+class A{
+    void test(){}
+}
+
+
+{
+
+    boolean x;
+    A a=new A();
+    x=a.x instanceof A;
+}

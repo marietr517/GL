@@ -1,0 +1,17 @@
+// Description : 
+// Cast pour accéder à un champ avec une initialisation locale.
+//
+// Résultat : 
+// Affiche "Valeur : 100" sur le terminal.
+
+class Parent {}
+
+class Fille extends Parent {
+    int valeur = 100;
+}
+
+{
+    Parent p = new Fille();
+    int val = ((Fille)(p)).valeur;
+    println("Valeur : " , val);
+}

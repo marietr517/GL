@@ -1,0 +1,8 @@
+//gl54
+// test invalid avec une somme de int est string 
+{
+    
+    println(3 + "Texte");
+
+    //doit generer une  erreur 
+}

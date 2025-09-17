@@ -1,0 +1,13 @@
+// Description :
+//    Méthode de type float qui retourne un int (conversion implicite autorisée).
+//
+// Réponse :
+//    ok
+
+class A {
+    int entier; // Champ entier
+
+    float test() {
+        return this.entier; // Retourne un int, converti implicitement en float
+    }
+}

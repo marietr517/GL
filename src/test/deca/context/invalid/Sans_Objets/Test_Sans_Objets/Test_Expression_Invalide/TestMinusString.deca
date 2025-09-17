@@ -1,0 +1,8 @@
+//gl54
+// test invalid avec un minus string
+{
+    
+    string s = - "Texte" ;
+
+    //doit generer une  erreur 
+}

@@ -1,0 +1,19 @@
+// Description : 
+// Cast valide suivi d'une méthode avec un calcul.
+//
+// Résultat : 
+// Affiche "Résultat final : 64.0" sur le terminal.
+
+class Base {}
+
+class Power extends Base {
+    float carre(float x) {
+        return x * x;
+    }
+}
+
+{
+    Base b = new Power();
+    float res = ((Power)(b)).carre(8.0);
+    println("Résultat final : " , res);
+}

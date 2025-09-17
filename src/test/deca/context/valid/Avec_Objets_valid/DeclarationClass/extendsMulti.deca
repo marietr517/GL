@@ -1,0 +1,18 @@
+// Description :
+//    Ce programme définit une hiérarchie de classes minimaliste avec 10 niveaux d'extensions.
+//    Les classes ne contiennent ni champs ni méthodes, et aucun point d'entrée `main` n'est présent.
+//
+// Résultat :
+//    Compilation réussie.
+//
+class X {}
+class Y extends X {}
+class Z extends X {}
+class W extends X {}
+class V extends X {}
+class U extends V {}
+class T extends V {}
+class S extends T {}
+class R extends S {}
+class Q extends R {}
+class P extends S {}

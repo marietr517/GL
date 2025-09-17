@@ -1,0 +1,15 @@
+// Description :
+//    Test de l'opérateur `instanceof` sur un attribut de type classe.
+//
+// Résultats :
+//    ok
+//
+
+class X {
+    Object objet = new X(); // Attribut de type Object initialisé avec une instance de X
+}
+
+{
+    X instanceX = new X();
+    boolean estInstanceDeX = instanceX.objet instanceof X; // Vérifie si l'attribut objet est une instance de X
+}

@@ -1,0 +1,245 @@
+	TSTO #15
+	BOV pile_pleine
+	ADDSP #15
+; start main program
+; Construction des tables des methodes
+; table de méthode object
+	LOAD #null, R0
+	STORE R0, 1(GB)
+	LOAD code.Object.equals, R0
+	STORE R0, 2(GB)
+; table de méthode A
+	LEA 1(GB), R0
+	STORE R0, 3(GB)
+	LOAD code.Object.equals, R0
+	STORE R0, 4(GB)
+	LOAD code.A.init, R0
+	STORE R0, 5(GB)
+; table de méthode B
+	LEA 3(GB), R0
+	STORE R0, 6(GB)
+	LOAD code.Object.equals, R0
+	STORE R0, 7(GB)
+	LOAD code.B.init, R0
+	STORE R0, 8(GB)
+; Main program
+; Beginning of main instructions:
+	NEW #2, R2
+	BOV tas_plein
+	LEA 3(GB), R0
+	STORE R0, 0(R2)
+	PUSH R2
+	BSR init.A
+	POP R2
+	STORE R2, 9(GB)
+	NEW #2, R2
+	BOV tas_plein
+	LEA 3(GB), R0
+	STORE R0, 0(R2)
+	PUSH R2
+	BSR init.A
+	POP R2
+	STORE R2, 10(GB)
+	LOAD 9(GB), R2
+	STORE R2, 11(GB)
+	NEW #3, R2
+	BOV tas_plein
+	LEA 6(GB), R0
+	STORE R0, 0(R2)
+	PUSH R2
+	BSR init.B
+	POP R2
+	STORE R2, 12(GB)
+	ADDSP #2
+	LOAD 9(GB), R2
+	STORE R2, 0(SP)
+	LOAD #5, R2
+	STORE R2, -1(SP)
+	LOAD 0(SP), R2
+	CMP #null, R2
+	BEQ dereferencement_null
+	LOAD 0(R2), R2
+	BSR 2(R2)
+	SUBSP #2
+	ADDSP #2
+	LOAD 10(GB), R2
+	STORE R2, 0(SP)
+	LOAD #10, R2
+	STORE R2, -1(SP)
+	LOAD 0(SP), R2
+	CMP #null, R2
+	BEQ dereferencement_null
+	LOAD 0(R2), R2
+	BSR 2(R2)
+	SUBSP #2
+	ADDSP #2
+	LOAD 12(GB), R2
+	STORE R2, 0(SP)
+	LOAD #15, R2
+	STORE R2, -1(SP)
+	LOAD 0(SP), R2
+	CMP #null, R2
+	BEQ dereferencement_null
+	LOAD 0(R2), R2
+	BSR 2(R2)
+	SUBSP #2
+	LOAD 9(GB), R2
+	LOAD 10(GB), R3
+	CMP R3, R2
+	SEQ R2
+	CMP #0, R2
+	BEQ Else_27_4
+	LOAD #1, R1
+	WINT
+	BRA EndIf_27_4
+Else_27_4:
+	LOAD #0, R1
+	WINT
+EndIf_27_4:
+	WSTR "  Rep attendue: faux obj1   obj2 pointent vers des objets différents"
+	WNL
+	LOAD 9(GB), R2
+	LOAD 11(GB), R3
+	CMP R3, R2
+	SEQ R2
+	CMP #0, R2
+	BEQ Else_34_4
+	LOAD #1, R1
+	WINT
+	BRA EndIf_34_4
+Else_34_4:
+	LOAD #0, R1
+	WINT
+EndIf_34_4:
+	WSTR "  Rep attendue: true, car obj3 pointe vers le même objet que obj1  "
+	WNL
+	LOAD 9(GB), R2
+	LOAD 10(GB), R3
+	CMP R3, R2
+	SNE R2
+	CMP #0, R2
+	BEQ Else_41_4
+	LOAD #1, R1
+	WINT
+	BRA EndIf_41_4
+Else_41_4:
+	LOAD #0, R1
+	WINT
+EndIf_41_4:
+	WSTR "  Rep attendue: true, car obj1   et obj2 sont différents"
+	WNL
+	LOAD 9(GB), R2
+	LOAD #null, R3
+	CMP R3, R2
+	SEQ R2
+	CMP #0, R2
+	BEQ Else_49_4
+	LOAD #1, R1
+	WINT
+	BRA EndIf_49_4
+Else_49_4:
+	LOAD #0, R1
+	WINT
+EndIf_49_4:
+	WSTR "  Rep attendue: false, car obj1   n'est pas null"
+	WNL
+	LOAD 12(GB), R2
+	LOAD #null, R3
+	CMP R3, R2
+	SNE R2
+	CMP #0, R2
+	BEQ Else_56_4
+	LOAD #1, R1
+	WINT
+	BRA EndIf_56_4
+Else_56_4:
+	LOAD #0, R1
+	WINT
+EndIf_56_4:
+	WSTR "  Rep attendue: true objB n'est pas null"
+	WNL
+	HALT
+; End Main program
+; code de la méthode equals de la classe Object
+code.Object.equals:
+	TSTO #1
+	BOV pile_pleine
+	PUSH R2
+	LOAD -2(LB), R2
+	LOAD -3(LB), R0
+	CMP R2, R0
+	BEQ object.EqualTrue
+	LOAD #0, R0
+	BRA equals.End
+object.EqualTrue:
+	LOAD #1, R0
+equals.End:
+	POP R2
+	RTS
+; Initialiasation des champs de  A
+init.A:
+; Initialisation de  A.value
+	LOAD #0, R0
+	LOAD -2(LB), R1
+	STORE R0, 1(R1)
+	RTS
+; code de la méthode init
+code.A.init:
+	TSTO #2
+	BOV pile_pleine
+	PUSH R2
+	PUSH R3
+	LOAD -3(LB), R2
+	LOAD -2(LB), R3
+	CMP #null, R3
+	BEQ dereferencement.null
+	STORE R2, 1(R3)
+fin.A.init:
+	POP R3
+	POP R2
+	RTS
+; Initialiasation des champs de  B
+init.B:
+	TSTO #3
+	BOV pile_pleine
+	LOAD -2(LB), R1
+; Initialisation de  B.floatValue
+	LOAD #0x0.0p0, R0
+	STORE R0, 2(R1)
+; Appel de l'initialisation des champs hérités de A
+	PUSH R1
+	BSR init.A
+	SUBSP #1
+	RTS
+; code de la méthode init
+code.B.init:
+	TSTO #2
+	BOV pile_pleine
+	PUSH R2
+	PUSH R3
+	LOAD -3(LB), R2
+	LOAD -2(LB), R3
+	CMP #null, R3
+	BEQ dereferencement.null
+	STORE R2, 1(R3)
+fin.B.init:
+	POP R3
+	POP R2
+	RTS
+pile_pleine:
+	WSTR "la pile est pleine"
+	WNL
+	ERROR
+dereferencement_null:
+	WSTR "Erreur : dereferencement de null"
+	WNL
+	ERROR
+dereferencement.null:
+	WSTR "Erreur : dereferencement de null"
+	WNL
+	ERROR
+tas_plein:
+	WSTR "le tas est plein"
+	WNL
+	ERROR
+; end main program

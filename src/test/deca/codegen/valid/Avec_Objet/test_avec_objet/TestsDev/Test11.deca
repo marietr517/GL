@@ -1,0 +1,27 @@
+class A {
+    int value;
+
+    void init(int value) {
+        this.value = value;
+    }
+}
+
+class B extends A {
+    float floatValue;
+
+    void init(int value) {
+        this.value = value;
+    }
+}
+
+{
+    A objA = new A();
+    B objB = new B();
+
+    objA.init(20);
+    objB.init(35);
+
+    print(objA.value);
+    println ("");
+    printx((float)(objB.value));
+}

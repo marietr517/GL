@@ -1,0 +1,13 @@
+// Description :
+//    Test de base pour le instanceof
+//
+// Résultats :
+//    ok
+//
+
+class A {}
+
+{
+    A instanceA = new A();
+    boolean estInstance = instanceA instanceof A; // Vérifie si instanceA est de type A
+}

@@ -1,0 +1,26 @@
+// Description:
+//    Test de déclaration de variables en réalisant plusieurs opérations.
+//
+// Résultats:
+//39
+//1
+//4
+//160
+
+
+{
+    // Déclarations
+    int a, b, c, d;
+
+    // Initialisations
+    a = 2 * 6 + 5 * 4 - 10 + 30 - 13;
+    b = a / 21;
+    c = 20 % 8;
+    d = (a + b) * c;
+
+    // Affichage
+    println(a);
+    println(b);
+    println(c);
+    println(d);
+}

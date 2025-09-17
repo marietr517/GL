@@ -1,0 +1,20 @@
+// Description :
+//    Test de l'appel de la méthode equals dans une méthode d'une classe.
+//
+// Résultat :
+//    Compilation réussie.
+
+class X {}
+class Y extends Object {}
+class Z extends X {
+    void tester(Object obj, W w) {
+        this.equals(this); // Appel equals avec l'objet actuel
+        this.equals(obj);  // Appel equals avec un paramètre Object
+        this.equals(w);    // Appel equals avec un paramètre d'une classe dérivée
+    }
+}
+class W extends Y {
+    boolean equals(Object obj) {
+        return true; // Redéfinition de equals pour tjrs retourner true
+    }
+}

@@ -1,0 +1,10 @@
+//test d'un champ float qui appelle une methode d'une class
+
+//resultat: 
+//  Error : 9:12: l'appel doit etre fait sur un objet de type classe
+// l'appel doit etre fait sur un objet de type classe
+{
+    float y=0.0;
+    Object o=new Object();
+    y.equals(o);
+}

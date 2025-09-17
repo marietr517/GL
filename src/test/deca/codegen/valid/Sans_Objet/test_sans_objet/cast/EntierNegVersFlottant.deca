@@ -1,0 +1,6 @@
+{
+    int a = -42;
+    float b = (float)(a);
+    println("Entier : ", a);
+    println("Flottant après cast : ", b);
+}

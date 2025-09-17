@@ -1,0 +1,10 @@
+// Description:
+//   Double définition d'une classe qui hérite d'une autre 
+//
+// Resultats:
+//   Error :10:0: classe deja définie
+
+
+class A {}
+class B {}
+class A extends B{}

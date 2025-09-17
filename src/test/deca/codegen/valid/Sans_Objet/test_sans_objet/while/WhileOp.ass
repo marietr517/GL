@@ -1,0 +1,224 @@
+	TSTO #5
+	BOV pile_pleine
+	ADDSP #5
+; start main program
+; Construction des tables des methodes
+; table de méthode object
+	LOAD #null, R0
+	STORE R0, 1(GB)
+	LOAD code.Object.equals, R0
+	STORE R0, 2(GB)
+; Main program
+; Beginning of main instructions:
+	LOAD #2, R2
+	STORE R2, 3(GB)
+	LOAD #4, R2
+	STORE R2, 4(GB)
+	LOAD #3, R2
+	STORE R2, 5(GB)
+E_Cond_26_4:
+	LOAD 3(GB), R2
+	CMP #1, R2
+	SGE R2
+	CMP #0, R2
+	BEQ false_and_26_20
+	LOAD 4(GB), R2
+	CMP #5, R2
+	SLE R2
+	CMP #0, R2
+	BEQ false_and_26_20
+	LOAD #1, R2
+	BRA end_and_26_20
+false_and_26_20:
+	LOAD #0, R2
+end_and_26_20:
+	CMP #1, R2
+	BNE E_Sortie_26_4
+E_Debut_26_4:
+	WSTR "Entrée dans le premier while"
+	WNL
+	LOAD 3(GB), R2
+	SUB #1, R2
+	BOV overflow
+	STORE R2, 3(GB)
+	LOAD 4(GB), R2
+	ADD #1, R2
+	BOV overflow
+	STORE R2, 4(GB)
+	BRA E_Cond_26_4
+E_Sortie_26_4:
+E_Cond_33_4:
+	LOAD 3(GB), R2
+	CMP #1, R2
+	SLT R2
+	CMP #1, R2
+	BEQ true_or_33_19
+	LOAD 4(GB), R2
+	CMP #3, R2
+	SGT R2
+	CMP #1, R2
+	BEQ true_or_33_19
+	LOAD #0, R2
+	BRA end_or_33_19
+true_or_33_19:
+	LOAD #1, R2
+end_or_33_19:
+	CMP #1, R2
+	BNE E_Sortie_33_4
+E_Debut_33_4:
+	WSTR "Entrée dans le deuxième while"
+	WNL
+	LOAD 3(GB), R2
+	ADD #1, R2
+	BOV overflow
+	STORE R2, 3(GB)
+	LOAD 4(GB), R2
+	SUB #1, R2
+	BOV overflow
+	STORE R2, 4(GB)
+	BRA E_Cond_33_4
+E_Sortie_33_4:
+E_Cond_40_4:
+	LOAD 3(GB), R2
+	CMP #1, R2
+	SEQ R2
+	CMP #0, R2
+	BEQ false_and_40_11
+	LOAD 4(GB), R2
+	CMP #2, R2
+	SGE R2
+	CMP #0, R2
+	BEQ false_and_40_11
+	LOAD #1, R2
+	BRA end_and_40_11
+false_and_40_11:
+	LOAD #0, R2
+end_and_40_11:
+	CMP #1, R2
+	BEQ true_or_40_34
+	LOAD 3(GB), R2
+	CMP #2, R2
+	SEQ R2
+	CMP #0, R2
+	BEQ false_and_40_37
+	LOAD 4(GB), R2
+	CMP #1, R2
+	SLE R2
+	CMP #0, R2
+	BEQ false_and_40_37
+	LOAD #1, R2
+	BRA end_and_40_37
+false_and_40_37:
+	LOAD #0, R2
+end_and_40_37:
+	CMP #1, R2
+	BEQ true_or_40_34
+	LOAD #0, R2
+	BRA end_or_40_34
+true_or_40_34:
+	LOAD #1, R2
+end_or_40_34:
+	CMP #1, R2
+	BNE E_Sortie_40_4
+E_Debut_40_4:
+	WSTR "Entrée dans le troisième while"
+	WNL
+	LOAD 3(GB), R2
+	MUL #2, R2
+	BOV overflow
+	STORE R2, 3(GB)
+	LOAD 4(GB), R2
+	SUB #1, R2
+	BOV overflow
+	STORE R2, 4(GB)
+	BRA E_Cond_40_4
+E_Sortie_40_4:
+E_Cond_47_4:
+	LOAD 5(GB), R2
+	CMP #0, R2
+	SGT R2
+	CMP #0, R2
+	BEQ false_and_47_19
+	LOAD 4(GB), R2
+	CMP #0, R2
+	SGT R2
+	CMP #0, R2
+	BEQ false_and_47_19
+	LOAD #1, R2
+	BRA end_and_47_19
+false_and_47_19:
+	LOAD #0, R2
+end_and_47_19:
+	CMP #1, R2
+	BNE E_Sortie_47_4
+E_Debut_47_4:
+	WSTR "Entrée dans le quatrième while"
+	WNL
+	LOAD 5(GB), R2
+	SUB #1, R2
+	BOV overflow
+	STORE R2, 5(GB)
+	LOAD 4(GB), R2
+	SUB #1, R2
+	BOV overflow
+	STORE R2, 4(GB)
+	BRA E_Cond_47_4
+E_Sortie_47_4:
+E_Cond_54_4:
+	LOAD 3(GB), R2
+	CMP #2, R2
+	SGT R2
+	CMP #1, R2
+	BEQ true_or_54_19
+	LOAD 5(GB), R2
+	CMP #1, R2
+	SLE R2
+	CMP #1, R2
+	BEQ true_or_54_19
+	LOAD #0, R2
+	BRA end_or_54_19
+true_or_54_19:
+	LOAD #1, R2
+end_or_54_19:
+	CMP #1, R2
+	BNE E_Sortie_54_4
+E_Debut_54_4:
+	WSTR "Entrée dans le cinquième while"
+	WNL
+	LOAD 3(GB), R2
+	SUB #1, R2
+	BOV overflow
+	STORE R2, 3(GB)
+	LOAD 5(GB), R2
+	ADD #1, R2
+	BOV overflow
+	STORE R2, 5(GB)
+	BRA E_Cond_54_4
+E_Sortie_54_4:
+	HALT
+; End Main program
+; code de la méthode equals de la classe Object
+code.Object.equals:
+	TSTO #1
+	BOV pile_pleine
+	PUSH R2
+	LOAD -2(LB), R2
+	LOAD -3(LB), R0
+	CMP R2, R0
+	BEQ object.EqualTrue
+	LOAD #0, R0
+	BRA equals.End
+object.EqualTrue:
+	LOAD #1, R0
+equals.End:
+	POP R2
+	RTS
+overflow:
+	WSTR "dépassement dans le calcul:overflow"
+	WNL
+	ERROR
+pile_pleine:
+	WSTR "la pile est pleine"
+	WNL
+	ERROR
+; end main program

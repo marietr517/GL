@@ -1,0 +1,7 @@
+//description
+// Classe qui hérite plusieurs fois de la meme classe 
+
+//resultat:
+// Error :7:23: mismatched input 'extends' expecting '{'
+
+class A extends Object extends Object{}

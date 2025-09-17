@@ -1,0 +1,11 @@
+Addition (10 + 5) = 15
+Soustraction (10 - 5) = 5
+Multiplication (10 * 5) = 50
+Division (10 / 2) = 5
+Division (10 / 0) = -1
+Addition entre int et float (15.0 + 2.5) = 1.75000e+01
+Multiplication entre int et float (15 * 2.5) = 3.75000e+01
+Calcul d'une expression complexe (100 + 10) * (5.5 - 2) = 3.85000e+02
+Casted int to float (10 + 5) = 1.50000e+01
+Casted float to int (15 + 2.5) = 17
+Casted Base to Advanced: Add (15 + 2.5) = 1.75000e+01

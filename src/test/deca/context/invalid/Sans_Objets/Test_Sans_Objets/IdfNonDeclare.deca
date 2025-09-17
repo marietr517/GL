@@ -1,0 +1,11 @@
+//gl54
+// invalid test pour utilisation d'un idf non declare 
+
+{
+  
+    // appel 
+    println(y);
+
+    // doit generer une erreur 
+    // y non declare
+}

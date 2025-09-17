@@ -1,0 +1,17 @@
+// Description : 
+// Classe avec champ boolean initialisé.
+//
+// Résultat : 
+// Affiche "Etat : true" sur le terminal.
+
+class Etat {
+    int actif = 1;
+    void afficher() {
+        println("Etat : " , actif);
+    }
+}
+
+{
+    Etat obj = new Etat();
+    obj.afficher();
+}

@@ -1,0 +1,15 @@
+// Description :
+//     declaration de champs et initialisation à travers l'héritage.
+//
+// Results :
+//    la compilation est ok
+
+class X {
+    protected int value = -187;
+    float decimalValue = value;
+    boolean isActive = true;
+}
+
+class Y extends X {
+    boolean inheritedFlag = isActive;
+}

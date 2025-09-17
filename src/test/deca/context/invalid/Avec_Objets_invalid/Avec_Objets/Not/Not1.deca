@@ -1,0 +1,14 @@
+class A {
+    int value;
+
+    void init(int value) {
+        this.value = value;
+    }
+}
+
+{
+    A obj = new A();
+    A obj2 = new A();
+    obj.init(5);
+    obj2=(!obj);    // Erreur : opérateur `!` non applicable sur une classe
+}

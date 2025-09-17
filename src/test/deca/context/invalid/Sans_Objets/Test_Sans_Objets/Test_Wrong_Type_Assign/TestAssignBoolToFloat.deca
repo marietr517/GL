@@ -1,0 +1,7 @@
+//gl 54
+// test invalide pour un assign de boolean à un float 
+
+{
+    float x ;
+    x = True ; 
+}

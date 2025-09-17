@@ -1,0 +1,12 @@
+// Description:
+//    Programme minimaliste pour tester les opération binaires (greater) .
+//
+// Resultats:
+//  no results
+//
+// Historique:
+//    cree le 02/01/2025
+
+{
+    boolean x = !(1 == 3);
+}

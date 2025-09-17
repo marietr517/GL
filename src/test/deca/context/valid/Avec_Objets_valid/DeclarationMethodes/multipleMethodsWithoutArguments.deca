@@ -1,0 +1,57 @@
+// Description :
+//    Déclaration de plusieurs méthodes sans argument
+//
+// Résultats :
+//    ok
+//
+class A {
+
+    boolean estClasse() {
+        return true;
+    }
+
+    float retourneUn() {
+        return 1.0;
+    }
+
+    boolean estVide() {
+        return false;
+    }
+
+    Object superClasse() {
+        return new Object();
+    }
+
+    int nombreDeFilles() {
+        return 0;
+    }
+
+    boolean estFlottant() {
+        return false;
+    }
+
+    int retourneNegatif() {
+        return -1;
+    }
+
+    boolean estEntier() {
+        return false;
+    }
+
+    float retourneTroisPointCinq() {
+        return 3.5;
+    }
+
+    boolean estBooleen() {
+        return false;
+    }
+
+    boolean estChaine() {
+        return false;
+    }
+
+    boolean estPair() {
+        int entier = 4; 
+        return entier % 2 == 0;
+    }
+}

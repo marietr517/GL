@@ -1,0 +1,8 @@
+{
+    int a = 0;
+    if (a > 0) {
+        println("Condition vraie");
+    } else if (a == 0) {
+        println("Condition égalité zéro");
+    }
+}

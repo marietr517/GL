@@ -1,0 +1,22 @@
+// Description : 
+// Test d'attributs privés avec getters et setters.
+//
+// Résultat : 
+// Affiche "15" sur le terminal.
+//
+
+class MyClass {
+    protected int value;
+    void setValue(int v) {
+        this.value = v;
+    }
+    int getValue() {
+        return this.value;
+    }
+}
+
+{
+    MyClass obj = new MyClass();
+    obj.setValue(15);
+    println(obj.getValue());
+}

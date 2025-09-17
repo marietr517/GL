@@ -1,0 +1,52 @@
+	TSTO #3
+	BOV pile_pleine
+	ADDSP #3
+; start main program
+; Construction des tables des methodes
+; table de méthode object
+	LOAD #null, R0
+	STORE R0, 1(GB)
+	LOAD code.Object.equals, R0
+	STORE R0, 2(GB)
+; Main program
+; Beginning of main instructions:
+	LOAD #12, R2
+	STORE R2, 3(GB)
+	LOAD 3(GB), R1
+	LOAD #0, R2
+	CMP #0, R2
+	BEQ mod_zero_error_
+	REM #0, R1
+	WINT
+	WNL
+	HALT
+; End Main program
+; code de la méthode equals de la classe Object
+code.Object.equals:
+	TSTO #1
+	BOV pile_pleine
+	PUSH R2
+	LOAD -2(LB), R2
+	LOAD -3(LB), R0
+	CMP R2, R0
+	BEQ object.EqualTrue
+	LOAD #0, R0
+	BRA equals.End
+object.EqualTrue:
+	LOAD #1, R0
+equals.End:
+	POP R2
+	RTS
+overflow:
+	WSTR "dépassement dans le calcul:overflow"
+	WNL
+	ERROR
+pile_pleine:
+	WSTR "la pile est pleine"
+	WNL
+	ERROR
+mod_zero_error_:
+	WSTR "Erreur : modulos zero détectée à la ligne 3.14"
+	WNL
+	ERROR
+; end main program

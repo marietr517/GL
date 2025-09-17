@@ -1,0 +1,8 @@
+//gl54
+//test valide pour une soustraction d'un int et un float 
+
+{
+    int i = 3 ; 
+    float x = 6.2 ;
+    println(i - x);
+}

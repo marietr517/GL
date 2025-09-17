@@ -1,0 +1,21 @@
+// Description : 
+// Cast pour accéder à une méthode spécifique.
+//
+// Résultat : 
+// Affiche "Calcul spécial : 100" sur le terminal.
+
+class Calcul {
+    int valeur = 100;
+}
+
+class SpecialCalcul extends Calcul {
+    void afficher() {
+        println("Calcul spécial : " , valeur);
+    }
+}
+
+{
+    Calcul c = new SpecialCalcul();
+    SpecialCalcul sc = (SpecialCalcul)(c);
+    sc.afficher();
+}

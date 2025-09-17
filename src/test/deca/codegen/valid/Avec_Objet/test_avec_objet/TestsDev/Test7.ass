@@ -1,0 +1,753 @@
+	TSTO #45
+	BOV pile_pleine
+	ADDSP #45
+; start main program
+; Construction des tables des methodes
+; table de méthode object
+	LOAD #null, R0
+	STORE R0, 1(GB)
+	LOAD code.Object.equals, R0
+	STORE R0, 2(GB)
+; table de méthode Creature
+	LEA 1(GB), R0
+	STORE R0, 3(GB)
+	LOAD code.Object.equals, R0
+	STORE R0, 4(GB)
+	LOAD code.Creature.initCreature, R0
+	STORE R0, 5(GB)
+	LOAD code.Creature.move, R0
+	STORE R0, 6(GB)
+	LOAD code.Creature.normalAttack, R0
+	STORE R0, 7(GB)
+	LOAD code.Creature.isAlive, R0
+	STORE R0, 8(GB)
+; table de méthode Warrior
+	LEA 3(GB), R0
+	STORE R0, 9(GB)
+	LOAD code.Object.equals, R0
+	STORE R0, 10(GB)
+	LOAD code.Creature.initCreature, R0
+	STORE R0, 11(GB)
+	LOAD code.Warrior.move, R0
+	STORE R0, 12(GB)
+	LOAD code.Creature.normalAttack, R0
+	STORE R0, 13(GB)
+	LOAD code.Creature.isAlive, R0
+	STORE R0, 14(GB)
+	LOAD code.Warrior.initWarrior, R0
+	STORE R0, 15(GB)
+	LOAD code.Warrior.heavyStrike, R0
+	STORE R0, 16(GB)
+; table de méthode Wizard
+	LEA 3(GB), R0
+	STORE R0, 17(GB)
+	LOAD code.Object.equals, R0
+	STORE R0, 18(GB)
+	LOAD code.Creature.initCreature, R0
+	STORE R0, 19(GB)
+	LOAD code.Wizard.move, R0
+	STORE R0, 20(GB)
+	LOAD code.Creature.normalAttack, R0
+	STORE R0, 21(GB)
+	LOAD code.Creature.isAlive, R0
+	STORE R0, 22(GB)
+	LOAD code.Wizard.initWizard, R0
+	STORE R0, 23(GB)
+	LOAD code.Wizard.castSpell, R0
+	STORE R0, 24(GB)
+; table de méthode Dragon
+	LEA 3(GB), R0
+	STORE R0, 25(GB)
+	LOAD code.Object.equals, R0
+	STORE R0, 26(GB)
+	LOAD code.Creature.initCreature, R0
+	STORE R0, 27(GB)
+	LOAD code.Dragon.move, R0
+	STORE R0, 28(GB)
+	LOAD code.Creature.normalAttack, R0
+	STORE R0, 29(GB)
+	LOAD code.Creature.isAlive, R0
+	STORE R0, 30(GB)
+	LOAD code.Dragon.initDragon, R0
+	STORE R0, 31(GB)
+	LOAD code.Dragon.breatheFire, R0
+	STORE R0, 32(GB)
+; Main program
+; Beginning of main instructions:
+	LOAD #null, R2
+	STORE R2, 33(GB)
+	LOAD #null, R2
+	STORE R2, 34(GB)
+	LOAD #null, R2
+	STORE R2, 35(GB)
+	LOAD #null, R2
+	STORE R2, 36(GB)
+	LOAD #null, R2
+	STORE R2, 37(GB)
+	NEW #4, R2
+	BOV tas_plein
+	LEA 9(GB), R0
+	STORE R0, 0(R2)
+	PUSH R2
+	BSR init.Warrior
+	POP R2
+	STORE R2, 33(GB)
+	NEW #4, R2
+	BOV tas_plein
+	LEA 17(GB), R0
+	STORE R0, 0(R2)
+	PUSH R2
+	BSR init.Wizard
+	POP R2
+	STORE R2, 34(GB)
+	NEW #4, R2
+	BOV tas_plein
+	LEA 25(GB), R0
+	STORE R0, 0(R2)
+	PUSH R2
+	BSR init.Dragon
+	POP R2
+	STORE R2, 35(GB)
+	ADDSP #4
+	LOAD 33(GB), R2
+	STORE R2, 0(SP)
+	LOAD #30, R2
+	STORE R2, -1(SP)
+	LOAD #10, R2
+	STORE R2, -2(SP)
+	LOAD #7, R2
+	STORE R2, -3(SP)
+	LOAD 0(SP), R2
+	CMP #null, R2
+	BEQ dereferencement_null
+	LOAD 0(R2), R2
+	BSR 6(R2)
+	SUBSP #4
+	ADDSP #4
+	LOAD 34(GB), R2
+	STORE R2, 0(SP)
+	LOAD #25, R2
+	STORE R2, -1(SP)
+	LOAD #20, R2
+	STORE R2, -2(SP)
+	LOAD #3, R2
+	STORE R2, -3(SP)
+	LOAD 0(SP), R2
+	CMP #null, R2
+	BEQ dereferencement_null
+	LOAD 0(R2), R2
+	BSR 6(R2)
+	SUBSP #4
+	ADDSP #4
+	LOAD 35(GB), R2
+	STORE R2, 0(SP)
+	LOAD #40, R2
+	STORE R2, -1(SP)
+	LOAD #30, R2
+	STORE R2, -2(SP)
+	LOAD #10, R2
+	STORE R2, -3(SP)
+	LOAD 0(SP), R2
+	CMP #null, R2
+	BEQ dereferencement_null
+	LOAD 0(R2), R2
+	BSR 6(R2)
+	SUBSP #4
+	LOAD 33(GB), R2
+	STORE R2, 36(GB)
+	LOAD 35(GB), R2
+	STORE R2, 37(GB)
+	ADDSP #1
+	LOAD 36(GB), R2
+	STORE R2, 0(SP)
+	LOAD 0(SP), R2
+	CMP #null, R2
+	BEQ dereferencement_null
+	LOAD 0(R2), R2
+	BSR 3(R2)
+	SUBSP #1
+	ADDSP #1
+	LOAD 37(GB), R2
+	STORE R2, 0(SP)
+	LOAD 0(SP), R2
+	CMP #null, R2
+	BEQ dereferencement_null
+	LOAD 0(R2), R2
+	BSR 3(R2)
+	SUBSP #1
+	ADDSP #2
+	LOAD 36(GB), R2
+	STORE R2, 0(SP)
+	LOAD 37(GB), R2
+	STORE R2, -1(SP)
+	LOAD 0(SP), R2
+	CMP #null, R2
+	BEQ dereferencement_null
+	LOAD 0(R2), R2
+	BSR 4(R2)
+	SUBSP #2
+	LOAD 37(GB), R1
+	CMP #null, R1
+	BEQ dereferencement.null
+	LOAD 1(R1), R1
+	WINT
+	WNL
+	ADDSP #2
+	LOAD 33(GB), R2
+	STORE R2, 0(SP)
+	LOAD 35(GB), R2
+	STORE R2, -1(SP)
+	LOAD 0(SP), R2
+	CMP #null, R2
+	BEQ dereferencement_null
+	LOAD 0(R2), R2
+	BSR 7(R2)
+	SUBSP #2
+	LOAD 35(GB), R1
+	CMP #null, R1
+	BEQ dereferencement.null
+	LOAD 1(R1), R1
+	WINT
+	WNL
+	ADDSP #2
+	LOAD 34(GB), R2
+	STORE R2, 0(SP)
+	LOAD 33(GB), R2
+	STORE R2, -1(SP)
+	LOAD 0(SP), R2
+	CMP #null, R2
+	BEQ dereferencement_null
+	LOAD 0(R2), R2
+	BSR 7(R2)
+	SUBSP #2
+	LOAD 33(GB), R1
+	CMP #null, R1
+	BEQ dereferencement.null
+	LOAD 1(R1), R1
+	WINT
+	WNL
+	LOAD 37(GB), R2
+	CMP #null, R2
+	BEQ instanceof_false101.11
+	LOAD 0(R2), R2
+	LEA 25(GB), R3
+instanceof_check101.11:
+	CMP R3, R2
+	BEQ instanceof_true101.11
+	CMP #null, R2
+	BEQ instanceof_false101.11
+	LOAD 0(R2), R2
+	BRA instanceof_check101.11
+instanceof_true101.11:
+	LOAD #1, R2
+	BRA instanceof_end101.11
+instanceof_false101.11:
+	LOAD #0, R2
+instanceof_end101.11:
+	CMP #0, R2
+	BEQ Else_101_4
+	ADDSP #2
+	LOAD 37(GB), R2
+	CMP #null, R2
+	BEQ Cast_Possible102.8
+	LOAD 0(R2), R3
+Cast_Check102.8:
+	LEA 25(GB), R4
+	CMP R3, R4
+	BEQ Cast_Possible102.8
+	CMP #null, R3
+	BEQ Cast_Not_Possible102.8
+	LOAD 0(R3), R3
+	BRA Cast_Check102.8
+Cast_Not_Possible102.8:
+	WSTR "Erreur : Cast non possible"
+	WNL
+	ERROR
+Cast_Possible102.8:
+Cast_End102.8:
+	STORE R2, 0(SP)
+	LOAD 34(GB), R2
+	STORE R2, -1(SP)
+	LOAD 0(SP), R2
+	CMP #null, R2
+	BEQ dereferencement_null
+	LOAD 0(R2), R2
+	BSR 7(R2)
+	SUBSP #2
+	BRA EndIf_101_4
+Else_101_4:
+EndIf_101_4:
+	LOAD 34(GB), R1
+	CMP #null, R1
+	BEQ dereferencement.null
+	LOAD 1(R1), R1
+	WINT
+	WNL
+	LOAD #5, R2
+	STORE R2, 38(GB)
+	LOAD #0x1.5p3, R2
+	STORE R2, 39(GB)
+	LOAD 39(GB), R2
+	LOAD 38(GB), R3
+	FLOAT R3, R3
+	MUL R3, R2
+	BOV overflow
+	SUB #0x1.99999ap1, R2
+	BOV overflow
+	LOAD 38(GB), R3
+	FLOAT R3, R3
+	ADD #0x1.0p0, R3
+	BOV overflow
+	LOAD R3, R4
+	CMP #0x0.0p0, R4
+	BEQ zero_div_error_
+	DIV R3, R2
+	LOAD 39(GB), R3
+	INT R3, R3
+	LOAD 38(GB), R4
+	LOAD R4, R5
+	CMP #0, R5
+	BEQ mod_zero_error_
+	REM R4, R3
+	FLOAT R3, R3
+	ADD R3, R2
+	BOV overflow
+	STORE R2, 39(GB)
+	LOAD 39(GB), R1
+	WFLOAT
+	WNL
+	LOAD 33(GB), R2
+	CMP #null, R2
+	BEQ dereferencement.null
+	LOAD 1(R2), R2
+	CMP #0, R2
+	SGT R2
+	CMP #0, R2
+	BEQ false_and_110_11
+	LOAD 34(GB), R2
+	CMP #null, R2
+	BEQ dereferencement.null
+	LOAD 1(R2), R2
+	CMP #0, R2
+	SGT R2
+	CMP #0, R2
+	BEQ false_and_110_11
+	LOAD #1, R2
+	BRA end_and_110_11
+false_and_110_11:
+	LOAD #0, R2
+end_and_110_11:
+	STORE R2, 40(GB)
+	LOAD 40(GB), R2
+	CMP #0, R2
+	BEQ Else_111_4
+	LOAD #8888, R1
+	WINT
+	WNL
+	BRA EndIf_111_4
+Else_111_4:
+	LOAD 33(GB), R2
+	CMP #null, R2
+	BEQ dereferencement.null
+	LOAD 1(R2), R2
+	CMP #0, R2
+	SLE R2
+	CMP #0, R2
+	BEQ Else_114_8
+	LOAD #1112, R1
+	WINT
+	WNL
+	BRA EndIf_114_8
+Else_114_8:
+	LOAD #2223, R1
+	WINT
+	WNL
+EndIf_114_8:
+EndIf_111_4:
+	LOAD #0, R2
+	STORE R2, 38(GB)
+E_Cond_121_4:
+	LOAD 38(GB), R2
+	CMP #2, R2
+	SLT R2
+	CMP #1, R2
+	BNE E_Sortie_121_4
+E_Debut_121_4:
+	LOAD #0, R2
+	STORE R2, 41(GB)
+E_Cond_123_8:
+	LOAD 41(GB), R2
+	CMP #2, R2
+	SLT R2
+	CMP #1, R2
+	BNE E_Sortie_123_8
+E_Debut_123_8:
+	LOAD #3334, R1
+	WINT
+	WNL
+	LOAD 41(GB), R2
+	ADD #1, R2
+	BOV overflow
+	STORE R2, 41(GB)
+	BRA E_Cond_123_8
+E_Sortie_123_8:
+	LOAD 38(GB), R2
+	ADD #1, R2
+	BOV overflow
+	STORE R2, 38(GB)
+	BRA E_Cond_121_4
+E_Sortie_121_4:
+	HALT
+; End Main program
+; code de la méthode equals de la classe Object
+code.Object.equals:
+	TSTO #1
+	BOV pile_pleine
+	PUSH R2
+	LOAD -2(LB), R2
+	LOAD -3(LB), R0
+	CMP R2, R0
+	BEQ object.EqualTrue
+	LOAD #0, R0
+	BRA equals.End
+object.EqualTrue:
+	LOAD #1, R0
+equals.End:
+	POP R2
+	RTS
+; Initialiasation des champs de  Creature
+init.Creature:
+; Initialisation de  Creature.life
+	LOAD #0, R0
+	LOAD -2(LB), R1
+	STORE R0, 1(R1)
+; Initialisation de  Creature.code
+	LOAD #0, R0
+	LOAD -2(LB), R1
+	STORE R0, 2(R1)
+	RTS
+; code de la méthode initCreature
+code.Creature.initCreature:
+	TSTO #2
+	BOV pile_pleine
+	PUSH R2
+	PUSH R3
+	LOAD -3(LB), R2
+	LOAD -2(LB), R3
+	STORE R2, 1(R3)
+	LOAD -4(LB), R2
+	LOAD -2(LB), R3
+	STORE R2, 2(R3)
+fin.Creature.initCreature:
+	POP R3
+	POP R2
+	RTS
+; code de la méthode move
+code.Creature.move:
+	TSTO #2
+	BOV pile_pleine
+	PUSH R2
+	PUSH R3
+	LOAD #1000, R1
+	WINT
+	WNL
+fin.Creature.move:
+	POP R3
+	POP R2
+	RTS
+; code de la méthode normalAttack
+code.Creature.normalAttack:
+	TSTO #2
+	BOV pile_pleine
+	PUSH R2
+	PUSH R3
+	LOAD -3(LB), R2
+	CMP #null, R2
+	BEQ dereferencement.null
+	LOAD 1(R2), R2
+	SUB #2, R2
+	BOV overflow
+	LOAD -3(LB), R3
+	CMP #null, R3
+	BEQ dereferencement.null
+	STORE R2, 1(R3)
+	LOAD #9999, R1
+	WINT
+	WNL
+fin.Creature.normalAttack:
+	POP R3
+	POP R2
+	RTS
+; code de la méthode isAlive
+code.Creature.isAlive:
+	TSTO #2
+	BOV pile_pleine
+	PUSH R2
+	PUSH R3
+	LOAD -2(LB), R2
+	LOAD 1(R2), R0
+	CMP #0, R0
+	SGT R0
+	BRA fin.Creature.isAlive
+	WSTR "Erreur : sortie de la méthode Creature.isAlive sans return"
+	WNL
+	ERROR
+fin.Creature.isAlive:
+	POP R3
+	POP R2
+	RTS
+; Initialiasation des champs de  Warrior
+init.Warrior:
+	TSTO #3
+	BOV pile_pleine
+	LOAD -2(LB), R1
+; Initialisation de  Warrior.power
+	LOAD #0, R0
+	STORE R0, 3(R1)
+; Appel de l'initialisation des champs hérités de Creature
+	PUSH R1
+	BSR init.Creature
+	SUBSP #1
+	RTS
+; code de la méthode initWarrior
+code.Warrior.initWarrior:
+	TSTO #2
+	BOV pile_pleine
+	PUSH R2
+	PUSH R3
+	LOAD -3(LB), R2
+	LOAD -2(LB), R3
+	STORE R2, 1(R3)
+	LOAD -4(LB), R2
+	LOAD -2(LB), R3
+	STORE R2, 2(R3)
+	LOAD -5(LB), R2
+	LOAD -2(LB), R3
+	STORE R2, 3(R3)
+fin.Warrior.initWarrior:
+	POP R3
+	POP R2
+	RTS
+; code de la méthode move
+code.Warrior.move:
+	TSTO #2
+	BOV pile_pleine
+	PUSH R2
+	PUSH R3
+	LOAD #1111, R1
+	WINT
+	WNL
+fin.Warrior.move:
+	POP R3
+	POP R2
+	RTS
+; code de la méthode heavyStrike
+code.Warrior.heavyStrike:
+	TSTO #2
+	BOV pile_pleine
+	PUSH R2
+	PUSH R3
+	LOAD -3(LB), R2
+	CMP #null, R2
+	BEQ dereferencement.null
+	LOAD 1(R2), R2
+	LOAD -2(LB), R4
+	LOAD 3(R4), R3
+	SUB R3, R2
+	BOV overflow
+	LOAD -3(LB), R3
+	CMP #null, R3
+	BEQ dereferencement.null
+	STORE R2, 1(R3)
+	LOAD #2222, R1
+	WINT
+	WNL
+fin.Warrior.heavyStrike:
+	POP R3
+	POP R2
+	RTS
+; Initialiasation des champs de  Wizard
+init.Wizard:
+	TSTO #3
+	BOV pile_pleine
+	LOAD -2(LB), R1
+; Initialisation de  Wizard.mana
+	LOAD #0, R0
+	STORE R0, 3(R1)
+; Appel de l'initialisation des champs hérités de Creature
+	PUSH R1
+	BSR init.Creature
+	SUBSP #1
+	RTS
+; code de la méthode initWizard
+code.Wizard.initWizard:
+	TSTO #2
+	BOV pile_pleine
+	PUSH R2
+	PUSH R3
+	LOAD -3(LB), R2
+	LOAD -2(LB), R3
+	STORE R2, 1(R3)
+	LOAD -4(LB), R2
+	LOAD -2(LB), R3
+	STORE R2, 2(R3)
+	LOAD -5(LB), R2
+	LOAD -2(LB), R3
+	STORE R2, 3(R3)
+fin.Wizard.initWizard:
+	POP R3
+	POP R2
+	RTS
+; code de la méthode move
+code.Wizard.move:
+	TSTO #2
+	BOV pile_pleine
+	PUSH R2
+	PUSH R3
+	LOAD #3333, R1
+	WINT
+	WNL
+fin.Wizard.move:
+	POP R3
+	POP R2
+	RTS
+; code de la méthode castSpell
+code.Wizard.castSpell:
+	TSTO #2
+	BOV pile_pleine
+	PUSH R2
+	PUSH R3
+	LOAD -2(LB), R3
+	LOAD 3(R3), R2
+	CMP #0, R2
+	SGT R2
+	CMP #0, R2
+	BEQ Else_45_8
+	LOAD -3(LB), R2
+	CMP #null, R2
+	BEQ dereferencement.null
+	LOAD 1(R2), R2
+	SUB #5, R2
+	BOV overflow
+	LOAD -3(LB), R3
+	CMP #null, R3
+	BEQ dereferencement.null
+	STORE R2, 1(R3)
+	LOAD -2(LB), R3
+	LOAD 3(R3), R2
+	SUB #1, R2
+	BOV overflow
+	LOAD -2(LB), R3
+	STORE R2, 3(R3)
+	LOAD #4444, R1
+	WINT
+	WNL
+	BRA EndIf_45_8
+Else_45_8:
+	LOAD #5555, R1
+	WINT
+	WNL
+EndIf_45_8:
+fin.Wizard.castSpell:
+	POP R3
+	POP R2
+	RTS
+; Initialiasation des champs de  Dragon
+init.Dragon:
+	TSTO #3
+	BOV pile_pleine
+	LOAD -2(LB), R1
+; Initialisation de  Dragon.firePower
+	LOAD #0, R0
+	STORE R0, 3(R1)
+; Appel de l'initialisation des champs hérités de Creature
+	PUSH R1
+	BSR init.Creature
+	SUBSP #1
+	RTS
+; code de la méthode initDragon
+code.Dragon.initDragon:
+	TSTO #2
+	BOV pile_pleine
+	PUSH R2
+	PUSH R3
+	LOAD -3(LB), R2
+	LOAD -2(LB), R3
+	STORE R2, 1(R3)
+	LOAD -4(LB), R2
+	LOAD -2(LB), R3
+	STORE R2, 2(R3)
+	LOAD -5(LB), R2
+	LOAD -2(LB), R3
+	STORE R2, 3(R3)
+fin.Dragon.initDragon:
+	POP R3
+	POP R2
+	RTS
+; code de la méthode move
+code.Dragon.move:
+	TSTO #2
+	BOV pile_pleine
+	PUSH R2
+	PUSH R3
+	LOAD #6666, R1
+	WINT
+	WNL
+fin.Dragon.move:
+	POP R3
+	POP R2
+	RTS
+; code de la méthode breatheFire
+code.Dragon.breatheFire:
+	TSTO #2
+	BOV pile_pleine
+	PUSH R2
+	PUSH R3
+	LOAD -3(LB), R2
+	CMP #null, R2
+	BEQ dereferencement.null
+	LOAD 1(R2), R2
+	LOAD -2(LB), R4
+	LOAD 3(R4), R3
+	SUB R3, R2
+	BOV overflow
+	LOAD -3(LB), R3
+	CMP #null, R3
+	BEQ dereferencement.null
+	STORE R2, 1(R3)
+	LOAD #7777, R1
+	WINT
+	WNL
+fin.Dragon.breatheFire:
+	POP R3
+	POP R2
+	RTS
+overflow:
+	WSTR "dépassement dans le calcul:overflow"
+	WNL
+	ERROR
+pile_pleine:
+	WSTR "la pile est pleine"
+	WNL
+	ERROR
+dereferencement_null:
+	WSTR "Erreur : dereferencement de null"
+	WNL
+	ERROR
+dereferencement.null:
+	WSTR "Erreur : dereferencement de null"
+	WNL
+	ERROR
+mod_zero_error_:
+	WSTR "Erreur : modulos zero détectée à la ligne 108.73"
+	WNL
+	ERROR
+zero_div_error_:
+	WSTR "Erreur : Division par zéro détectée à la ligne 108.33"
+	WNL
+	ERROR
+tas_plein:
+	WSTR "le tas est plein"
+	WNL
+	ERROR
+; end main program

@@ -1,0 +1,47 @@
+class A {
+
+}
+class B extends A{
+
+}
+class C extends A{
+
+}
+class D extends B{
+
+}
+{
+    A a=new A();
+    B b=new B();
+    C c=new C();
+    D d=new D();
+
+    if (a instanceof    C){
+        println("true");
+    }
+    else {
+        println("false ");
+    }
+
+    if (c instanceof  A){
+        println("true");
+    }
+    else {
+        println("false ");
+    }
+
+    if (b instanceof  A){
+        println("true");
+    }
+    else {
+        println("false ");
+    }
+
+
+    if (a instanceof D){
+        println("true");
+    }
+    else {
+        println("false ");
+    }
+}

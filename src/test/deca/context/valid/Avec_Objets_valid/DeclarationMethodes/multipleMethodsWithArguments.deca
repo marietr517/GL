@@ -1,0 +1,26 @@
+// Description :
+//    Déclaration de plusieurs méthodes avec différents arguments et types de retour.
+//
+// Résultats :
+//    ok
+//
+class A {
+
+    float decimal; // Champ flottant
+
+    // Modifie le champ avec une opération sur les arguments
+    void setDecimal(int entier, float flottant, boolean actif, Object obj1, Object obj2) {
+        decimal = entier * flottant;
+    }
+
+    // Retourne une valeur booléenne constante
+    boolean estClasse() {
+        return true;
+    }
+
+
+    // Effectue une opération et retourne le résultat
+    float obtenirCoef(int entier, float flottant) {
+        return (decimal + flottant) * entier;
+    }
+}

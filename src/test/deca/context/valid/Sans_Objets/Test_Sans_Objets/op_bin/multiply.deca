@@ -1,0 +1,18 @@
+// Description:
+//    Programme minimaliste utilisant println pour tester multiply.
+//
+// Resultats:
+//    8
+//    8.0
+//    8.0
+//    8.0
+//
+// Historique:
+//    cree le 02/01/2025
+
+{
+        println(4 * 2);
+        println(4.0 * 2);
+        println(4 * 2.0);
+        println(4.0 * 2.0);
+}

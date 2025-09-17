@@ -1,0 +1,19 @@
+// Description:
+//    Vérifie une multiplication qui dépasse la capacité des entiers.
+//
+// Résultat attendu :
+//    Une erreur d'exécution est générée par l'IMA.
+
+class A {
+    int x = 100000;
+    int y = 100000;
+
+    int multiply() {
+        return x * y; // Dépassement de capacité
+    }
+}
+
+{
+    A a = new A();
+    println(a.multiply()); // Erreur d'exécution
+}

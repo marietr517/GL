@@ -1,0 +1,18 @@
+// Description :
+//      Cast d'une méthode avec un retour compatible
+//
+// Résultat :
+//      ok
+
+class A {}
+
+class Test {
+    A getA() {
+        return new A();
+    }
+}
+
+{
+    Test t = new Test();
+    A a = (A) (t.getA());
+}

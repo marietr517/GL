@@ -1,0 +1,30 @@
+class Animal {
+    Animal makeSound() {
+        println("Animal makes a sound");
+        return this;
+    }
+}
+
+class Dog extends Animal {
+    Dog makeSound() { 
+        println("Dog barks");
+        return this;
+    }
+}
+
+class Cat extends Animal {
+    Cat makeSound() { 
+        println("Cat meows");
+        return this;
+    }
+}
+
+{
+    Animal animal = new Animal();
+    Dog dog = new Dog();
+    Cat cat = new Cat();
+
+    animal.makeSound();
+    dog.makeSound();
+    cat.makeSound();
+}

@@ -1,0 +1,28 @@
+class A {
+    int x = 1;
+    int y = 2;
+
+    int get() {
+        return this.x;
+    }
+
+    void set (int newX) {
+        this.x = newX;
+    }
+}
+
+class B extends A {
+    float z = 3.14;
+
+    void printValues() {
+        println("x = " ,this.x);
+        println("y = " , this.y);
+        println("z = " , this.z);
+    }
+
+    void incrementValues() {
+        this.x = this.x + 1;
+        this.y = this.y + 1;
+        this.z = this.z + 1.0;
+    }
+}

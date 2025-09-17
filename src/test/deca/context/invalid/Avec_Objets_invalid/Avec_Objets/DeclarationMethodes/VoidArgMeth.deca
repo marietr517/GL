@@ -1,0 +1,11 @@
+//Description
+//  argument de type void
+//res
+//  Error : 8:14: type de parametre ne doit pas etre void
+
+
+class Test{
+    void test(void a){
+        return a;
+    }
+}

@@ -1,0 +1,529 @@
+	TSTO #31
+	BOV pile_pleine
+	ADDSP #31
+; start main program
+; Construction des tables des methodes
+; table de méthode object
+	LOAD #null, R0
+	STORE R0, 1(GB)
+	LOAD code.Object.equals, R0
+	STORE R0, 2(GB)
+; table de méthode String
+	LEA 1(GB), R0
+	STORE R0, 3(GB)
+	LOAD code.Object.equals, R0
+	STORE R0, 4(GB)
+	LOAD code.String.init, R0
+	STORE R0, 5(GB)
+; table de méthode Parent
+	LEA 1(GB), R0
+	STORE R0, 6(GB)
+	LOAD code.Object.equals, R0
+	STORE R0, 7(GB)
+	LOAD code.Parent.init, R0
+	STORE R0, 8(GB)
+	LOAD code.Parent.getAgeParent, R0
+	STORE R0, 9(GB)
+; table de méthode Child
+	LEA 6(GB), R0
+	STORE R0, 10(GB)
+	LOAD code.Object.equals, R0
+	STORE R0, 11(GB)
+	LOAD code.Child.init, R0
+	STORE R0, 12(GB)
+	LOAD code.Parent.getAgeParent, R0
+	STORE R0, 13(GB)
+	LOAD code.Child.getAgeChild, R0
+	STORE R0, 14(GB)
+; table de méthode Grandchild
+	LEA 10(GB), R0
+	STORE R0, 15(GB)
+	LOAD code.Object.equals, R0
+	STORE R0, 16(GB)
+	LOAD code.Grandchild.init, R0
+	STORE R0, 17(GB)
+	LOAD code.Parent.getAgeParent, R0
+	STORE R0, 18(GB)
+	LOAD code.Child.getAgeChild, R0
+	STORE R0, 19(GB)
+	LOAD code.Grandchild.getAgeGrandchild, R0
+	STORE R0, 20(GB)
+; Main program
+; Beginning of main instructions:
+	NEW #3, R2
+	BOV tas_plein
+	LEA 3(GB), R0
+	STORE R0, 0(R2)
+	PUSH R2
+	BSR init.String
+	POP R2
+	STORE R2, 21(GB)
+	NEW #3, R2
+	BOV tas_plein
+	LEA 3(GB), R0
+	STORE R0, 0(R2)
+	PUSH R2
+	BSR init.String
+	POP R2
+	STORE R2, 22(GB)
+	NEW #3, R2
+	BOV tas_plein
+	LEA 3(GB), R0
+	STORE R0, 0(R2)
+	PUSH R2
+	BSR init.String
+	POP R2
+	STORE R2, 23(GB)
+	NEW #3, R2
+	BOV tas_plein
+	LEA 6(GB), R0
+	STORE R0, 0(R2)
+	PUSH R2
+	BSR init.Parent
+	POP R2
+	STORE R2, 24(GB)
+	NEW #5, R2
+	BOV tas_plein
+	LEA 10(GB), R0
+	STORE R0, 0(R2)
+	PUSH R2
+	BSR init.Child
+	POP R2
+	STORE R2, 25(GB)
+	NEW #7, R2
+	BOV tas_plein
+	LEA 15(GB), R0
+	STORE R0, 0(R2)
+	PUSH R2
+	BSR init.Grandchild
+	POP R2
+	STORE R2, 26(GB)
+	LOAD #null, R2
+	STORE R2, 27(GB)
+	LOAD #null, R2
+	STORE R2, 28(GB)
+	LOAD 25(GB), R2
+	STORE R2, 27(GB)
+	LOAD 26(GB), R2
+	STORE R2, 28(GB)
+	ADDSP #3
+	LOAD 21(GB), R2
+	STORE R2, 0(SP)
+	LOAD #5, R2
+	STORE R2, -1(SP)
+	LOAD #101, R2
+	STORE R2, -2(SP)
+	LOAD 0(SP), R2
+	CMP #null, R2
+	BEQ dereferencement_null
+	LOAD 0(R2), R2
+	BSR 2(R2)
+	SUBSP #3
+	ADDSP #3
+	LOAD 22(GB), R2
+	STORE R2, 0(SP)
+	LOAD #4, R2
+	STORE R2, -1(SP)
+	LOAD #102, R2
+	STORE R2, -2(SP)
+	LOAD 0(SP), R2
+	CMP #null, R2
+	BEQ dereferencement_null
+	LOAD 0(R2), R2
+	BSR 2(R2)
+	SUBSP #3
+	ADDSP #3
+	LOAD 23(GB), R2
+	STORE R2, 0(SP)
+	LOAD #7, R2
+	STORE R2, -1(SP)
+	LOAD #103, R2
+	STORE R2, -2(SP)
+	LOAD 0(SP), R2
+	CMP #null, R2
+	BEQ dereferencement_null
+	LOAD 0(R2), R2
+	BSR 2(R2)
+	SUBSP #3
+	ADDSP #3
+	LOAD 24(GB), R2
+	STORE R2, 0(SP)
+	LOAD #40, R2
+	STORE R2, -1(SP)
+	LOAD 21(GB), R2
+	STORE R2, -2(SP)
+	LOAD 0(SP), R2
+	CMP #null, R2
+	BEQ dereferencement_null
+	LOAD 0(R2), R2
+	BSR 2(R2)
+	SUBSP #3
+	ADDSP #3
+	LOAD 25(GB), R2
+	STORE R2, 0(SP)
+	LOAD #20, R2
+	STORE R2, -1(SP)
+	LOAD 22(GB), R2
+	STORE R2, -2(SP)
+	LOAD 0(SP), R2
+	CMP #null, R2
+	BEQ dereferencement_null
+	LOAD 0(R2), R2
+	BSR 2(R2)
+	SUBSP #3
+	ADDSP #3
+	LOAD 26(GB), R2
+	STORE R2, 0(SP)
+	LOAD #10, R2
+	STORE R2, -1(SP)
+	LOAD 23(GB), R2
+	STORE R2, -2(SP)
+	LOAD 0(SP), R2
+	CMP #null, R2
+	BEQ dereferencement_null
+	LOAD 0(R2), R2
+	BSR 2(R2)
+	SUBSP #3
+	ADDSP #1
+	LOAD 24(GB), R2
+	STORE R2, 0(SP)
+	LOAD 0(SP), R2
+	CMP #null, R2
+	BEQ dereferencement_null
+	LOAD 0(R2), R2
+	BSR 3(R2)
+	LOAD R0, R2
+	SUBSP #1
+	ADDSP #1
+	LOAD 25(GB), R3
+	STORE R3, 0(SP)
+	LOAD 0(SP), R3
+	CMP #null, R3
+	BEQ dereferencement_null
+	LOAD 0(R3), R3
+	BSR 4(R3)
+	LOAD R0, R3
+	SUBSP #1
+	CMP R3, R2
+	SLT R2
+	CMP #0, R2
+	BEQ Else_78_4
+	WSTR "Donc tu veux que l'age du parent soit inf a celui de l enfant ! BIZZARE!"
+	WNL
+	BRA EndIf_78_4
+Else_78_4:
+	WSTR "Oui, age Alex1 est sup a celui de Alex2"
+	WNL
+EndIf_78_4:
+	ADDSP #1
+	LOAD 25(GB), R2
+	STORE R2, 0(SP)
+	LOAD 0(SP), R2
+	CMP #null, R2
+	BEQ dereferencement_null
+	LOAD 0(R2), R2
+	BSR 4(R2)
+	LOAD R0, R2
+	SUBSP #1
+	ADDSP #1
+	LOAD 26(GB), R3
+	STORE R3, 0(SP)
+	LOAD 0(SP), R3
+	CMP #null, R3
+	BEQ dereferencement_null
+	LOAD 0(R3), R3
+	BSR 5(R3)
+	LOAD R0, R3
+	SUBSP #1
+	CMP R3, R2
+	SLT R2
+	CMP #0, R2
+	BEQ Else_84_4
+	WSTR "Donc tu veux que l'age du child soit inf a celui du grandChild ! BIZZARE!"
+	WNL
+	BRA EndIf_84_4
+Else_84_4:
+	WSTR "Oui, age Alex2 est sup a celui de Alex3"
+	WNL
+EndIf_84_4:
+	LOAD 27(GB), R2
+	CMP #null, R2
+	BEQ instanceof_false91.13
+	LOAD 0(R2), R2
+	LEA 10(GB), R3
+instanceof_check91.13:
+	CMP R3, R2
+	BEQ instanceof_true91.13
+	CMP #null, R2
+	BEQ instanceof_false91.13
+	LOAD 0(R2), R2
+	BRA instanceof_check91.13
+instanceof_true91.13:
+	LOAD #1, R2
+	BRA instanceof_end91.13
+instanceof_false91.13:
+	LOAD #0, R2
+instanceof_end91.13:
+	CMP #0, R2
+	BEQ Else_91_4
+	WSTR "Oui Alex2 est une instance de Child"
+	WNL
+	BRA EndIf_91_4
+Else_91_4:
+EndIf_91_4:
+	LOAD 28(GB), R2
+	CMP #null, R2
+	BEQ instanceof_false95.13
+	LOAD 0(R2), R2
+	LEA 15(GB), R3
+instanceof_check95.13:
+	CMP R3, R2
+	BEQ instanceof_true95.13
+	CMP #null, R2
+	BEQ instanceof_false95.13
+	LOAD 0(R2), R2
+	BRA instanceof_check95.13
+instanceof_true95.13:
+	LOAD #1, R2
+	BRA instanceof_end95.13
+instanceof_false95.13:
+	LOAD #0, R2
+instanceof_end95.13:
+	CMP #0, R2
+	BEQ Else_95_4
+	WSTR "Oui Alex3 est une instance de Grandchild"
+	WNL
+	BRA EndIf_95_4
+Else_95_4:
+EndIf_95_4:
+	HALT
+; End Main program
+; code de la méthode equals de la classe Object
+code.Object.equals:
+	TSTO #1
+	BOV pile_pleine
+	PUSH R2
+	LOAD -2(LB), R2
+	LOAD -3(LB), R0
+	CMP R2, R0
+	BEQ object.EqualTrue
+	LOAD #0, R0
+	BRA equals.End
+object.EqualTrue:
+	LOAD #1, R0
+equals.End:
+	POP R2
+	RTS
+; Initialiasation des champs de  String
+init.String:
+; Initialisation de  String.length
+	LOAD #0, R0
+	LOAD -2(LB), R1
+	STORE R0, 1(R1)
+; Initialisation de  String.hash
+	LOAD #0, R0
+	LOAD -2(LB), R1
+	STORE R0, 2(R1)
+	RTS
+; code de la méthode init
+code.String.init:
+	TSTO #2
+	BOV pile_pleine
+	PUSH R2
+	PUSH R3
+	LOAD -3(LB), R2
+	LOAD -2(LB), R3
+	CMP #null, R3
+	BEQ dereferencement.null
+	STORE R2, 1(R3)
+	LOAD -4(LB), R2
+	LOAD -2(LB), R3
+	CMP #null, R3
+	BEQ dereferencement.null
+	STORE R2, 2(R3)
+fin.String.init:
+	POP R3
+	POP R2
+	RTS
+; Initialiasation des champs de  Parent
+init.Parent:
+; Initialisation de  Parent.ageParent
+	LOAD #40, R0
+	LOAD -2(LB), R1
+	STORE R0, 1(R1)
+; Initialisation de  Parent.name
+	LOAD #null, R0
+	LOAD -2(LB), R1
+	STORE R0, 2(R1)
+	RTS
+; code de la méthode init
+code.Parent.init:
+	TSTO #2
+	BOV pile_pleine
+	PUSH R2
+	PUSH R3
+	LOAD -3(LB), R2
+	LOAD -2(LB), R3
+	CMP #null, R3
+	BEQ dereferencement.null
+	STORE R2, 1(R3)
+	LOAD -4(LB), R2
+	LOAD -2(LB), R3
+	CMP #null, R3
+	BEQ dereferencement.null
+	STORE R2, 2(R3)
+fin.Parent.init:
+	POP R3
+	POP R2
+	RTS
+; code de la méthode getAgeParent
+code.Parent.getAgeParent:
+	TSTO #2
+	BOV pile_pleine
+	PUSH R2
+	PUSH R3
+	LOAD -2(LB), R0
+	CMP #null, R0
+	BEQ dereferencement.null
+	LOAD 1(R0), R0
+	BRA fin.Parent.getAgeParent
+	WSTR "Erreur : sortie de la méthode Parent.getAgeParent sans return"
+	WNL
+	ERROR
+fin.Parent.getAgeParent:
+	POP R3
+	POP R2
+	RTS
+; Initialiasation des champs de  Child
+init.Child:
+	TSTO #3
+	BOV pile_pleine
+	LOAD -2(LB), R1
+; Initialisation de  Child.ageChild
+	LOAD #0, R0
+	STORE R0, 3(R1)
+; Initialisation de  Child.name
+	LOAD #null, R0
+	STORE R0, 4(R1)
+; Appel de l'initialisation des champs hérités de Parent
+	PUSH R1
+	BSR init.Parent
+	SUBSP #1
+; Initialisation explicite de  Child.ageChild
+	LOAD -2(LB), R1
+	LOAD #20, R0
+	STORE R0, 3(R1)
+	RTS
+; code de la méthode init
+code.Child.init:
+	TSTO #2
+	BOV pile_pleine
+	PUSH R2
+	PUSH R3
+	LOAD -3(LB), R2
+	LOAD -2(LB), R3
+	CMP #null, R3
+	BEQ dereferencement.null
+	STORE R2, 3(R3)
+	LOAD -4(LB), R2
+	LOAD -2(LB), R3
+	CMP #null, R3
+	BEQ dereferencement.null
+	STORE R2, 4(R3)
+fin.Child.init:
+	POP R3
+	POP R2
+	RTS
+; code de la méthode getAgeChild
+code.Child.getAgeChild:
+	TSTO #2
+	BOV pile_pleine
+	PUSH R2
+	PUSH R3
+	LOAD -2(LB), R0
+	CMP #null, R0
+	BEQ dereferencement.null
+	LOAD 3(R0), R0
+	BRA fin.Child.getAgeChild
+	WSTR "Erreur : sortie de la méthode Child.getAgeChild sans return"
+	WNL
+	ERROR
+fin.Child.getAgeChild:
+	POP R3
+	POP R2
+	RTS
+; Initialiasation des champs de  Grandchild
+init.Grandchild:
+	TSTO #3
+	BOV pile_pleine
+	LOAD -2(LB), R1
+; Initialisation de  Grandchild.ageGrandchild
+	LOAD #0, R0
+	STORE R0, 5(R1)
+; Initialisation de  Grandchild.name
+	LOAD #null, R0
+	STORE R0, 6(R1)
+; Appel de l'initialisation des champs hérités de Child
+	PUSH R1
+	BSR init.Child
+	SUBSP #1
+; Initialisation explicite de  Grandchild.ageGrandchild
+	LOAD -2(LB), R1
+	LOAD #10, R0
+	STORE R0, 5(R1)
+	RTS
+; code de la méthode init
+code.Grandchild.init:
+	TSTO #2
+	BOV pile_pleine
+	PUSH R2
+	PUSH R3
+	LOAD -3(LB), R2
+	LOAD -2(LB), R3
+	CMP #null, R3
+	BEQ dereferencement.null
+	STORE R2, 5(R3)
+	LOAD -4(LB), R2
+	LOAD -2(LB), R3
+	CMP #null, R3
+	BEQ dereferencement.null
+	STORE R2, 6(R3)
+fin.Grandchild.init:
+	POP R3
+	POP R2
+	RTS
+; code de la méthode getAgeGrandchild
+code.Grandchild.getAgeGrandchild:
+	TSTO #2
+	BOV pile_pleine
+	PUSH R2
+	PUSH R3
+	LOAD -2(LB), R0
+	CMP #null, R0
+	BEQ dereferencement.null
+	LOAD 5(R0), R0
+	BRA fin.Grandchild.getAgeGrandchild
+	WSTR "Erreur : sortie de la méthode Grandchild.getAgeGrandchild sans return"
+	WNL
+	ERROR
+fin.Grandchild.getAgeGrandchild:
+	POP R3
+	POP R2
+	RTS
+pile_pleine:
+	WSTR "la pile est pleine"
+	WNL
+	ERROR
+dereferencement_null:
+	WSTR "Erreur : dereferencement de null"
+	WNL
+	ERROR
+dereferencement.null:
+	WSTR "Erreur : dereferencement de null"
+	WNL
+	ERROR
+tas_plein:
+	WSTR "le tas est plein"
+	WNL
+	ERROR
+; end main program

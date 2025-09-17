@@ -1,0 +1,13 @@
+// Description:
+//   test sortie instanceof != float
+// Résultat : 
+//   Error :12:4: Incompatibilité de type : boolean ne peut pas être assigné à float
+
+class A{
+    float x = 0;
+}
+{
+    float x;
+    A a = new A();
+    x= a instanceof A;
+}

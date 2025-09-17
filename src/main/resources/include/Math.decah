@@ -1,0 +1,290 @@
+// Grenoble INP - Ensimag projet GL -*- mode: java -*-
+// Library for class Math of Deca, coded in Deca
+
+class Math {
+    float pi = 3.141592653358979323 ;
+
+    float sin(float x) {
+        // Constantes de précision
+        float x2, term, result;
+
+        // Gestion de la symétrie autour de x = 0 (sin(-x) = -sin(x))
+        boolean isNegative = false;
+
+        // Réduction stricte dans l'intervalle [-π, π]
+        x = x - 2 * pi * (int)(x / (2 * pi));
+
+        if (x < 0) {
+            x = -x;
+            isNegative = true;
+        }
+
+        // Gestion de la symétrie autour de x = π/2 (sin(π - x) = sin(x))
+        if (x > pi / 2) {
+            x = pi - x;
+        }
+
+        // Optimisation pour les petites valeurs de x
+        if (x < 0) {
+            if (isNegative){
+                return x;
+            } else {
+                return -x;
+            }
+        }
+
+        // Utilisation de cos pour x > π/4
+        if (x > pi / 4) {
+            if(isNegative){
+                -this.cos(pi / 2 - x);
+            } else {
+            return this.cos(pi / 2 - x);
+            }
+        }
+
+        // Calcul de x^2
+        x2 = x * x;
+
+        // Calcul du résultat en utilisant Horner
+        term = -1.0 / 5040.0;          // Terme x^7
+        term = term * x2 + (1.0 / 120.0);    // Terme x^5
+        term = term * x2 + (-1.0 / 6.0);     // Terme x^3
+        term = term * x2 + 1.0;              // Terme x^1
+        result = term * x;
+
+        // Gestion du signe
+        if (isNegative) {
+            result = -result;
+        }
+
+        return result;
+    }
+
+    float cos(float x) {
+        // Coefficients de la série de Taylor pour cos(x)
+        float a = -1.0 / 3628800.0;  // -1/10!
+        float b = 1.0 / 40320.0;     // 1/8!
+        float c = -1.0 / 720.0;      // -1/6!
+        float d = 1.0 / 24.0;        // 1/4!
+        float e = -1.0 / 2.0;        // -1/2!
+        float f = 1.0;               // 1
+        float result = a;
+        boolean isNegative = false;
+        float xAuCarre;
+
+        // Réduction de l'angle dans l'intervalle [-π, π]
+        while (x < -pi) {
+            x = x + 2 * pi;
+        }
+        while (x > pi) {
+            x = x - 2 * pi;
+        }
+
+        // Réduction de l'angle dans l'intervalle [-π, π] en une seule étape
+        x = x - 2 * pi * (int)(x / (2 * pi)); 
+
+        // Réduction dans [0, π] en utilisant la symétrie autour de x = 0
+        if (x < 0){
+            x = -x;
+        }
+
+        // Réduction dans [0, π/2] en utilisant la symétrie autour de x = π/2
+            if (x > pi / 2) {
+                x = pi - x;
+                isNegative = true;
+            }
+
+            if (x > pi / 4){
+                return this.sin(pi / 2 - x);
+            }
+        
+        xAuCarre = x * x;
+
+
+        // Évaluation du polynôme en utilisant Horner
+        result = result * xAuCarre + b;
+        result = result * xAuCarre + c;
+        result = result * xAuCarre + d;
+        result = result * xAuCarre + e;
+        result = result * xAuCarre + f;
+
+        if (isNegative) {
+                result = -result;
+            }
+        return result;
+    }
+
+    float _racine(float nombre){
+        // Déclaration des variables
+        float racine; // La valeur approximative de la racine carrée
+        float precision; // La précision pour l'approximation
+        float difference; // Différence entre l'estimation au carré et le nombre
+        boolean continuer; // Condition pour la boucle
+
+        // Instructions
+        racine = 1.0; // Initialisation de l'estimation
+        precision = 1.0e-07; // Précision de l'approximation
+        continuer = true; // Initialisation de la condition pour la boucle
+
+        while (continuer) {
+            // Calcul de la différence entre le carré de l'estimation et le nombre
+            difference = racine * racine - nombre;
+            
+            // Vérification de la condition de précision
+            if (difference < 0) {
+                difference = -difference;
+            }
+            if (difference < precision) {
+                continuer = false;
+            } else {
+                // Mise à jour de l'estimation en utilisant la méthode de Newton
+                racine = (racine + nombre / racine) / 2;
+            }
+        }
+        return racine ;
+    }
+
+    float asin(float x) {
+        // Coefficients du polynôme de Taylor autour de 0
+        float a0 = 35.0f / 1152.0f; // Coefficient de x^9
+        float b0 = 5.0f / 112.0f;   // Coefficient de x^7
+        float c0 = 3.0f / 40.0f;    // Coefficient de x^5
+        float d0 = 1.0f / 6.0f;     // Coefficient de x^3
+        float e0 = 1.0f;            // Coefficient de x^1
+        boolean isNegative = false;
+        boolean reduction = false ;
+        float result;
+
+        // Vérification de la validité de x dans l'intervalle [-1, 1]
+        if (x < -1.0 || x > 1.0) {
+            return -1;
+        }
+
+        // Gestion des valeurs négatives (arcsin(-x) = -arcsin(x))
+        if (x < 0) {
+            x = -x;
+            isNegative = true;
+        }
+        if (x>0.707107){
+            x = _racine(1-x*x);
+            reduction = true ;
+        }
+
+        // Utilisation du polynôme de Taylor approprié en fonction de l'intervalle
+
+        // Utiliser le polynôme autour de 0
+        result = a0;
+        result = result * x * x + b0;
+        result = result * x * x + c0;
+        result = result * x * x + d0;
+        result = result * x * x + e0;
+        result = result * x;
+            
+        if(reduction){
+            result =  (pi/2 - result);
+        }
+
+        // Restaure le signe si x était négatif
+        if (isNegative) {
+            result = -result;
+        }
+
+        return result;
+        }
+
+    
+    float atan(float x) {
+        // Coefficients de la série de Taylor pour atan(x)
+        float a = 1.0 / 9.0;     // Coefficient de x^9
+        float b = -1.0 / 7.0;      // Coefficient de x^7
+        float c = 1.0 / 5.0;     // Coefficient de x^5
+        float d = -1.0 / 3.0;      // Coefficient de x^3
+        float e = 1.0;             // Coefficient de x^1
+        boolean isNegative = false;
+        float result;
+        boolean useReduction = false;
+
+
+        // Gestion des valeurs négatives (atan(-x) = -atan(x))
+        if (x < 0) {
+            x = -x;
+            isNegative = true;
+        }
+
+        // Réduction de x dans l'intervalle [0, 1] en utilisant atan(x) = π/2 - atan(1/x) pour x > 1
+        if (x > 1.0) {
+            x = 1 / x;
+            useReduction = true;
+        }
+
+        // Évaluation du polynôme de Taylor avec la méthode de Horner
+        result = a;
+        result = result * x * x + b;
+        result = result * x * x + c;
+        result = result * x * x + d;
+        result = result * x * x + e;
+        result = result * x;
+
+        // Si on a utilisé la réduction pour x > 1, corrige le résultat
+        if (useReduction) {
+            result = (float) (pi / 2) - result;
+        }
+
+        // Restaure le signe si x était négatif
+        if (isNegative) {
+            result = -result;
+        }
+
+        return result;
+    }
+
+    int _partieEntiere(float f){
+        int partieEntiere = (int) (f);
+        if (f < 0 && partieEntiere != f){
+            partieEntiere = partieEntiere - 1;
+        }
+        return partieEntiere;
+    }
+
+    float _puissance(int exposant){
+        float resultat = 1.0;
+        if (exposant > 0){
+            while(exposant > 0){
+                resultat = resultat * 2.0;
+                exposant = exposant - 1;
+            }
+        } else {
+            while(exposant < 0){
+            resultat = resultat / 2.0;
+            exposant = exposant + 1;
+            }
+        }
+        return resultat;
+    }
+
+    int _logBase2(float f){
+        int resultat = 0;
+        while(f >= 2.0){
+            f = f / 2.0;
+            resultat = resultat + 1;
+        }
+        return resultat;
+    }
+
+    float _abs(float f){
+        if(f >= 0){
+            return f;
+        } else {
+            return -f;
+        }
+    }
+
+    float ulp(float f) {
+        int exponent;
+        if (f == 0.0){
+            return 1.17549435e-38;
+        }
+        exponent = this._logBase2(_abs(f));
+        return _puissance(exponent - 23);
+    }
+}

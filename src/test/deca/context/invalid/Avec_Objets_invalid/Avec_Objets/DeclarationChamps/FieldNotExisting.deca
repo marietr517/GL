@@ -1,0 +1,12 @@
+//description : 
+//idendificateur creer dans une classe independante de celle ou on l'utilise
+//resultat : 
+// Error : :11:10: Identificateur y inconnu dans cet environnement local
+
+class A{
+    protected int y;
+}
+
+class B{
+    int o=y;
+}

@@ -1,0 +1,19 @@
+// Description : 
+// Cast d'un champ float vers int dans une méthode.
+//
+// Résultat : 
+// Affiche "Valeur entière : 10" sur le terminal.
+
+class ClasseFloat {
+    float valeur = 10.7;
+
+    void afficherEntier() {
+        int entier = (int)(valeur);
+        println("Valeur entière : " , entier);
+    }
+}
+
+{
+    ClasseFloat obj = new ClasseFloat();
+    obj.afficherEntier();
+}

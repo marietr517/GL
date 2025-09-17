@@ -1,0 +1,78 @@
+// Déclaration des classes
+class A {
+    int x = 1;
+    int y = 2;
+
+    int get() {
+        return this.x;
+    }
+
+    void set (int newX) {
+        this.x = newX;
+    }
+}
+
+class B extends A {
+    float z = 3.14;
+
+    void printValues() {
+        println("x = " ,this.x);
+        println("y = " , this.y);
+        println("z = " , this.z);
+    }
+
+    void incrementValues() {
+        this.x = this.x + 1;
+        this.y = this.y + 1;
+        this.z = this.z + 1.0;
+    }
+}
+
+// Classe principale pour tester toutes les fonctionnalités
+{
+    // Création d'instances des classes
+    A a = new A();
+    B b = new B();
+    int i = 0;
+    A ref;
+     B casted;
+    // Appels de méthode
+    println("Initial values of A:");
+    println(a.get());
+    a.set(42);
+    println("After setting x to 42:");
+    println(a.get());
+
+    println("Initial values of B:");
+    b.printValues();
+
+    // Boucle `while` et modification des attributs
+    
+    while (i < 3) {
+        println("Iteration: " ,i);
+        b.incrementValues();
+        b.printValues();
+        i = i + 1;
+    }
+
+    // If-else avec des conditions
+    if (b.z > 5.0) {
+        println("z in B is greater than 5");
+    } else {
+        println("z in B is less than or equal to 5");
+    }
+
+    // Référencement et sélection
+    ref = b; // Polymorphisme : référencer un objet de type B avec une variable de type A
+    println("Accessing x from ref:");
+    println(ref.get());
+
+    // Cast d'un objet
+    if (ref instanceof B) {
+         casted = (B) (ref);
+        println("Casted successfully to B:");
+        casted.printValues();
+    } else {
+        println("Cast failed");
+    }
+}

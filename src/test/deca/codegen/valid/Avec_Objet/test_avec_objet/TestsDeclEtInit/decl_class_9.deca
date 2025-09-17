@@ -1,0 +1,22 @@
+// Description : 
+// Classe avec un constructeur prenant un argument.
+//
+// Résultat : 
+// Affiche "Valeur : 42" sur le terminal.
+//
+
+class AvecArgument {
+    int val;
+    void AvecArgument (int x) {
+        val = x;
+    }
+    void afficher() {
+        println("Valeur : " , val);
+    }
+}
+
+{
+    AvecArgument obj = new AvecArgument();
+    obj.AvecArgument(42);
+    obj.afficher();
+}

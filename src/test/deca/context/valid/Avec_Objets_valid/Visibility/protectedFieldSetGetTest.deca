@@ -1,0 +1,28 @@
+// Description :
+//    Test des méthodes set et get pour un champ protégé.
+//
+// Résultats :
+//    ok
+//
+
+class A {
+    protected float x; // Champ protégé
+
+    float getX() {
+        return this.x; // Retourne la valeur du champ x
+    }
+
+    void setX(float n) {
+        this.x = n; // Modifie la valeur du champ x
+    }
+}
+
+{
+    A a;
+    float y;
+
+    // Initialisation et utilisation
+    a = new A();
+    y = a.getX(); // Récupère la valeur initiale de x (0.0 par défaut)
+    a.setX(12.3); // Modifie la valeur de x
+}

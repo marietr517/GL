@@ -1,0 +1,14 @@
+//gl54
+// test invalide pour une expression contenant l'opérateur * entre deux string 
+
+
+{
+    string s = "Texte" ;
+    string h = "1234" ; 
+    string c ;
+
+    c = s * h ; 
+    //expression invalide 
+    //doit generer une erreur 
+
+}

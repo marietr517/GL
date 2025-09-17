@@ -1,0 +1,1 @@
+a est égal à la limite maximale des entiers

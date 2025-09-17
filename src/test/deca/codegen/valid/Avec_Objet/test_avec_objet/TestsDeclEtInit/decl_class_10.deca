@@ -1,0 +1,21 @@
+// Description : 
+// Accès à un champ hérité.
+//
+// Résultat : 
+// Affiche "Hérité : 123" sur le terminal.
+//
+
+class Parent {
+    int valeur = 123;
+}
+
+class Enfant extends Parent {
+    void afficher() {
+        println("Hérité : " , valeur);
+    }
+}
+
+{
+    Enfant obj = new Enfant();
+    obj.afficher();
+}

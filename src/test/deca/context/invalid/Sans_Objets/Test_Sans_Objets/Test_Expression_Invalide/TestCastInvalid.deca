@@ -1,0 +1,6 @@
+//gl54
+//invalid test pour un cast incompatible
+
+{
+    int x = (boolean)(5.5);
+}

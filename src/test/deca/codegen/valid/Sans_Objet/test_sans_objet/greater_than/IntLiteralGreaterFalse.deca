@@ -1,0 +1,13 @@
+// Description:
+//    Test de > sur des ints litt.
+//
+// Résultats:
+//    true
+
+{
+    if (18 > 267) {
+        println("true");
+    } else {
+        println("false");
+    }
+}

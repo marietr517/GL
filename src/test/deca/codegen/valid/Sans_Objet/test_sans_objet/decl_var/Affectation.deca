@@ -1,0 +1,15 @@
+{
+    // Déclarations
+    int p, q;
+    float r, s;
+
+    // Initialisations
+    p = 5;
+    r = 3.7;
+    q = 42 + p * 4; 
+    s = r * 2 - 1.4; 
+
+    // Affichage
+    println(p);
+    println(r);
+}

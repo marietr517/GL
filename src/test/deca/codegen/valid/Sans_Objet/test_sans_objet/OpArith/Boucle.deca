@@ -1,0 +1,7 @@
+{int a = 5;
+int b = 1;
+while (b < 4) {
+    println("Calcul : ", a, " * ", b, " = ", a * b);
+    b = b + 1;
+}
+}

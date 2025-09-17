@@ -1,0 +1,7 @@
+//gl54
+// test invalide pour list de declaration invalide 
+
+{
+    int x = 1 ;
+    int x = 2 ;
+}

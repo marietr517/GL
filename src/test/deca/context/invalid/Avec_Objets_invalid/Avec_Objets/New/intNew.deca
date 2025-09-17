@@ -1,0 +1,7 @@
+//Description : 
+//  class fantome
+//Resultat : 
+//  Error :6:8: new doit etre utilisée avec une classe
+{
+    int a=new int();
+}

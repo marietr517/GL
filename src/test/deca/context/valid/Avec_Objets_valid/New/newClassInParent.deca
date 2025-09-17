@@ -1,0 +1,16 @@
+// Description :
+//    Déclaration d'une instance d'une sous-classe dans une classe mère.
+//
+// Résultats :
+//    ok
+//
+
+class X {
+    int valeur;
+}
+
+class Y extends X {}
+
+{
+    X instanceX = new Y(); // Déclare une instance de la sous-classe Y comme type X
+}

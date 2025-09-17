@@ -1,0 +1,102 @@
+	TSTO #4
+	BOV pile_pleine
+	ADDSP #4
+; start main program
+; Construction des tables des methodes
+; table de mÃ©thode object
+	LOAD #null, R0
+	STORE R0, 1(GB)
+	LOAD code.Object.equals, R0
+	STORE R0, 2(GB)
+; Main program
+; Beginning of main instructions:
+	LOAD #42, R2
+	STORE R2, 3(GB)
+	LOAD #0, R2
+	STORE R2, 4(GB)
+E_Cond_13_4:
+	LOAD 3(GB), R2
+	CMP #1, R2
+	SEQ R2
+	CMP #1, R2
+	BEQ false_not_13_11
+	LOAD #1, R2
+	BRA end_not_13_11
+false_not_13_11:
+	LOAD #0, R2
+end_not_13_11:
+	CMP #1, R2
+	BNE E_Sortie_13_4
+E_Debut_13_4:
+	LOAD 3(GB), R2
+	LOAD #2, R3
+	CMP #0, R3
+	BEQ mod_zero_error_
+	REM #2, R2
+	CMP #0, R2
+	SEQ R2
+	CMP #0, R2
+	BEQ Else_14_1
+	LOAD 3(GB), R2
+	LOAD #2, R3
+	CMP #0, R3
+	BEQ zero_div_error_
+	QUO #2, R2
+	STORE R2, 3(GB)
+	BRA EndIf_14_1
+Else_14_1:
+	LOAD #2, R2
+	LOAD 3(GB), R3
+	MUL R3, R2
+	BOV overflow
+	LOAD 3(GB), R3
+	ADD R3, R2
+	BOV overflow
+	ADD #1, R2
+	BOV overflow
+	STORE R2, 3(GB)
+EndIf_14_1:
+	LOAD 4(GB), R2
+	ADD #1, R2
+	BOV overflow
+	STORE R2, 4(GB)
+	BRA E_Cond_13_4
+E_Sortie_13_4:
+	LOAD 4(GB), R1
+	WINT
+	WNL
+	HALT
+;  end Main program
+; code de la mÃ©thode equals de la classe Object
+code.Object.equals:
+	TSTO #1
+	BOV pile_pleine
+	PUSH R2
+	LOAD -2(LB), R2
+	LOAD -3(LB), R0
+	CMP R2, R0
+	BEQ object.EqualTrue
+	LOAD #0, R0
+	BRA equals.End
+object.EqualTrue:
+	LOAD #1, R0
+equals.End:
+	POP R2
+	RTS
+overflow:
+	WSTR "dépassement dans le calcul:overflow"
+	WNL
+	ERROR
+pile_pleine:
+	WSTR "la pile est pleine"
+	WNL
+	ERROR
+mod_zero_error_:
+	WSTR "Erreur : modulos zero détectée à la ligne 14.6"
+	WNL
+	ERROR
+zero_div_error_:
+	WSTR "Erreur : Division par zéro détectée à la ligne 15.10"
+	WNL
+	ERROR
+; end main program

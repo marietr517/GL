@@ -1,0 +1,19 @@
+//Description : 
+//  override avec des argumentns de types differents
+//resultats : 
+//  Error :16:4: redéfinition invalide on a pas la meme signature 
+class A{
+
+    int x;
+
+    void setX(int y){
+        x = y;
+    }
+}
+
+class B extends A{
+
+    void setX(float y){
+        x = y;
+    }
+}

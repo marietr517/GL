@@ -1,0 +1,17 @@
+// Description :
+//    Test de l'opérateur `instanceof` sur la sortie d'une méthode.
+//
+// Résultats :
+//    ok
+//
+
+class X {
+    Object creerObjet() {
+        return new Object(); // Retourne un nouvel objet
+    }
+}
+
+{
+    X instanceX = new X();
+    boolean estInstanceDeX = instanceX.creerObjet() instanceof X; // Vérifie si la méthode retourne une instance de X
+}

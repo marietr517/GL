@@ -1,0 +1,36 @@
+// Description : 
+// Méthode de comparaison entre deux objets.
+//
+// Résultat : 
+// Affiche "false" sur le terminal.
+//
+
+class Point {
+    int x, y;
+    boolean equals(Object other) {
+        Point P = (Point)(other);
+        if (this.x == P.x && this.y == P.y){
+            return true;
+        }else{
+            return false;
+        }
+    }
+}
+{
+    int res;
+    Point p1 = new Point();
+    Point p2 = new Point();
+    boolean result= p1.equals(p2);
+
+    p1.x = 5; 
+    p1.y = 10;
+    p2.x = 5; 
+    p2.y = 10;
+
+    if (result){
+        res=1;
+    }else{
+        res=0;
+    }
+    println(res);
+}

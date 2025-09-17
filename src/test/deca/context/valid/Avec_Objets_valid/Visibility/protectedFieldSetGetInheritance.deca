@@ -1,0 +1,42 @@
+// Description :
+//    Test simple d'accès à un champ protégé dans une classe et sa sous-classe.
+//
+// Résultats :
+//    ok
+//
+
+class A {
+    protected float x;
+
+    void setX(float n) {
+        this.x = n; // Modifie la valeur du champ x
+    }
+
+    float getX() {
+        return this.x; // Retourne la valeur du champ x
+    }
+}
+
+class B extends A {
+    float doubleX() {
+        return this.x * 2; // Accède directement au champ protégé et retourne son double
+    }
+}
+
+{
+    A a;
+    B b;
+    float result;
+
+    // Initialisation
+    a = new A();
+    b = new B();
+
+    // Modification et récupération via A
+    a.setX(5.0);
+    result = a.getX(); // 5.0
+
+    // Modification et double via B
+    b.setX(7.0);
+    result = b.doubleX(); // 14.0
+}

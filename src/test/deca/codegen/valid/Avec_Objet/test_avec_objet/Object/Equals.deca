@@ -1,0 +1,20 @@
+class Person {
+    int age;
+    void setAge(int age){
+        this.age = age;
+    }
+}
+
+{
+    Person person1 = new Person();
+    Person person2 = new Person();
+
+    person1.setAge(25);
+    person2.setAge(30);
+    
+    if (person1.equals(person2)) {
+        println("Test échoué : Les objets sont égaux.");
+    } else {
+        println("Test réussi : Les objets ne sont pas égaux.");
+    }
+}

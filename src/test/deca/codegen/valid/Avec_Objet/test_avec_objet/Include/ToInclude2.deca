@@ -1,0 +1,20 @@
+class String { }
+
+class Utilisateur extends String {
+    String nom;
+
+    // Renommé pour éviter confusion avec un constructeur
+    void initialiser(String nom) {
+        this.nom = nom;
+    }
+}
+
+class Systeme {
+    int enregistrer(Utilisateur user) {
+        if (user != null) {
+            return 1;
+        } else {
+            return 0;
+        }
+    }
+}

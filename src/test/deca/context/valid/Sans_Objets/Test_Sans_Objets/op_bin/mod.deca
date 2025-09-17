@@ -1,0 +1,12 @@
+// Description:
+//    Programme minimaliste pour tester modulo.
+//
+// Resultats:
+//  0
+//
+// Historique:
+//    cree le 02/01/2025
+
+{
+    println(4 % 2);
+}

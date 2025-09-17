@@ -1,0 +1,19 @@
+//Description : 
+//  test du boolean instance of
+//resultat : 
+//  Error :18:8: Opérateur InstanceOf ne peut etre utilisé que sur des types objets
+
+
+
+class A{
+    boolean b=false;
+
+}
+
+//main
+
+{
+    A a=new A();
+    boolean b;
+    a.b instanceof A;
+}

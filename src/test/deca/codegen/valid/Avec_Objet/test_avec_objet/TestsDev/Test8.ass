@@ -1,0 +1,597 @@
+	TSTO #30
+	BOV pile_pleine
+	ADDSP #30
+; start main program
+; Construction des tables des methodes
+; table de méthode object
+	LOAD #null, R0
+	STORE R0, 1(GB)
+	LOAD code.Object.equals, R0
+	STORE R0, 2(GB)
+; table de méthode Base
+	LEA 1(GB), R0
+	STORE R0, 3(GB)
+	LOAD code.Object.equals, R0
+	STORE R0, 4(GB)
+	LOAD code.Base.init, R0
+	STORE R0, 5(GB)
+	LOAD code.Base.add, R0
+	STORE R0, 6(GB)
+	LOAD code.Base.subtract, R0
+	STORE R0, 7(GB)
+	LOAD code.Base.multiply, R0
+	STORE R0, 8(GB)
+	LOAD code.Base.divide, R0
+	STORE R0, 9(GB)
+; table de méthode Advanced
+	LEA 3(GB), R0
+	STORE R0, 10(GB)
+	LOAD code.Object.equals, R0
+	STORE R0, 11(GB)
+	LOAD code.Advanced.init, R0
+	STORE R0, 12(GB)
+	LOAD code.Base.add, R0
+	STORE R0, 13(GB)
+	LOAD code.Base.subtract, R0
+	STORE R0, 14(GB)
+	LOAD code.Base.multiply, R0
+	STORE R0, 15(GB)
+	LOAD code.Base.divide, R0
+	STORE R0, 16(GB)
+	LOAD code.Advanced.addFloat, R0
+	STORE R0, 17(GB)
+	LOAD code.Advanced.multiplyFloat, R0
+	STORE R0, 18(GB)
+; table de méthode Calculator
+	LEA 1(GB), R0
+	STORE R0, 19(GB)
+	LOAD code.Object.equals, R0
+	STORE R0, 20(GB)
+	LOAD code.Calculator.calculateExpression, R0
+	STORE R0, 21(GB)
+; Main program
+; Beginning of main instructions:
+	NEW #2, R2
+	BOV tas_plein
+	LEA 3(GB), R0
+	STORE R0, 0(R2)
+	PUSH R2
+	BSR init.Base
+	POP R2
+	STORE R2, 22(GB)
+	NEW #3, R2
+	BOV tas_plein
+	LEA 10(GB), R0
+	STORE R0, 0(R2)
+	PUSH R2
+	BSR init.Advanced
+	POP R2
+	STORE R2, 23(GB)
+	NEW #3, R2
+	BOV tas_plein
+	LEA 19(GB), R0
+	STORE R0, 0(R2)
+	PUSH R2
+	BSR init.Calculator
+	POP R2
+	STORE R2, 24(GB)
+	LOAD 23(GB), R2
+	STORE R2, 27(GB)
+	LOAD #null, R2
+	STORE R2, 28(GB)
+	ADDSP #2
+	LOAD 22(GB), R2
+	STORE R2, 0(SP)
+	LOAD #10, R2
+	STORE R2, -1(SP)
+	LOAD 0(SP), R2
+	CMP #null, R2
+	BEQ dereferencement_null
+	LOAD 0(R2), R2
+	BSR 2(R2)
+	SUBSP #2
+	ADDSP #2
+	LOAD 23(GB), R2
+	STORE R2, 0(SP)
+	LOAD #15, R2
+	STORE R2, -1(SP)
+	LOAD 0(SP), R2
+	CMP #null, R2
+	BEQ dereferencement_null
+	LOAD 0(R2), R2
+	BSR 2(R2)
+	SUBSP #2
+	WSTR "Addition (10 + 5) = "
+	ADDSP #2
+	LOAD 22(GB), R1
+	STORE R1, 0(SP)
+	LOAD #5, R1
+	STORE R1, -1(SP)
+	LOAD 0(SP), R1
+	CMP #null, R1
+	BEQ dereferencement_null
+	LOAD 0(R1), R1
+	BSR 3(R1)
+	LOAD R0, R1
+	SUBSP #2
+	WINT
+	WNL
+	WSTR "Soustraction (10 - 5) = "
+	ADDSP #2
+	LOAD 22(GB), R1
+	STORE R1, 0(SP)
+	LOAD #5, R1
+	STORE R1, -1(SP)
+	LOAD 0(SP), R1
+	CMP #null, R1
+	BEQ dereferencement_null
+	LOAD 0(R1), R1
+	BSR 4(R1)
+	LOAD R0, R1
+	SUBSP #2
+	WINT
+	WNL
+	WSTR "Multiplication (10 * 5) = "
+	ADDSP #2
+	LOAD 22(GB), R1
+	STORE R1, 0(SP)
+	LOAD #5, R1
+	STORE R1, -1(SP)
+	LOAD 0(SP), R1
+	CMP #null, R1
+	BEQ dereferencement_null
+	LOAD 0(R1), R1
+	BSR 5(R1)
+	LOAD R0, R1
+	SUBSP #2
+	WINT
+	WNL
+	WSTR "Division (10 / 2) = "
+	ADDSP #2
+	LOAD 22(GB), R1
+	STORE R1, 0(SP)
+	LOAD #2, R1
+	STORE R1, -1(SP)
+	LOAD 0(SP), R1
+	CMP #null, R1
+	BEQ dereferencement_null
+	LOAD 0(R1), R1
+	BSR 6(R1)
+	LOAD R0, R1
+	SUBSP #2
+	WINT
+	WNL
+	WSTR "Division (10 / 0) = "
+	ADDSP #2
+	LOAD 22(GB), R1
+	STORE R1, 0(SP)
+	LOAD #0, R1
+	STORE R1, -1(SP)
+	LOAD 0(SP), R1
+	CMP #null, R1
+	BEQ dereferencement_null
+	LOAD 0(R1), R1
+	BSR 6(R1)
+	LOAD R0, R1
+	SUBSP #2
+	WINT
+	WNL
+	WSTR "Addition entre int et float (15.0 + 2.5) = "
+	ADDSP #2
+	LOAD 23(GB), R1
+	STORE R1, 0(SP)
+	LOAD #0x1.4p1, R1
+	STORE R1, -1(SP)
+	LOAD 0(SP), R1
+	CMP #null, R1
+	BEQ dereferencement_null
+	LOAD 0(R1), R1
+	BSR 7(R1)
+	LOAD R0, R1
+	SUBSP #2
+	WFLOAT
+	WNL
+	WSTR "Multiplication entre int et float (15 * 2.5) = "
+	ADDSP #2
+	LOAD 23(GB), R1
+	STORE R1, 0(SP)
+	LOAD #0x1.4p1, R1
+	STORE R1, -1(SP)
+	LOAD 0(SP), R1
+	CMP #null, R1
+	BEQ dereferencement_null
+	LOAD 0(R1), R1
+	BSR 8(R1)
+	LOAD R0, R1
+	SUBSP #2
+	WFLOAT
+	WNL
+	WSTR "Calcul d'une expression complexe (100 + 10) * (5.5 - 2) = "
+	ADDSP #1
+	LOAD 24(GB), R1
+	STORE R1, 0(SP)
+	LOAD 0(SP), R1
+	CMP #null, R1
+	BEQ dereferencement_null
+	LOAD 0(R1), R1
+	BSR 2(R1)
+	LOAD R0, R1
+	SUBSP #1
+	WFLOAT
+	WNL
+	ADDSP #2
+	LOAD 22(GB), R2
+	STORE R2, 0(SP)
+	LOAD #5, R2
+	STORE R2, -1(SP)
+	LOAD 0(SP), R2
+	CMP #null, R2
+	BEQ dereferencement_null
+	LOAD 0(R2), R2
+	BSR 3(R2)
+	LOAD R0, R2
+	SUBSP #2
+	FLOAT R2, R2
+	STORE R2, 25(GB)
+	WSTR "Casted int to float (10 + 5) = "
+	LOAD 25(GB), R1
+	WFLOAT
+	WNL
+	ADDSP #2
+	LOAD 23(GB), R2
+	STORE R2, 0(SP)
+	LOAD #0x1.4p1, R2
+	STORE R2, -1(SP)
+	LOAD 0(SP), R2
+	CMP #null, R2
+	BEQ dereferencement_null
+	LOAD 0(R2), R2
+	BSR 7(R2)
+	LOAD R0, R2
+	SUBSP #2
+	INT R2, R2
+	STORE R2, 26(GB)
+	WSTR "Casted float to int (15 + 2.5) = "
+	LOAD 26(GB), R1
+	WINT
+	WNL
+	LOAD 27(GB), R2
+	CMP #null, R2
+	BEQ instanceof_false85.16
+	LOAD 0(R2), R2
+	LEA 10(GB), R3
+instanceof_check85.16:
+	CMP R3, R2
+	BEQ instanceof_true85.16
+	CMP #null, R2
+	BEQ instanceof_false85.16
+	LOAD 0(R2), R2
+	BRA instanceof_check85.16
+instanceof_true85.16:
+	LOAD #1, R2
+	BRA instanceof_end85.16
+instanceof_false85.16:
+	LOAD #0, R2
+instanceof_end85.16:
+	CMP #0, R2
+	BEQ Else_85_4
+	LOAD 27(GB), R2
+	CMP #null, R2
+	BEQ Cast_Possible86.25
+	LOAD 0(R2), R3
+Cast_Check86.25:
+	LEA 10(GB), R4
+	CMP R3, R4
+	BEQ Cast_Possible86.25
+	CMP #null, R3
+	BEQ Cast_Not_Possible86.25
+	LOAD 0(R3), R3
+	BRA Cast_Check86.25
+Cast_Not_Possible86.25:
+	WSTR "Erreur : Cast non possible"
+	WNL
+	ERROR
+Cast_Possible86.25:
+Cast_End86.25:
+	STORE R2, 28(GB)
+	WSTR "Casted Base to Advanced: Add (15 + 2.5) = "
+	ADDSP #2
+	LOAD 28(GB), R1
+	STORE R1, 0(SP)
+	LOAD #0x1.4p1, R1
+	STORE R1, -1(SP)
+	LOAD 0(SP), R1
+	CMP #null, R1
+	BEQ dereferencement_null
+	LOAD 0(R1), R1
+	BSR 7(R1)
+	LOAD R0, R1
+	SUBSP #2
+	WFLOAT
+	WNL
+	BRA EndIf_85_4
+Else_85_4:
+EndIf_85_4:
+	HALT
+; End Main program
+; code de la méthode equals de la classe Object
+code.Object.equals:
+	TSTO #1
+	BOV pile_pleine
+	PUSH R2
+	LOAD -2(LB), R2
+	LOAD -3(LB), R0
+	CMP R2, R0
+	BEQ object.EqualTrue
+	LOAD #0, R0
+	BRA equals.End
+object.EqualTrue:
+	LOAD #1, R0
+equals.End:
+	POP R2
+	RTS
+; Initialiasation des champs de  Base
+init.Base:
+; Initialisation de  Base.value
+	LOAD #0, R0
+	LOAD -2(LB), R1
+	STORE R0, 1(R1)
+	RTS
+; code de la méthode init
+code.Base.init:
+	TSTO #2
+	BOV pile_pleine
+	PUSH R2
+	PUSH R3
+	LOAD -3(LB), R2
+	LOAD -2(LB), R3
+	CMP #null, R3
+	BEQ dereferencement.null
+	STORE R2, 1(R3)
+fin.Base.init:
+	POP R3
+	POP R2
+	RTS
+; code de la méthode add
+code.Base.add:
+	TSTO #2
+	BOV pile_pleine
+	PUSH R2
+	PUSH R3
+	LOAD -2(LB), R0
+	CMP #null, R0
+	BEQ dereferencement.null
+	LOAD 1(R0), R0
+	LOAD -3(LB), R2
+	ADD R2, R0
+	BOV overflow
+	BRA fin.Base.add
+	WSTR "Erreur : sortie de la méthode Base.add sans return"
+	WNL
+	ERROR
+fin.Base.add:
+	POP R3
+	POP R2
+	RTS
+; code de la méthode subtract
+code.Base.subtract:
+	TSTO #2
+	BOV pile_pleine
+	PUSH R2
+	PUSH R3
+	LOAD -2(LB), R0
+	CMP #null, R0
+	BEQ dereferencement.null
+	LOAD 1(R0), R0
+	LOAD -3(LB), R2
+	SUB R2, R0
+	BOV overflow
+	BRA fin.Base.subtract
+	WSTR "Erreur : sortie de la méthode Base.subtract sans return"
+	WNL
+	ERROR
+fin.Base.subtract:
+	POP R3
+	POP R2
+	RTS
+; code de la méthode multiply
+code.Base.multiply:
+	TSTO #2
+	BOV pile_pleine
+	PUSH R2
+	PUSH R3
+	LOAD -2(LB), R0
+	CMP #null, R0
+	BEQ dereferencement.null
+	LOAD 1(R0), R0
+	LOAD -3(LB), R2
+	MUL R2, R0
+	BOV overflow
+	BRA fin.Base.multiply
+	WSTR "Erreur : sortie de la méthode Base.multiply sans return"
+	WNL
+	ERROR
+fin.Base.multiply:
+	POP R3
+	POP R2
+	RTS
+; code de la méthode divide
+code.Base.divide:
+	TSTO #2
+	BOV pile_pleine
+	PUSH R2
+	PUSH R3
+	LOAD -3(LB), R2
+	CMP #0, R2
+	SEQ R2
+	CMP #0, R2
+	BEQ Else_21_8
+	LOAD #1, R0
+	OPP R0, R0
+	BRA fin.Base.divide
+	BRA EndIf_21_8
+Else_21_8:
+EndIf_21_8:
+	LOAD -2(LB), R0
+	CMP #null, R0
+	BEQ dereferencement.null
+	LOAD 1(R0), R0
+	LOAD -3(LB), R2
+	LOAD R2, R3
+	CMP #0, R3
+	BEQ zero_div_error_
+	QUO R2, R0
+	BRA fin.Base.divide
+	WSTR "Erreur : sortie de la méthode Base.divide sans return"
+	WNL
+	ERROR
+fin.Base.divide:
+	POP R3
+	POP R2
+	RTS
+; Initialiasation des champs de  Advanced
+init.Advanced:
+	TSTO #3
+	BOV pile_pleine
+	LOAD -2(LB), R1
+; Initialisation de  Advanced.floatValue
+	LOAD #0x0.0p0, R0
+	STORE R0, 2(R1)
+; Appel de l'initialisation des champs hérités de Base
+	PUSH R1
+	BSR init.Base
+	SUBSP #1
+; Initialisation explicite de  Advanced.floatValue
+	LOAD -2(LB), R1
+	LOAD #0x0.0p0, R0
+	STORE R0, 2(R1)
+	RTS
+; code de la méthode init
+code.Advanced.init:
+	TSTO #2
+	BOV pile_pleine
+	PUSH R2
+	PUSH R3
+	LOAD -3(LB), R2
+	LOAD -2(LB), R3
+	CMP #null, R3
+	BEQ dereferencement.null
+	STORE R2, 1(R3)
+	LOAD #0x1.ep3, R2
+	LOAD -2(LB), R3
+	CMP #null, R3
+	BEQ dereferencement.null
+	STORE R2, 2(R3)
+fin.Advanced.init:
+	POP R3
+	POP R2
+	RTS
+; code de la méthode addFloat
+code.Advanced.addFloat:
+	TSTO #2
+	BOV pile_pleine
+	PUSH R2
+	PUSH R3
+	LOAD -2(LB), R0
+	CMP #null, R0
+	BEQ dereferencement.null
+	LOAD 2(R0), R0
+	LOAD -3(LB), R2
+	ADD R2, R0
+	BOV overflow
+	BRA fin.Advanced.addFloat
+	WSTR "Erreur : sortie de la méthode Advanced.addFloat sans return"
+	WNL
+	ERROR
+fin.Advanced.addFloat:
+	POP R3
+	POP R2
+	RTS
+; code de la méthode multiplyFloat
+code.Advanced.multiplyFloat:
+	TSTO #2
+	BOV pile_pleine
+	PUSH R2
+	PUSH R3
+	LOAD -2(LB), R0
+	CMP #null, R0
+	BEQ dereferencement.null
+	LOAD 2(R0), R0
+	LOAD -3(LB), R2
+	MUL R2, R0
+	BOV overflow
+	BRA fin.Advanced.multiplyFloat
+	WSTR "Erreur : sortie de la méthode Advanced.multiplyFloat sans return"
+	WNL
+	ERROR
+fin.Advanced.multiplyFloat:
+	POP R3
+	POP R2
+	RTS
+; Initialiasation des champs de  Calculator
+init.Calculator:
+; Initialisation de  Calculator.intValue
+	LOAD #100, R0
+	LOAD -2(LB), R1
+	STORE R0, 1(R1)
+; Initialisation de  Calculator.floatValue
+	LOAD #0x1.6p2, R0
+	LOAD -2(LB), R1
+	STORE R0, 2(R1)
+	RTS
+; code de la méthode calculateExpression
+code.Calculator.calculateExpression:
+	TSTO #2
+	BOV pile_pleine
+	PUSH R2
+	PUSH R3
+	LOAD -2(LB), R0
+	CMP #null, R0
+	BEQ dereferencement.null
+	LOAD 1(R0), R0
+	ADD #10, R0
+	BOV overflow
+	FLOAT R0, R0
+	LOAD -2(LB), R2
+	CMP #null, R2
+	BEQ dereferencement.null
+	LOAD 2(R2), R2
+	LOAD #2, R3
+	FLOAT R3, R3
+	SUB R3, R2
+	BOV overflow
+	MUL R2, R0
+	BOV overflow
+	BRA fin.Calculator.calculateExpression
+	WSTR "Erreur : sortie de la méthode Calculator.calculateExpression sans return"
+	WNL
+	ERROR
+fin.Calculator.calculateExpression:
+	POP R3
+	POP R2
+	RTS
+pile_pleine:
+	WSTR "la pile est pleine"
+	WNL
+	ERROR
+overflow:
+	WSTR "dépassement dans le calcul:overflow"
+	WNL
+	ERROR
+dereferencement_null:
+	WSTR "Erreur : dereferencement de null"
+	WNL
+	ERROR
+dereferencement.null:
+	WSTR "Erreur : dereferencement de null"
+	WNL
+	ERROR
+zero_div_error_:
+	WSTR "Erreur : Division par zéro détectée à la ligne 24.26"
+	WNL
+	ERROR
+tas_plein:
+	WSTR "le tas est plein"
+	WNL
+	ERROR
+; end main program

@@ -1,0 +1,15 @@
+{
+    
+    int a = 10;
+    int b = 10;
+    boolean condition;
+
+    condition = (((a == b)==(a==b)));
+
+    // Vérification de la condition et affichage du résultat
+    if (condition) {
+        println("true");
+    } else {
+        println("false");
+    }
+}

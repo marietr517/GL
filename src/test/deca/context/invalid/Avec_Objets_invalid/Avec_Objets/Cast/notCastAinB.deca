@@ -1,0 +1,9 @@
+//Description 
+//  declaration d'une var de classe A avec newB() où B extends A
+//Résultat 
+//  Error : 8:6: pas de compatibilité dans l'initialisation
+class A{}
+class B extends A{}
+{
+    B b = new A();
+}

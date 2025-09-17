@@ -1,0 +1,15 @@
+// Description:
+//    Programme minimaliste pour tester les opération binaires (and).
+//
+// Resultats:
+//  no results
+//
+// Historique:
+//    cree le 02/01/2025
+
+{
+    boolean x = true && true;
+    boolean y = true && false;
+    boolean z = false && true;
+    boolean w = false && false;
+}

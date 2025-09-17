@@ -1,0 +1,7 @@
+//gl54
+// test invalide pour un assign de stringFloat à un boolean
+
+{
+    boolean b ;
+    b = 1.65 ; 
+}

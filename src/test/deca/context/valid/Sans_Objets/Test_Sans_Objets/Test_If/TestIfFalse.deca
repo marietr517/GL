@@ -1,0 +1,8 @@
+//gl54
+//test valide pour if(false)
+
+{
+    if(false){
+        println("TestIf Print je ne dois pas apparitre");
+    }
+}

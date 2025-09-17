@@ -1,0 +1,18 @@
+
+//Description : 
+//  classe dans une classe independante, 2 classes incompatibles
+//resultat : 
+//  Error :17:6: le cast ici n'est pas possible
+
+
+
+class A{
+    int a;
+}
+
+
+class B{}
+
+{
+    B b=new A();
+}

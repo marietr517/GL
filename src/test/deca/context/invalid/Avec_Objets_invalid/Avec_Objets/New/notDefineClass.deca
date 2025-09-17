@@ -1,0 +1,8 @@
+//Description : 
+//init d'une classe fantome
+//resultat : 
+//  Error :7:8: pas de compatibilité dans l'initialisation
+
+{
+    int x=new A();
+}

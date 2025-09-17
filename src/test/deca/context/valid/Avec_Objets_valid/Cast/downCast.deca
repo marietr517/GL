@@ -1,0 +1,22 @@
+//  Description
+//  test downcast
+//
+//  Résultat : 
+//  ok
+
+class X {
+}
+
+class Y extends X {
+    int obtenirValeur() {
+        return 1;
+    }
+}
+
+{
+    X x;
+    Y y;
+    x = new Y();
+    y = (Y)(x);
+    y.obtenirValeur();
+}

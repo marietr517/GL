@@ -1,0 +1,7 @@
+// gl54
+// invalid test pour une declaration de variable de type void 
+
+{
+    void c ;
+    //doit generer une erreur
+}

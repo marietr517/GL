@@ -1,0 +1,9 @@
+//gl 54
+// invalid test pour une conditin du if float
+
+{
+    float x = 3.5 ;
+    if(x){
+        
+    }
+}

@@ -1,0 +1,9 @@
+{
+   int x = 0;
+   int y = 5;
+   while (x < 3 && y > 0) {
+       println("x = ", x, " et y = ", y);
+       x = x + 1;
+       y = y - 1;
+   }
+}

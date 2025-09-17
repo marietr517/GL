@@ -1,0 +1,8 @@
+//gl54
+// test invalid avec une somme de int et boolean
+{
+    boolean b =  true ;
+    println(3 + b);
+
+    //doit generer une  erreur 
+}

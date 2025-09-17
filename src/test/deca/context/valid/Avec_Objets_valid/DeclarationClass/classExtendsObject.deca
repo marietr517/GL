@@ -1,0 +1,7 @@
+// Description :
+//    Une classe qui hérite explicitement d'Object. Minimaliste.
+//
+// Résultat :
+//    Ça compile.
+//
+class X extends Object {}

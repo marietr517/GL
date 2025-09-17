@@ -1,0 +1,20 @@
+#include "Math.decah"
+
+/** code minimaliste testant les fonctions 
+* de la bibliothèque Math. */
+
+{
+    // Instanciation pour utiliser la bibliothèque
+    Math M = new Math();
+
+    // déclaration des variables
+    float sinus;
+    float pi = 3.1415927;
+
+    // testant la fonction sinus :
+    sinus = M.sin(pi / 2);
+
+    // afficher :
+    println("sin(pi/2) = ", sinus); 
+
+}

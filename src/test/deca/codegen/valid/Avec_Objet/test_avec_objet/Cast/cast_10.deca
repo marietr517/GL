@@ -1,0 +1,23 @@
+// Description : 
+// Cast pour manipuler plusieurs objets filles.
+//
+// Résultat : 
+// Affiche "Champ : 10, Champ : 20" sur le terminal.
+
+class Parent {}
+
+class FilleA extends Parent {
+    int champ = 10;
+}
+
+class FilleB extends Parent {
+    int champ = 20;
+}
+
+{
+    Parent p1 = new FilleA();
+    Parent p2 = new FilleB();
+    int val1 = ((FilleA)(p1)).champ;
+    int val2 = ((FilleB)(p2)).champ;
+    println("Champ : " , val1 , ", Champ : " , val2);
+}

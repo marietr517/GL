@@ -1,0 +1,11 @@
+#include "ToInclude2.deca"
+
+{
+    String Alice = new String();
+    int z;
+    Utilisateur user = new Utilisateur();
+    Systeme s = new Systeme();
+    user.initialiser(Alice);  // Renommé
+    z = s.enregistrer(user);
+    println("Enregistré : ", z);
+}

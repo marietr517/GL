@@ -1,0 +1,15 @@
+// Description :
+//    Déclaration de champs portant le même nom dans deux classes indépendantes.
+//
+// Résultats :
+//    Compilation réussie.
+
+class A {
+    protected int entier;
+    protected float decimal;
+}
+
+class B {
+    protected int entier;
+    float decimal; // Visibilité par défaut (package-private)
+}

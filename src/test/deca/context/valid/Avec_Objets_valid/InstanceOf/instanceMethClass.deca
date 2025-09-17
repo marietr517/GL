@@ -1,0 +1,34 @@
+// Description :
+//    Test de l'opérateur `instanceof` avec des méthodes redéfinies et une hiérarchie de classes.
+//
+// Résultats :
+//    ok
+//
+
+class A {
+    Object creerInstance() {
+        return new A(); // Retourne une instance de A
+    }
+}
+
+class B extends A {
+    Object creerInstance() {
+        return new B(); // Redéfinit la méthode pour retourner une instance de B
+    }
+}
+
+class C extends B {
+    Object creerInstance() {
+        return new C(); // Redéfinit la méthode pour retourner une instance de C
+    }
+}
+
+{
+    A instanceA = new A();
+    B instanceB = new B();
+    C instanceC = new C();
+
+    boolean estInstanceDeA = instanceA.creerInstance() instanceof A; // Vérifie si A retourne A
+    boolean estInstanceDeB = instanceB.creerInstance() instanceof B; // Vérifie si B retourne B
+    boolean estInstanceDeC = instanceC.creerInstance() instanceof C; // Vérifie si C retourne C
+}

@@ -1,0 +1,11 @@
+//gl54
+//test invalide pour une impression de liste d'expression invalide
+
+
+{
+    int a = 5 ; 
+
+    println(a + "texte");
+    //incompatibilité de types dans la liste à imprimer
+    //doit generer une erreur
+}

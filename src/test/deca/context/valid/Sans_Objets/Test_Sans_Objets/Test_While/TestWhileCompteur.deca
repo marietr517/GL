@@ -1,0 +1,10 @@
+//gl54
+//testvalide pour while avec copmteur deécroissant
+
+{
+    int i = 10 ;
+    while(i>1){
+        i=i-1 ;
+    }
+    println("TestWhileCompteur : bien  j'ai quitte la boucle while " );
+}

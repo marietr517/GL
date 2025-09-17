@@ -1,0 +1,25 @@
+// Description : 
+// Surcharge d'une méthode dans une classe fille.
+//
+// Résultat : 
+// Affiche "Bonjour du parent !" puis "Bonjour de l'enfant !" sur le terminal.
+//
+
+class Parent {
+    void bonjour() {
+        println("Bonjour du parent !");
+    }
+}
+
+class Child extends Parent {
+    void bonjour() {
+        println("Bonjour de l'enfant !");
+    }
+}
+
+{
+    Parent parent = new Parent();
+    Child child = new Child();
+    parent.bonjour();
+    child.bonjour();
+}

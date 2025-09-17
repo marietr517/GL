@@ -1,0 +1,60 @@
+#include "Math.decah"
+
+class Test {
+
+    void testerSin(Math M, float x, float expected, int testNum) {
+        float result, ulp, error;
+
+        // Calcul des résultats
+        result = M.sin(x);
+        ulp = M.ulp(expected);
+        error = M._abs(result - expected);
+
+        // Affichage des résultats
+        print("Test ", testNum, ": sin(", x,") ");
+
+        if (error <= ulp) {
+            println("correct à 1 ULP");
+        } else {
+            println("incorrect. Erreur = ", error, ", ULP = ", ulp);
+
+        }
+    }
+}
+
+{
+    Math M = new Math();
+    Test test = new Test(); 
+
+    // Liste des tests
+    test.testerSin(M, 0.0, 0.0, 1);
+    test.testerSin(M, -0.0001, -0.0001, 2);
+    test.testerSin(M, 0.0001, 0.0001, 3);
+    test.testerSin(M, -0.001, -0.001, 4);
+    test.testerSin(M, 0.001, 0.001, 5);
+    test.testerSin(M, 0.01, 0.0099998333, 6);
+    test.testerSin(M, -0.01, -0.0099998333, 7);
+    test.testerSin(M, 0.1, 0.0998334166, 8);
+    test.testerSin(M, -0.1, -0.0998334166, 9);
+    test.testerSin(M, 0.5, 0.4794255386, 10);
+    test.testerSin(M, -0.5, -0.4794255386, 11);
+    test.testerSin(M, 1.0, 0.8414709848, 12);
+    test.testerSin(M, 3.1415927 / 6, 0.5, 13);        // π/6
+    test.testerSin(M, -3.1415927 / 6, -0.5, 14);      // -π/6
+    test.testerSin(M, 3.1415927 / 4, 0.70710678118, 15);  // π/4
+    test.testerSin(M, -3.1415927 / 4, -0.70710678118, 16); // -π/4
+    test.testerSin(M, 3.1415927 / 3, 0.86602540378, 17);   // π/3
+    test.testerSin(M, -3.1415927 / 3, -0.86602540378, 18); // -π/3
+    test.testerSin(M, 3.1415927 / 2, 1.0, 19);            // π/2
+    test.testerSin(M, -3.1415927 / 2, -1.0, 20);          // -π/2
+    test.testerSin(M, 3.1415927, 0.0, 21);                // π
+    test.testerSin(M, -3.1415927, 0.0, 22);               // -π
+    test.testerSin(M, 6.2831854, 0.0, 23);                // 2π
+    test.testerSin(M, -6.2831854, 0.0, 24);               // -2π
+    test.testerSin(M, 10.0, -0.54402111088, 25);
+    test.testerSin(M, -10.0, 0.54402111088, 26);
+    test.testerSin(M, 20.0, 0.91294525072, 27);
+    test.testerSin(M, -20.0, -0.91294525072, 28);
+    test.testerSin(M, 100.0, -0.50636564111, 29);
+    test.testerSin(M, -100.0, 0.50636564111, 30);
+}

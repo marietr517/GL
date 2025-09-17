@@ -1,0 +1,19 @@
+// Description : 
+// Cast et méthode spécifique d'une classe fille.
+//
+// Résultat : 
+// Affiche "Méthode : Classe B" sur le terminal.
+
+class A {}
+
+class B extends A {
+    void afficher() {
+        println("Méthode : Classe B");
+    }
+}
+
+{
+    A obj = new B();
+    B b = (B)(obj);
+    b.afficher();
+}

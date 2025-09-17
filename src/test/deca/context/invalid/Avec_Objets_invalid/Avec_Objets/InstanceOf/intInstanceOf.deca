@@ -1,0 +1,14 @@
+//Description : 
+//  int instanceof
+//resultat : 
+//  Error :13:10: Opérateur InstanceOf ne peut etre utilisé que sur des types objets
+
+class A{
+    int x=1;
+}
+
+{
+    boolean x;
+    A a=new A();    
+    x=a.x instanceof A;
+}

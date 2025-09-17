@@ -1,0 +1,14 @@
+// Description :
+//    Déclaration d'une méthode portant le même nom que la classe.
+//
+// Résultats :
+//    Compilation réussie.
+
+class A {
+
+    int entier; // Champ entier
+
+    void A(int valeur) {
+        entier = valeur; // La méthode modifie le champ avec la valeur passée en paramètre
+    }
+}

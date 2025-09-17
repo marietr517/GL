@@ -1,0 +1,18 @@
+// Description :
+//    Déclaration d'une méthode prenant un argument et utilisant une autre méthode.
+//
+// Résultats :
+//    ok
+//
+class A {
+
+    int entier; // Champ entier
+
+    void setEntier(int valeur) {
+        entier = valeur; // Modifie le champ avec la valeur donnée
+    }
+
+    void test(int valeur) {
+        setEntier(valeur); // Appelle la méthode setEntier avec l'argument
+    }
+}

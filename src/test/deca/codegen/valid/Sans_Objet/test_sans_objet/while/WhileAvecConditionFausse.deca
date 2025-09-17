@@ -1,0 +1,8 @@
+{
+   int x = 10;
+   while (x < 5) {
+       println("Cela ne doit jamais s'exécuter !");
+       x = x + 1;
+   }
+   println("Fin de la boucle.");
+}

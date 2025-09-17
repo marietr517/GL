@@ -1,0 +1,11 @@
+//gl54
+// test invalide pour une condition du if else invalide
+
+{
+    int a = 5 ; 
+    int b = 6 ; 
+
+    if(a=5){  //condition invalide
+        println("je suis dans le ifelse  ");
+    }
+}

@@ -1,0 +1,23 @@
+// Description:
+//    Test de déclaration de variables en additionnant un float et un int, une variable int et une variable float.
+//
+//4.70000e+00
+//3
+//7.70000e+00
+
+
+{
+    // Déclarations
+    float a, c;
+    int b;
+
+    // Initialisations
+    a = 2.7 + 2;
+    b = 3;
+    c = a + b;
+
+    // Affichages
+    println(a);
+    println(b);
+    println(c);
+}

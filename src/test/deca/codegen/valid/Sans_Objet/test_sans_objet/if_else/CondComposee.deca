@@ -1,0 +1,10 @@
+{
+    int a = 15;
+    int b = 10;
+    int c = 20;
+    if (a > b && a < c) {
+        println("a est entre b et c");
+    } else {
+        println("a n'est pas entre b et c");
+    }
+}

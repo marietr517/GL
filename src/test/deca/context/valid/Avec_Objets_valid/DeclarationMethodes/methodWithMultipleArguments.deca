@@ -1,0 +1,14 @@
+// Description :
+//    Déclaration d'une méthode prenant plusieurs arguments de différents types.
+//
+// Résultats :
+//    ok
+//
+class A {
+
+    float decimal; // Champ flottant
+
+    void setDecimal(int entier, float flottant,int a, boolean actif, Object obj1, Object obj2,float f) {
+        decimal = entier * flottant; // Modifie le champ avec une opération sur les arguments
+    }
+}

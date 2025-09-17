@@ -1,0 +1,89 @@
+class Base {
+    int value = 0;
+
+    void init(int value) {
+        this.value = value;
+    }
+
+    int add(int other) {
+        return this.value + other;
+    }
+
+    int subtract(int other) {
+        return this.value - other;
+    }
+
+    int multiply(int other) {
+        return this.value * other;
+    }
+
+    int divide(int other) {
+        if (other == 0) {
+            return -1;
+        }
+        return this.value / other;
+    }
+}
+
+class Advanced extends Base {
+    float floatValue = 0.0;
+
+    // Redéfinition de init avec la même signature
+    void init(int value) {
+        this.value = value;  // Initialisation manuelle de la valeur de la classe parente
+        this.floatValue = 15.0;  // Initialisation de floatValue dans Advanced
+    }
+
+    // Méthodes spécifiques à la classe Advanced
+    float addFloat(float other) {
+        return this.floatValue + other;
+    }
+
+    float multiplyFloat(float other) {
+        return this.floatValue * other;
+    }
+}
+
+class Calculator {
+    int intValue = 100;
+    float floatValue = 5.5;
+
+    float calculateExpression() {
+        return (this.intValue + 10) * (this.floatValue - 2);
+    }
+}
+
+{
+    Base baseInstance = new Base();
+    Advanced advancedInstance = new Advanced();
+    Calculator calculatorInstance = new Calculator();
+    float castedFloat;
+    int castedInt;
+    Base refBase = advancedInstance;
+    Advanced castedAdvanced;
+
+    baseInstance.init(10);
+    advancedInstance.init(15);  // Appel à init avec un seul paramètre
+
+    println("Addition (10 + 5) = ", baseInstance.add(5));
+    println("Soustraction (10 - 5) = ", baseInstance.subtract(5));
+    println("Multiplication (10 * 5) = ", baseInstance.multiply(5));
+    println("Division (10 / 2) = ", baseInstance.divide(2));
+    println("Division (10 / 0) = ", baseInstance.divide(0));
+
+    println("Addition entre int et float (15.0 + 2.5) = ", advancedInstance.addFloat(2.5));
+    println("Multiplication entre int et float (15 * 2.5) = ", advancedInstance.multiplyFloat(2.5));
+
+    println("Calcul d'une expression complexe (100 + 10) * (5.5 - 2) = ", calculatorInstance.calculateExpression());
+
+    castedFloat = (float)(baseInstance.add(5));
+    println("Casted int to float (10 + 5) = ", castedFloat);
+
+    castedInt = (int)(advancedInstance.addFloat(2.5));
+    println("Casted float to int (15 + 2.5) = ", castedInt);
+
+    if (refBase instanceof Advanced) {
+        castedAdvanced = (Advanced)(refBase);
+        println("Casted Base to Advanced: Add (15 + 2.5) = ", castedAdvanced.addFloat(2.5));
+    }
+}

@@ -1,0 +1,13 @@
+// Description:
+//    Test de comparaison > entre des int littéraux.
+//
+// Résultats:
+//    true
+
+{
+    if (5 >= 3) {
+        println("true");
+    } else {
+        println("false");
+    }
+}

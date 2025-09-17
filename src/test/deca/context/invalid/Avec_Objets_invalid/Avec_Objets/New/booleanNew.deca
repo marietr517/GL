@@ -1,0 +1,7 @@
+//Description : 
+//  classe fantome
+//Resultat : 
+//  Error: :6:12: new doit etre utilisée avec une classe
+{
+    boolean b=new boolean();
+}

@@ -1,0 +1,11 @@
+//Description : 
+//  methode qui ne renvoie pas le type attendu (celui declaré)
+//resultat : 
+//  Error :9:8: unexpected return type
+
+class Test{
+
+    boolean identite(int v){
+        return v;
+    }
+}

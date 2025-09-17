@@ -1,0 +1,110 @@
+	TSTO #3
+	BOV pile_pleine
+	ADDSP #3
+; start main program
+; Construction des tables des methodes
+; table de méthode object
+	LOAD #null, R0
+	STORE R0, 1(GB)
+	LOAD code.Object.equals, R0
+	STORE R0, 2(GB)
+; Main program
+; Beginning of main instructions:
+	LOAD #1, R2
+	STORE R2, 3(GB)
+E_Cond_3_4:
+	LOAD 3(GB), R2
+	CMP #5, R2
+	SLE R2
+	CMP #1, R2
+	BNE E_Sortie_3_4
+E_Debut_3_4:
+	WSTR "Premier while : itération "
+	LOAD 3(GB), R1
+	WINT
+	WNL
+	LOAD 3(GB), R2
+	ADD #1, R2
+	BOV overflow
+	STORE R2, 3(GB)
+	BRA E_Cond_3_4
+E_Sortie_3_4:
+E_Cond_8_4:
+	LOAD 3(GB), R2
+	CMP #2, R2
+	SGT R2
+	CMP #1, R2
+	BNE E_Sortie_8_4
+E_Debut_8_4:
+	LOAD 3(GB), R2
+	LOAD #2, R3
+	CMP #0, R3
+	BEQ mod_zero_error_
+	REM #2, R2
+	CMP #0, R2
+	SEQ R2
+	CMP #0, R2
+	BEQ Else_9_8
+	WSTR "Deuxième while : i est pair, i="
+	LOAD 3(GB), R1
+	WINT
+	WNL
+	BRA EndIf_9_8
+Else_9_8:
+	WSTR "Deuxième while : i est impair, i="
+	LOAD 3(GB), R1
+	WINT
+	WNL
+EndIf_9_8:
+	LOAD 3(GB), R2
+	SUB #1, R2
+	BOV overflow
+	STORE R2, 3(GB)
+	BRA E_Cond_8_4
+E_Sortie_8_4:
+E_Cond_17_4:
+	LOAD 3(GB), R2
+	CMP #2, R2
+	SEQ R2
+	CMP #1, R2
+	BNE E_Sortie_17_4
+E_Debut_17_4:
+	WSTR "Troisième while : i est égal à 2, on double i"
+	WNL
+	LOAD 3(GB), R2
+	MUL #2, R2
+	BOV overflow
+	STORE R2, 3(GB)
+	BRA E_Cond_17_4
+E_Sortie_17_4:
+	HALT
+; End Main program
+; code de la méthode equals de la classe Object
+code.Object.equals:
+	TSTO #1
+	BOV pile_pleine
+	PUSH R2
+	LOAD -2(LB), R2
+	LOAD -3(LB), R0
+	CMP R2, R0
+	BEQ object.EqualTrue
+	LOAD #0, R0
+	BRA equals.End
+object.EqualTrue:
+	LOAD #1, R0
+equals.End:
+	POP R2
+	RTS
+overflow:
+	WSTR "dépassement dans le calcul:overflow"
+	WNL
+	ERROR
+pile_pleine:
+	WSTR "la pile est pleine"
+	WNL
+	ERROR
+mod_zero_error_:
+	WSTR "Erreur : modulos zero détectée à la ligne 9.14"
+	WNL
+	ERROR
+; end main program

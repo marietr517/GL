@@ -1,0 +1,9 @@
+class A {
+    void testAsm() asm("
+        ;Ass vide
+    ");
+}
+{
+A a=new A();
+a.testAsm();
+}

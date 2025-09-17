@@ -1,0 +1,81 @@
+// Description :
+//    Déclaration de méthodes accessibles après plusieurs niveaux d'héritage étendus
+//
+// Résultats :
+//    Compilation ok
+
+class A {
+    int obtenirEntier() {
+        return 1; // Retourne un entier
+    }
+
+    float obtenirFlottant() {
+        return 1.0; // Retourne un flottant
+    }
+
+    boolean estActif() {
+        return true; // Retourne un booléen
+    }
+}
+
+class B extends A {}
+class C extends B {}
+class D extends C {}
+class E extends D {}
+class F extends E {}
+class G extends F {}
+class H extends G {}
+class I extends H {}
+
+{
+    I i = new I();
+    H h = new H();
+    G g = new G();
+    F f = new F();
+    E e = new E();
+    D d = new D();
+    C c = new C();
+    B b = new B();
+    A a = new A();
+
+    int entier;
+    float flottant;
+    boolean actif;
+
+    // Accès aux méthodes à travers la hiérarchie
+    entier = i.obtenirEntier();
+    flottant = i.obtenirFlottant();
+    actif = i.estActif();
+
+    entier = h.obtenirEntier();
+    flottant = h.obtenirFlottant();
+    actif = h.estActif();
+
+    entier = g.obtenirEntier();
+    flottant = g.obtenirFlottant();
+    actif = g.estActif();
+
+    entier = f.obtenirEntier();
+    flottant = f.obtenirFlottant();
+    actif = f.estActif();
+
+    entier = e.obtenirEntier();
+    flottant = e.obtenirFlottant();
+    actif = e.estActif();
+
+    entier = d.obtenirEntier();
+    flottant = d.obtenirFlottant();
+    actif = d.estActif();
+
+    entier = c.obtenirEntier();
+    flottant = c.obtenirFlottant();
+    actif = c.estActif();
+
+    entier = b.obtenirEntier();
+    flottant = b.obtenirFlottant();
+    actif = b.estActif();
+
+    entier = a.obtenirEntier();
+    flottant = a.obtenirFlottant();
+    actif = a.estActif();
+}

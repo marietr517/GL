@@ -1,0 +1,19 @@
+// Description
+// cast d'une sortie d'une méthode
+//
+//  Résultat : 
+//  ok
+
+class X {}
+
+class Y extends X {
+    X creerInstance() {
+        return new X();
+    }
+}
+
+{
+    Y y = new Y();
+    X x = y.creerInstance();
+    x = new Y();
+}

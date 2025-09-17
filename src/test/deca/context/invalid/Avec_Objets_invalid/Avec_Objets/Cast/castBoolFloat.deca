@@ -1,0 +1,10 @@
+//Description
+//  Cast d'un float en boolean
+//
+//Résultat : 
+//  Error : :9:12: Le type initial (float) ne peut pas se transformer en (boolean)
+
+{
+    float valeur = 1.0;
+    boolean resultat = (boolean)(valeur);
+}

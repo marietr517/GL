@@ -1,0 +1,63 @@
+	TSTO #4
+	BOV pile_pleine
+; start main program
+; Main program
+; Beginning of main instructions:
+	ADDSP #1
+	LOAD #1, R2
+	CMP #0, R2
+	BEQ false_and_11_21
+	LOAD #1, R2
+	CMP #0, R2
+	BEQ false_and_11_21
+	LOAD #1, R2
+	BRA end_and_11_21
+false_and_11_21:
+	LOAD #0, R2
+end_and_11_21:
+	STORE R2, 1(GB)
+	ADDSP #1
+	LOAD #1, R2
+	CMP #0, R2
+	BEQ false_and_12_21
+	LOAD #0, R2
+	CMP #0, R2
+	BEQ false_and_12_21
+	LOAD #1, R2
+	BRA end_and_12_21
+false_and_12_21:
+	LOAD #0, R2
+end_and_12_21:
+	STORE R2, 2(GB)
+	ADDSP #1
+	LOAD #0, R2
+	CMP #0, R2
+	BEQ false_and_13_22
+	LOAD #1, R2
+	CMP #0, R2
+	BEQ false_and_13_22
+	LOAD #1, R2
+	BRA end_and_13_22
+false_and_13_22:
+	LOAD #0, R2
+end_and_13_22:
+	STORE R2, 3(GB)
+	ADDSP #1
+	LOAD #0, R2
+	CMP #0, R2
+	BEQ false_and_14_22
+	LOAD #0, R2
+	CMP #0, R2
+	BEQ false_and_14_22
+	LOAD #1, R2
+	BRA end_and_14_22
+false_and_14_22:
+	LOAD #0, R2
+end_and_14_22:
+	STORE R2, 4(GB)
+	HALT
+pile_pleine:
+	WSTR "la pile est pleine"
+	WNL
+	ERROR
+; end main program

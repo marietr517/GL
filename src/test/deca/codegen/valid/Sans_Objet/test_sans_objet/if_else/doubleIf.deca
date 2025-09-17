@@ -1,0 +1,12 @@
+{
+    int a = 3;
+    if (a > 0) {
+        if (a < 10) {
+            println("a est entre 0 et 10");
+        } else {
+            println("a est supérieur ou égal à 10");
+        }
+    } else {
+        println("a est inférieur ou égal à 0");
+    }
+}

@@ -1,0 +1,8 @@
+//gl 54
+// test invalide pour une condition du if qui contient pas de condition
+
+{
+    if(a){
+        
+    }
+}

@@ -1,0 +1,43 @@
+{
+    float a = 42.0;
+    int b = (int) (a);
+    float c = 42.8;
+    int d = (int)(c);
+    float e = 42.3;
+    int f = (int) (e);
+    float g = -42.8;
+    int h = (int) (g);
+    float i = -42.0;
+    int j = (int) (i);
+    float o = 0.0;
+    int p = (int)(o);
+    int q=5;
+    float r=(float)(q);
+   
+    // Cas 1 : Cast d'un float positif sans partie décimale
+    println(b);
+
+    // Cas 2 : Cast d'un float positif avec une partie décimale > 0.5
+    
+    println(d); // Attendu : 42 (partie décimale ignorée)
+
+    // Cas 3 : Cast d'un float positif avec une partie décimale < 0.5
+    
+    println(f);
+
+    // Cas 4 : Cast d'un float négatif avec une partie décimale
+    
+    println(h);
+
+    // Cas 5 : Cast d'un float négatif sans partie décimale
+    
+    println(j); // Attendu : -42
+
+    // Cas 6 : Cast d'un float égal à 0
+    
+    println(p);
+    
+    // Cas 7 : Cast d'un int  en float
+    
+    println(r);
+}

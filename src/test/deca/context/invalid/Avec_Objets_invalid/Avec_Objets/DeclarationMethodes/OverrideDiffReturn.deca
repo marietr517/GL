@@ -1,0 +1,20 @@
+//Description : 
+//  override avec un type de retour dfféren
+//resultat : 
+//  Error :17:4: redéfinition invalide on a pas un sous type de retour
+
+class A{
+
+    int x;
+
+    void setX(int y){
+        x = y;
+    }
+}
+
+class B extends A{
+
+    int setX(int y){
+        return y;
+    }
+}

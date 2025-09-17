@@ -1,0 +1,8 @@
+//gl54
+// test invalid avec une somme de boolean est string 
+{
+    boolean b = True
+    println(b + "Texte");
+
+    //doit generer une  erreur 
+}

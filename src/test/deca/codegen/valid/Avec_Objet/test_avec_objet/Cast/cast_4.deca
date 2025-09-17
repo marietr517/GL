@@ -1,0 +1,17 @@
+// Description : 
+// Cast pour initialiser une variable avec un champ spécifique.
+//
+// Résultat : 
+// Affiche "Cercle : rayon 5.0" sur le terminal.
+
+class Forme {}
+
+class Cercle extends Forme {
+    float rayon = 5.0;
+}
+
+{
+    Forme f = new Cercle();
+    float r = ((Cercle)(f)).rayon;
+    println("Cercle : rayon " , r);
+}

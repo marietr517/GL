@@ -1,0 +1,9 @@
+//gl54
+//test invalide pour un assigne de type incompatible
+
+{
+int a ;
+a = 3.5;
+
+//doit generer une erreur
+}

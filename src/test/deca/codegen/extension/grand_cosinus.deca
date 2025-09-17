@@ -1,0 +1,59 @@
+#include "Math.decah"
+
+class Test {
+
+    void testerCos(Math M, float x, float expected, int testNum) {
+        float result, ulp, error;
+
+        // Calcul des résultats
+        result = M.cos(x);
+        ulp = M.ulp(expected);
+        error = M._abs(result - expected);
+
+        // Affichage des résultats
+        print("Test ", testNum, ": cos(", x,") ");
+
+        if (error <= ulp) {
+            println("correct à 1 ULP");
+        } else {
+            println("incorrect. Erreur = ", error, ", ULP = ", ulp);
+        }
+    }
+}
+
+{
+    Math M = new Math();
+    Test test = new Test(); 
+
+    // Liste des tests pour cosinus
+    test.testerCos(M, 0.0, 1.0, 1);
+    test.testerCos(M, -0.0001, 0.999999995, 2);
+    test.testerCos(M, 0.0001, 0.999999995, 3);
+    test.testerCos(M, -0.001, 0.9999995, 4);
+    test.testerCos(M, 0.001, 0.9999995, 5);
+    test.testerCos(M, 0.01, 0.9999500004, 6);
+    test.testerCos(M, -0.01, 0.9999500004, 7);
+    test.testerCos(M, 0.1, 0.9950041653, 8);
+    test.testerCos(M, -0.1, 0.9950041653, 9);
+    test.testerCos(M, 0.5, 0.8775825619, 10);
+    test.testerCos(M, -0.5, 0.8775825619, 11);
+    test.testerCos(M, 1.0, 0.5403023059, 12);
+    test.testerCos(M, 3.1415927 / 6, 0.86602540378, 13);  // π/6
+    test.testerCos(M, -3.1415927 / 6, 0.86602540378, 14); // -π/6
+    test.testerCos(M, 3.1415927 / 4, 0.70710678118, 15);  // π/4
+    test.testerCos(M, -3.1415927 / 4, 0.70710678118, 16); // -π/4
+    test.testerCos(M, 3.1415927 / 3, 0.5, 17);            // π/3
+    test.testerCos(M, -3.1415927 / 3, 0.5, 18);           // -π/3
+    test.testerCos(M, 3.1415927 / 2, 0.0, 19);            // π/2
+    test.testerCos(M, -3.1415927 / 2, 0.0, 20);           // -π/2
+    test.testerCos(M, 3.1415927, -1.0, 21);               // π
+    test.testerCos(M, -3.1415927, -1.0, 22);              // -π
+    test.testerCos(M, 6.2831854, 1.0, 23);                // 2π
+    test.testerCos(M, -6.2831854, 1.0, 24);               // -2π
+    test.testerCos(M, 10.0, -0.8390715291, 25);
+    test.testerCos(M, -10.0, -0.8390715291, 26);
+    test.testerCos(M, 20.0, 0.4080820618, 27);
+    test.testerCos(M, -20.0, 0.4080820618, 28);
+    test.testerCos(M, 100.0, 0.8623188723, 29);
+    test.testerCos(M, -100.0, 0.8623188723, 30);
+}

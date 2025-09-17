@@ -1,0 +1,8 @@
+//gl54
+// test invalid avec un appel à un int non initialisé
+{
+    boolean b;
+    println(b);
+
+    //doit generer une  erreur 
+}

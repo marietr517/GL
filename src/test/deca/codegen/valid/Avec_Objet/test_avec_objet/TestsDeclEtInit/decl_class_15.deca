@@ -1,0 +1,17 @@
+// Description : 
+// Méthode retournant un champ boolean.
+//
+// Résultat : 
+// Affiche "Disponible : 1" sur le terminal.
+
+class Produit {
+    int disponible = 0;
+    int estDisponible() {
+        return 1;
+    }
+}
+
+{
+    Produit obj = new Produit();
+    println("Disponible : " , obj.estDisponible());
+}

@@ -1,0 +1,16 @@
+// Description:
+//    Vérifie qu'une division par zéro dans une méthode provoque une erreur.
+//
+// Résultat attendu :
+//    Une erreur est levée par l'IMA.
+
+class A {
+    int divide(int x) {
+        return x / 0; // Division par zéro
+    }
+}
+
+{
+    A a = new A();
+    println(a.divide(5)); // Erreur à l'exécution
+}

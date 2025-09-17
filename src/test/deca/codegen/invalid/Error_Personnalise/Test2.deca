@@ -1,0 +1,99 @@
+//ON LANCE ima -t 5 pour limiter le tas : le message d erreur le tas est plein
+class String {
+    int length;
+    int hash;
+
+    void init(int l, int h) {
+        this.length = l;
+        this.hash = h;
+    }
+}
+
+class Parent {
+    int ageParent = 40;
+    String name;
+
+    void init(int age, String nameInstance) {
+        this.ageParent = age;
+        this.name = nameInstance;
+    }
+
+    int getAgeParent() {
+        return this.ageParent;
+    }
+}
+
+class Child extends Parent {
+    int ageChild = 20;
+    String name;
+
+    void init(int age, String nameInstance) {
+        this.ageChild = age;
+        this.name = nameInstance;
+    }
+
+    int getAgeChild() {
+        return this.ageChild;
+    }
+}
+
+class Grandchild extends Child {
+    int ageGrandchild = 10;
+    String name;
+
+    void init(int age, String nameInstance) {
+        this.ageGrandchild = age;
+        this.name = nameInstance;
+    }
+
+    int getAgeGrandchild() {
+        return this.ageGrandchild;
+    }
+}
+
+
+{
+    String nameParent = new String();
+    String nameChild = new String();
+    String nameGrandchild = new String();
+
+    Parent Alex1 = new Parent();
+    Child Alex2 = new Child();
+    Grandchild Alex3= new Grandchild();
+
+    Parent ref1;
+    Parent ref2;
+    ref1 = Alex2;
+    ref2 = Alex3;
+
+    nameParent.init(5, 101);
+    nameChild.init(4, 102);
+    nameGrandchild.init(7, 103);
+
+    
+    Alex1.init(40, nameParent);
+    Alex2.init(20, nameChild);
+    Alex3.init(10, nameGrandchild);
+
+    
+    if (Alex1.getAgeParent() < Alex2.getAgeChild()) {
+        println("Donc tu veux que l'age du parent soit inf a celui de l enfant ! BIZZARE!");
+    } else {
+        println("Oui, age Alex1 est sup a celui de Alex2");
+    }
+
+    if (Alex2.getAgeChild() < Alex3.getAgeGrandchild()) {
+        println("Donc tu veux que l'age du child soit inf a celui du grandChild ! BIZZARE!");
+    } else {
+        println("Oui, age Alex2 est sup a celui de Alex3");
+    }
+
+
+    if (ref1 instanceof Child) {
+        println("Oui Alex2 est une instance de Child");
+    }
+
+    if (ref2 instanceof Grandchild) {
+        println("Oui Alex3 est une instance de Grandchild");
+    }
+}

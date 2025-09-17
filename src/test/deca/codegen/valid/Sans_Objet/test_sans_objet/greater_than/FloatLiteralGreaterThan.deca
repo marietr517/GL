@@ -1,0 +1,15 @@
+// Description:
+//    Test de > sur des floats littéraux.
+//
+// Résultats:
+//    false
+
+{
+    float x = 0.45, y = 6.56;
+
+    if (x > y) {
+        println("true");
+    } else {
+        println("false");
+    }
+}

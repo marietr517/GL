@@ -1,0 +1,48 @@
+// Description:
+//    Vérifie le fonctionnement de l'opérateur >= avec divers cas.
+//
+// Résultats attendus:
+//    true ou false selon les cas.
+
+{
+    // Déclarations
+    int a = 5, b = 3, c = 5;
+    float x = 2.5, y = 3.0, z = 2.5;
+
+    // Tests de comparaison
+    if (a >= b) {
+        println("a >= b : true");
+    } else {
+        println("a >= b : false");
+    }
+
+    if (a >= c) {
+        println("a >= c : true");
+    } else {
+        println("a >= c : false");
+    }
+
+    if (b >= a) {
+        println("b >= a : true");
+    } else {
+        println("b >= a : false");
+    }
+
+    if (x >= y) {
+        println("x >= y : true");
+    } else {
+        println("x >= y : false");
+    }
+
+    if (x >= z) {
+        println("x >= z : true");
+    } else {
+        println("x >= z : false");
+    }
+
+    if (z >= x) {
+        println("z >= x : true");
+    } else {
+        println("z >= x : false");
+    }
+}

@@ -1,0 +1,232 @@
+	TSTO #17
+	BOV pile_pleine
+	ADDSP #17
+; start main program
+; Construction des tables des methodes
+; table de méthode object
+	LOAD #null, R0
+	STORE R0, 1(GB)
+	LOAD code.Object.equals, R0
+	STORE R0, 2(GB)
+; table de méthode A
+	LEA 1(GB), R0
+	STORE R0, 3(GB)
+	LOAD code.Object.equals, R0
+	STORE R0, 4(GB)
+; table de méthode B
+	LEA 3(GB), R0
+	STORE R0, 5(GB)
+	LOAD code.Object.equals, R0
+	STORE R0, 6(GB)
+; table de méthode C
+	LEA 3(GB), R0
+	STORE R0, 7(GB)
+	LOAD code.Object.equals, R0
+	STORE R0, 8(GB)
+; table de méthode D
+	LEA 5(GB), R0
+	STORE R0, 9(GB)
+	LOAD code.Object.equals, R0
+	STORE R0, 10(GB)
+; Main program
+; Beginning of main instructions:
+	NEW #1, R2
+	BOV tas_plein
+	LEA 3(GB), R0
+	STORE R0, 0(R2)
+	PUSH R2
+	BSR init.A
+	POP R2
+	STORE R2, 11(GB)
+	NEW #1, R2
+	BOV tas_plein
+	LEA 5(GB), R0
+	STORE R0, 0(R2)
+	PUSH R2
+	BSR init.B
+	POP R2
+	STORE R2, 12(GB)
+	NEW #1, R2
+	BOV tas_plein
+	LEA 7(GB), R0
+	STORE R0, 0(R2)
+	PUSH R2
+	BSR init.C
+	POP R2
+	STORE R2, 13(GB)
+	NEW #1, R2
+	BOV tas_plein
+	LEA 9(GB), R0
+	STORE R0, 0(R2)
+	PUSH R2
+	BSR init.D
+	POP R2
+	STORE R2, 14(GB)
+	LOAD 11(GB), R2
+	CMP #null, R2
+	BEQ instanceof_false19.10
+	LOAD 0(R2), R2
+	LEA 7(GB), R3
+instanceof_check19.10:
+	CMP R3, R2
+	BEQ instanceof_true19.10
+	CMP #null, R2
+	BEQ instanceof_false19.10
+	LOAD 0(R2), R2
+	BRA instanceof_check19.10
+instanceof_true19.10:
+	LOAD #1, R2
+	BRA instanceof_end19.10
+instanceof_false19.10:
+	LOAD #0, R2
+instanceof_end19.10:
+	CMP #0, R2
+	BEQ Else_19_4
+	WSTR "true"
+	WNL
+	BRA EndIf_19_4
+Else_19_4:
+	WSTR "false "
+	WNL
+EndIf_19_4:
+	LOAD 13(GB), R2
+	CMP #null, R2
+	BEQ instanceof_false26.10
+	LOAD 0(R2), R2
+	LEA 3(GB), R3
+instanceof_check26.10:
+	CMP R3, R2
+	BEQ instanceof_true26.10
+	CMP #null, R2
+	BEQ instanceof_false26.10
+	LOAD 0(R2), R2
+	BRA instanceof_check26.10
+instanceof_true26.10:
+	LOAD #1, R2
+	BRA instanceof_end26.10
+instanceof_false26.10:
+	LOAD #0, R2
+instanceof_end26.10:
+	CMP #0, R2
+	BEQ Else_26_4
+	WSTR "true"
+	WNL
+	BRA EndIf_26_4
+Else_26_4:
+	WSTR "false "
+	WNL
+EndIf_26_4:
+	LOAD 12(GB), R2
+	CMP #null, R2
+	BEQ instanceof_false33.10
+	LOAD 0(R2), R2
+	LEA 3(GB), R3
+instanceof_check33.10:
+	CMP R3, R2
+	BEQ instanceof_true33.10
+	CMP #null, R2
+	BEQ instanceof_false33.10
+	LOAD 0(R2), R2
+	BRA instanceof_check33.10
+instanceof_true33.10:
+	LOAD #1, R2
+	BRA instanceof_end33.10
+instanceof_false33.10:
+	LOAD #0, R2
+instanceof_end33.10:
+	CMP #0, R2
+	BEQ Else_33_4
+	WSTR "true"
+	WNL
+	BRA EndIf_33_4
+Else_33_4:
+	WSTR "false "
+	WNL
+EndIf_33_4:
+	LOAD 11(GB), R2
+	CMP #null, R2
+	BEQ instanceof_false41.10
+	LOAD 0(R2), R2
+	LEA 9(GB), R3
+instanceof_check41.10:
+	CMP R3, R2
+	BEQ instanceof_true41.10
+	CMP #null, R2
+	BEQ instanceof_false41.10
+	LOAD 0(R2), R2
+	BRA instanceof_check41.10
+instanceof_true41.10:
+	LOAD #1, R2
+	BRA instanceof_end41.10
+instanceof_false41.10:
+	LOAD #0, R2
+instanceof_end41.10:
+	CMP #0, R2
+	BEQ Else_41_4
+	WSTR "true"
+	WNL
+	BRA EndIf_41_4
+Else_41_4:
+	WSTR "false "
+	WNL
+EndIf_41_4:
+	HALT
+; End Main program
+; code de la méthode equals de la classe Object
+code.Object.equals:
+	TSTO #1
+	BOV pile_pleine
+	PUSH R2
+	LOAD -2(LB), R2
+	LOAD -3(LB), R0
+	CMP R2, R0
+	BEQ object.EqualTrue
+	LOAD #0, R0
+	BRA equals.End
+object.EqualTrue:
+	LOAD #1, R0
+equals.End:
+	POP R2
+	RTS
+; Initialiasation des champs de  A
+init.A:
+	RTS
+; Initialiasation des champs de  B
+init.B:
+	TSTO #3
+	BOV pile_pleine
+	LOAD -2(LB), R1
+; Appel de l'initialisation des champs hérités de A
+	PUSH R1
+	BSR init.A
+	SUBSP #1
+	RTS
+; Initialiasation des champs de  C
+init.C:
+	TSTO #3
+	BOV pile_pleine
+	LOAD -2(LB), R1
+; Appel de l'initialisation des champs hérités de A
+	PUSH R1
+	BSR init.A
+	SUBSP #1
+	RTS
+; Initialiasation des champs de  D
+init.D:
+	TSTO #3
+	BOV pile_pleine
+	LOAD -2(LB), R1
+; Appel de l'initialisation des champs hérités de B
+	PUSH R1
+	BSR init.B
+	SUBSP #1
+	RTS
+pile_pleine:
+	WSTR "la pile est pleine"
+	WNL
+	ERROR
+tas_plein:
+	WSTR "le tas est plein"
+	WNL
+	ERROR
+; end main program

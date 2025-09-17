@@ -1,0 +1,16 @@
+//Description
+//float instance of
+//resultat : 
+//  Error :15:10: Opérateur InstanceOf ne peut etre utilisé que sur des types objets
+
+
+class A{
+    float f=0.0;
+}
+
+{
+    
+    A a=new A();
+    boolean x;
+    x=a.f instanceof A;
+}

@@ -1,0 +1,16 @@
+{
+    int x=8;
+    int y=9;
+    boolean pass=true;
+
+    if(pass==true){
+        if(x!=y){
+            if(pass){                
+                if(y>x){
+                    println("if pass");
+
+                }
+        }
+        }
+    }
+}

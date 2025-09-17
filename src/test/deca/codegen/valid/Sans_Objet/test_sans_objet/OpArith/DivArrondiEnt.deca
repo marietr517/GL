@@ -1,0 +1,4 @@
+{int a = 7;
+int b = 2;
+println("Division entière : ", a, " / ", b, " = ", a / b);
+}

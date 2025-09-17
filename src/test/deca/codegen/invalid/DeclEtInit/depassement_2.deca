@@ -1,0 +1,13 @@
+// Description : 
+// Déclaration et initialisation d'une variable avec un calcul provoquant un dépassement.
+//
+// Résultat : 
+// Erreur d'exécution : dépassement lors du calcul.
+
+class Test {
+    int x = 2147483647 + 1; // Valide syntaxiquement mais dépassement à l'exécution
+}
+
+{
+    Test a = new Test() ;
+}

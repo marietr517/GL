@@ -1,0 +1,15 @@
+
+// Résultats:
+//    -8
+
+{
+    // Déclarations
+    int a, b;
+
+    // Initialisations
+    a = 8;
+    b = -a;
+
+    // Affichage
+    println(b);
+}

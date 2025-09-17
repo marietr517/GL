@@ -1,0 +1,4 @@
+{float a = 7.0;
+float b = 2.0;
+println("Division flottante : ", a, " / ", b, " = ", a / b);
+}

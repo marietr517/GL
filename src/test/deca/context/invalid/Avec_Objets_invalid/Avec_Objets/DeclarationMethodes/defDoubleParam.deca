@@ -1,0 +1,19 @@
+//Description : 
+// définition double d'un meme paramètre 
+//Resultat: 
+// Error :10:19: paramètre defini deux fois
+
+
+class Test{
+    int x=0;
+
+    int test(int a,int a){
+        return a*b;
+    }
+
+}
+
+{
+    Test t=new Test();
+    println(t.test(23,23));
+}

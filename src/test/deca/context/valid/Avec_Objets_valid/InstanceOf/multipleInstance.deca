@@ -1,0 +1,25 @@
+// Description :
+//    Test de l'opérateur `instanceof` sur la sortie d'une méthode avec plusieurs classes.
+//
+// Résultats :
+//    ok
+//
+
+class A {
+    Object creerInstance() {
+        return new B(); // Retourne une instance de B
+    }
+}
+
+class B extends A {}
+
+class C extends B {}
+
+{
+    A instanceA = new A();
+    Object objet = instanceA.creerInstance();
+
+    boolean estInstanceDeA = objet instanceof A; // Vérifie si l'objet est une instance de A
+    boolean estInstanceDeB = objet instanceof B; // Vérifie si l'objet est une instance de B
+    boolean estInstanceDeC = objet instanceof C; // Vérifie si l'objet est une instance de C
+}

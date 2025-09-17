@@ -1,0 +1,24 @@
+// Description : 
+// Cast d'un champ int vers float dans un constructeur.
+//
+// Résultat : 
+// Affiche "Valeur flottante : 42.0" sur le terminal.
+
+class ClasseInt {
+    int valeur;
+
+    void ClasseInt (int val) {
+        valeur = val;
+    }
+
+    void afficherFlottant() {
+        float flottant = (float)(valeur);
+        println("Valeur flottante : " , flottant);
+    }
+}
+
+{
+    ClasseInt obj = new ClasseInt();
+    obj.ClasseInt(42);
+    obj.afficherFlottant();
+}

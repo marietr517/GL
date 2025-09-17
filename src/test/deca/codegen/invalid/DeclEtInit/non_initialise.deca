@@ -1,0 +1,18 @@
+// Description : 
+// Accès à un champ non initialisé dans une méthode.
+//
+// Résultat : 
+// Erreur contextuelle : champ non initialisé.
+
+class Test {
+    int valeur;
+
+    void afficher() {
+        println(valeur); // Erreur : champ non initialisé
+    }
+}
+
+{
+    Test t ;
+    t.afficher();
+}

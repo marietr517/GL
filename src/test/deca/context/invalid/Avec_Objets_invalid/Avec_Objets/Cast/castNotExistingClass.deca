@@ -1,0 +1,13 @@
+//  Description
+//      Cast d'une classe vers une classe non définie
+//
+//  Résultat 
+//      Error : 
+//      Classe X non définie
+//
+class A {}
+
+{
+    A a = new A();
+    X x = (X) (a); // Cast invalide
+}

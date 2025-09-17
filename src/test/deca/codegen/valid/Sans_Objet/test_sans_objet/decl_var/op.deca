@@ -1,0 +1,27 @@
+
+{
+    // Déclarations de variables
+    int a = 10;
+    int b = 20;
+    int c;
+    float x = 3.14;
+    float y;
+
+
+    // Somme
+    c = a + b;
+    println("Somme de a et b :", c);
+
+    // Multiplication
+    y = x * 2.0;
+    println("Multiplication de x par 2.0 :", y);
+
+    // Condition : Greater
+    if (a > b) {
+        println("a est plus grand que b");
+    } else {
+        println("a est plus petit ou égal à b");
+    }
+
+    
+}

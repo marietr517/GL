@@ -1,0 +1,60 @@
+#include "Math.decah"
+
+class Test {
+
+    void testerAsin(Math M, float x, float expected, int testNum) {
+        float result, ulp, error;
+
+        // Calcul des résultats
+        result = M.asin(x);
+        ulp = M.ulp(expected);
+        error = M._abs(result - expected);
+
+        // Affichage des résultats
+        print("Test ", testNum, ": asin(", x,") ");
+
+        if (error <= ulp) {
+            println("correct à 1 ULP");
+        } else {
+            println("incorrect. Erreur = ", error, ", ULP = ", ulp);
+        }
+    }
+}
+
+{
+    Math M = new Math();
+    Test test = new Test();
+
+    // Liste des tests
+    test.testerAsin(M, 0.0, 0.0, 1);
+    test.testerAsin(M, 0.5, 0.5235987756, 2);           // asin(0.5) = π/6
+    test.testerAsin(M, -0.5, -0.5235987756, 3);         // asin(-0.5) = -π/6
+    test.testerAsin(M, 1.0, 1.5707963268, 4);           // asin(1) = π/2
+    test.testerAsin(M, -1.0, -1.5707963268, 5);         // asin(-1) = -π/2
+    test.testerAsin(M, 0.70710678118, 0.7853981634, 6); // asin(√2/2) = π/4
+    test.testerAsin(M, -0.70710678118, -0.7853981634, 7); // asin(-√2/2) = -π/4
+    test.testerAsin(M, 0.86602540378, 1.0471975512, 8); // asin(√3/2) = π/3
+    test.testerAsin(M, -0.86602540378, -1.0471975512, 9); // asin(-√3/2) = -π/3
+    test.testerAsin(M, 0.2588190451, 0.2617993878, 10);  // asin(sin(π/12))
+    test.testerAsin(M, -0.2588190451, -0.2617993878, 11); // asin(-sin(π/12))
+    test.testerAsin(M, 0.1736481777, 0.1745329252, 12);  // asin(sin(π/18))
+    test.testerAsin(M, -0.1736481777, -0.1745329252, 13); // asin(-sin(π/18))
+    test.testerAsin(M, 0.3420201433, 0.3490658504, 14);  // asin(sin(π/9))
+    test.testerAsin(M, -0.3420201433, -0.3490658504, 15); // asin(-sin(π/9))
+    test.testerAsin(M, 0.98480775301, 1.3962634016, 16);  // asin(sin(80°))
+    test.testerAsin(M, -0.98480775301, -1.3962634016, 17); // asin(-sin(80°))
+    test.testerAsin(M, 0.6427876097, 0.6981317008, 18);  // asin(sin(40°))
+    test.testerAsin(M, -0.6427876097, -0.6981317008, 19); // asin(-sin(40°))
+    test.testerAsin(M, 0.86602540378, 1.0471975512, 20); // asin(sin(60°))
+    test.testerAsin(M, -0.86602540378, -1.0471975512, 21); // asin(-sin(60°))
+    test.testerAsin(M, 0.49999999999, 0.5235987756, 22);  // asin(sin(30°))
+    test.testerAsin(M, -0.49999999999, -0.5235987756, 23); // asin(-sin(30°))
+    test.testerAsin(M, 0.08715574275, 0.0872664626, 24);  // asin(sin(5°))
+    test.testerAsin(M, -0.08715574275, -0.0872664626, 25); // asin(-sin(5°))
+    test.testerAsin(M, 0.99619469809, 1.4828943041, 26);  // asin(sin(85°))
+    test.testerAsin(M, -0.99619469809, -1.4828943041, 27); // asin(-sin(85°))
+    test.testerAsin(M, 0.42261826174, 0.4363323129, 28);  // asin(sin(25°))
+    test.testerAsin(M, -0.42261826174, -0.4363323129, 29); // asin(-sin(25°))
+    test.testerAsin(M, 0.76604444312, 0.87266462599, 30); // asin(sin(50°))
+    test.testerAsin(M, -0.76604444312, -0.87266462599, 31); // asin(-sin(50°))
+}

@@ -1,0 +1,83 @@
+// Description :
+//    Test de l'appel de la méthode equals dans un bloc main avec une hiérarchie étendue.
+//
+// Résultat :
+//    Compilation réussie.
+
+class X {}
+class Y extends Object {}
+class Z extends X {}
+class W extends Y {
+    boolean equals(Object obj) {
+        return obj instanceof W; // Vérifie si l'objet est une instance de W
+    }
+}
+class V extends Z {}
+class U extends W {}
+
+{
+    Object objet = new Object();
+    X x = new X();
+    Y y = new Y();
+    Z z = new Z();
+    W w = new W();
+    V v = new V();
+    U u = new U();
+
+    // Appels de la méthode equals avec différents objets
+    objet.equals(objet);
+    objet.equals(x);
+    objet.equals(y);
+    objet.equals(z);
+    objet.equals(w);
+    objet.equals(v);
+    objet.equals(u);
+
+    x.equals(objet);
+    x.equals(x);
+    x.equals(y);
+    x.equals(z);
+    x.equals(w);
+    x.equals(v);
+    x.equals(u);
+
+    y.equals(objet);
+    y.equals(x);
+    y.equals(y);
+    y.equals(z);
+    y.equals(w);
+    y.equals(v);
+    y.equals(u);
+
+    z.equals(objet);
+    z.equals(x);
+    z.equals(y);
+    z.equals(z);
+    z.equals(w);
+    z.equals(v);
+    z.equals(u);
+
+    w.equals(objet);
+    w.equals(x);
+    w.equals(y);
+    w.equals(z);
+    w.equals(w);
+    w.equals(v);
+    w.equals(u);
+
+    v.equals(objet);
+    v.equals(x);
+    v.equals(y);
+    v.equals(z);
+    v.equals(w);
+    v.equals(v);
+    v.equals(u);
+
+    u.equals(objet);
+    u.equals(x);
+    u.equals(y);
+    u.equals(z);
+    u.equals(w);
+    u.equals(v);
+    u.equals(u);
+}

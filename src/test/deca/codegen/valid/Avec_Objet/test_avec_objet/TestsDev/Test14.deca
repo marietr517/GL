@@ -1,0 +1,46 @@
+class A {
+    float value;
+
+    void init(float value) {
+        this.value = value;
+    }
+}
+
+class B extends A {
+    float floatValue;
+
+    void init(float value) {
+        this.value = value;
+    }
+}
+{
+    A objA = new A();
+    B objB = new B();
+    A objRef = objB; // Upcasting
+
+    objA.init(10);
+    objB.init(15);
+
+
+    if (objRef == objB){
+        print(1);
+    }else{
+        print(0);
+    }
+    println("  Rep attendue: true, car objRef pointe vers objB");
+
+    if (objRef == objA){
+        print(1);
+    }else{
+        print(0);
+    }
+    println("  Rep attendue: false, car objRef et objA pointent vers des objets différents");
+
+    if (objRef != null){
+        print(1);
+    }else{
+        print(0);
+    }
+    println("  Rep attendue: true, car objRef pointe vers un objet");
+
+}

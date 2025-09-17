@@ -1,0 +1,123 @@
+	TSTO #11
+	BOV pile_pleine
+	ADDSP #11
+; start main program
+; Construction des tables des methodes
+; table de méthode object
+	LOAD #null, R0
+	STORE R0, 1(GB)
+	LOAD code.Object.equals, R0
+	STORE R0, 2(GB)
+; table de méthode Calcul
+	LEA 1(GB), R0
+	STORE R0, 3(GB)
+	LOAD code.Object.equals, R0
+	STORE R0, 4(GB)
+; table de méthode SpecialCalcul
+	LEA 3(GB), R0
+	STORE R0, 5(GB)
+	LOAD code.Object.equals, R0
+	STORE R0, 6(GB)
+	LOAD code.SpecialCalcul.afficher, R0
+	STORE R0, 7(GB)
+; Main program
+; Beginning of main instructions:
+	NEW #2, R2
+	BOV tas_plein
+	LEA 5(GB), R0
+	STORE R0, 0(R2)
+	PUSH R2
+	BSR init.SpecialCalcul
+	POP R2
+	STORE R2, 8(GB)
+	LOAD 8(GB), R2
+	CMP #null, R2
+	BEQ Cast_Possible19.23
+	LOAD 0(R2), R3
+Cast_Check19.23:
+	LEA 5(GB), R4
+	CMP R3, R4
+	BEQ Cast_Possible19.23
+	CMP #null, R3
+	BEQ Cast_Not_Possible19.23
+	LOAD 0(R3), R3
+	BRA Cast_Check19.23
+Cast_Not_Possible19.23:
+	WSTR "Erreur : Cast non possible"
+	WNL
+	ERROR
+Cast_Possible19.23:
+Cast_End19.23:
+	STORE R2, 9(GB)
+	ADDSP #1
+	LOAD 9(GB), R2
+	STORE R2, 0(SP)
+	LOAD 0(SP), R2
+	CMP #null, R2
+	BEQ dereferencement_null
+	LOAD 0(R2), R2
+	BSR 2(R2)
+	SUBSP #1
+	HALT
+; End Main program
+; code de la méthode equals de la classe Object
+code.Object.equals:
+	TSTO #1
+	BOV pile_pleine
+	PUSH R2
+	LOAD -2(LB), R2
+	LOAD -3(LB), R0
+	CMP R2, R0
+	BEQ object.EqualTrue
+	LOAD #0, R0
+	BRA equals.End
+object.EqualTrue:
+	LOAD #1, R0
+equals.End:
+	POP R2
+	RTS
+; Initialiasation des champs de  Calcul
+init.Calcul:
+; Initialisation de  Calcul.valeur
+	LOAD #100, R0
+	LOAD -2(LB), R1
+	STORE R0, 1(R1)
+	RTS
+; Initialiasation des champs de  SpecialCalcul
+init.SpecialCalcul:
+	TSTO #3
+	BOV pile_pleine
+	LOAD -2(LB), R1
+; Appel de l'initialisation des champs hérités de Calcul
+	PUSH R1
+	BSR init.Calcul
+	SUBSP #1
+	RTS
+; code de la méthode afficher
+code.SpecialCalcul.afficher:
+	TSTO #2
+	BOV pile_pleine
+	PUSH R2
+	PUSH R3
+	WSTR "Calcul spécial : "
+	LOAD -2(LB), R2
+	LOAD 1(R2), R1
+	WINT
+	WNL
+fin.SpecialCalcul.afficher:
+	POP R3
+	POP R2
+	RTS
+pile_pleine:
+	WSTR "la pile est pleine"
+	WNL
+	ERROR
+dereferencement_null:
+	WSTR "Erreur : dereferencement de null"
+	WNL
+	ERROR
+tas_plein:
+	WSTR "le tas est plein"
+	WNL
+	ERROR
+; end main program

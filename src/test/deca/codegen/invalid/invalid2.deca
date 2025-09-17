@@ -1,0 +1,23 @@
+// Description :
+// Cast multiple pour accéder à une méthode spécifique.
+//
+// Résultat :
+// Erreur : Cast non possible (downcast)
+
+class X {}
+
+class Y extends X {}
+
+class Z extends Y {
+    void afficher() {
+        println("Méthode de la classe Z");
+    }
+}
+
+{
+    X x = new Y();
+    Z z = (Z)((Z)((Y)(x)));
+    z.afficher();
+    
+
+}

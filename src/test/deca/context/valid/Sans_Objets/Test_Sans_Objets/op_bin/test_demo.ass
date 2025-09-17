@@ -1,0 +1,256 @@
+	TSTO #9
+	BOV pile_pleine
+; start main program
+; Main program
+; Beginning of main instructions:
+	ADDSP #1
+	LOAD #0, R0
+	STORE R0, 1(GB)
+	ADDSP #1
+	LOAD #0, R2
+	STORE R2, 2(GB)
+	ADDSP #1
+	LOAD #0, R0
+	STORE R0, 3(GB)
+	ADDSP #1
+	LOAD #0, R0
+	STORE R0, 4(GB)
+	ADDSP #1
+	LOAD #0, R0
+	STORE R0, 5(GB)
+	ADDSP #1
+	LOAD #0, R0
+	STORE R0, 6(GB)
+	ADDSP #1
+	LOAD #10, R2
+	STORE R2, 7(GB)
+	ADDSP #1
+	LOAD #3, R2
+	STORE R2, 8(GB)
+	ADDSP #1
+	LOAD #0x1.4p1, R2
+	STORE R2, 9(GB)
+	WSTR "=== Demo pour compiler Deca ==="
+	WNL
+	WSTR "Entrez un float x : "
+	WNL
+	RFLOAT
+	LOAD R1, R2
+	STORE R2, 5(GB)
+	WSTR "Entrez un int y : "
+	WNL
+	RINT
+	LOAD R1, R2
+	STORE R2, 1(GB)
+	LOAD #5, R2
+	LOAD #3, R3
+	MUL #9, R3
+	BOV overflow
+	ADD R3, R2
+	BOV overflow
+	LOAD #6, R3
+	MUL #5, R3
+	BOV overflow
+	ADD R3, R2
+	BOV overflow
+	LOAD #4, R3
+	CMP #0, R3
+	BEQ zero_div_error_
+	QUO #4, R2
+	MUL #6, R2
+	BOV overflow
+	SUB #1, R2
+	BOV overflow
+	ADD #2, R2
+	BOV overflow
+	ADD #3, R2
+	BOV overflow
+	STORE R2, 2(GB)
+	LOAD 1(GB), R2
+	CMP #0, R2
+	SEQ R2
+	CMP #0, R2
+	BEQ Else_20_4
+	WSTR "y == 0, impossible de calculer x / y !"
+	WNL
+	BRA EndIf_20_4
+Else_20_4:
+	WSTR "x / y = "
+	LOAD 5(GB), R1
+	LOAD 1(GB), R2
+	FLOAT R2, R2
+	LOAD R2, R3
+	CMP #0x0.0p0, R3
+	BEQ zero_div_error_
+	DIV R2, R1
+	WFLOAT
+	WNL
+EndIf_20_4:
+	LOAD 5(GB), R2
+	LOAD #0, R3
+	FLOAT R3, R3
+	CMP R3, R2
+	SGT R2
+	CMP #0, R2
+	BEQ false_and_25_27
+	LOAD 1(GB), R2
+	CMP #0, R2
+	SGT R2
+	CMP #0, R2
+	BEQ false_and_25_27
+	LOAD #1, R2
+	BRA end_and_25_27
+false_and_25_27:
+	LOAD #0, R2
+end_and_25_27:
+	STORE R2, 6(GB)
+	LOAD 6(GB), R2
+	CMP #0, R2
+	BEQ Else_26_4
+	WSTR "Les deux entiers saisis sont positifs !"
+	WNL
+	BRA EndIf_26_4
+Else_26_4:
+	WSTR "Au moins l'un des entiers n'est pas positif."
+	WNL
+EndIf_26_4:
+	WSTR "Entrez un nombre flottant z : "
+	WNL
+	RFLOAT
+	LOAD R1, R2
+	STORE R2, 4(GB)
+	LOAD 4(GB), R2
+	INT R2, R2
+	STORE R2, 3(GB)
+	WSTR "Valeur de z castée en int : "
+	LOAD 3(GB), R1
+	WINT
+	WNL
+	LOAD 3(GB), R2
+	CMP #0, R2
+	SLT R2
+	CMP #0, R2
+	BEQ Else_35_4
+	WSTR "castZ est négatif."
+	WNL
+	BRA EndIf_35_4
+Else_35_4:
+	LOAD 3(GB), R2
+	CMP #0, R2
+	SEQ R2
+	CMP #0, R2
+	BEQ Else_37_11
+	WSTR "castZ est égal à 0."
+	WNL
+	BRA EndIf_37_11
+Else_37_11:
+	WSTR "castZ est positif."
+	WNL
+EndIf_37_11:
+EndIf_35_4:
+	WSTR "Comptons de 0 jusqu'à x (si x > 0) :"
+	WNL
+E_Cond_43_4:
+	LOAD 2(GB), R2
+	FLOAT R2, R2
+	LOAD 5(GB), R3
+	CMP R3, R2
+	SLT R2
+	CMP #1, R2
+	BNE E_Sortie_43_4
+E_Debut_43_4:
+	WSTR "i = "
+	LOAD 2(GB), R1
+	WINT
+	WNL
+	LOAD 2(GB), R2
+	ADD #1, R2
+	BOV overflow
+	STORE R2, 2(GB)
+	BRA E_Cond_43_4
+E_Sortie_43_4:
+	WSTR "=== Vérification des calculs ==="
+	WNL
+	WSTR "Test des opérations arithmétiques :"
+	WNL
+	WSTR "Les valeurs initiales sont :"
+	WNL
+	WSTR "a = "
+	LOAD 7(GB), R1
+	WINT
+	WSTR ", b = "
+	LOAD 8(GB), R1
+	WINT
+	WSTR ", c = "
+	LOAD 9(GB), R1
+	WFLOAT
+	WNL
+	WSTR "Addition : a + b = "
+	LOAD 7(GB), R1
+	LOAD 8(GB), R2
+	ADD R2, R1
+	BOV overflow
+	WINT
+	WNL
+	WSTR "Soustraction : a - b = "
+	LOAD 7(GB), R1
+	LOAD 8(GB), R2
+	SUB R2, R1
+	BOV overflow
+	WINT
+	WNL
+	WSTR "Multiplication : a * b = "
+	LOAD 7(GB), R1
+	LOAD 8(GB), R2
+	MUL R2, R1
+	BOV overflow
+	WINT
+	WNL
+	WSTR "Division entière : a / b = "
+	LOAD 7(GB), R1
+	LOAD 8(GB), R2
+	LOAD R2, R3
+	CMP #0, R3
+	BEQ zero_div_error_
+	QUO R2, R1
+	WINT
+	WNL
+	WSTR "Division flottante : a / c = "
+	LOAD 7(GB), R1
+	FLOAT R1, R1
+	LOAD 9(GB), R2
+	LOAD R2, R3
+	CMP #0x0.0p0, R3
+	BEQ zero_div_error_
+	DIV R2, R1
+	WFLOAT
+	WNL
+	WSTR "Modulo : a % b = "
+	LOAD 7(GB), R1
+	LOAD 8(GB), R2
+	LOAD R2, R3
+	CMP #0, R3
+	BEQ mod_zero_error_
+	REM R2, R1
+	WINT
+	WNL
+	WSTR "=== Fin de la vérification ==="
+	WNL
+	HALT
+overflow:
+	WSTR "dépassement dans le calcul:overflow"
+	WNL
+	ERROR
+pile_pleine:
+	WSTR "la pile est pleine"
+	WNL
+	ERROR
+mod_zero_error_:
+	WSTR "Erreur : modulos zero détectée à la ligne 59."
+	WNL
+	ERROR
+zero_div_error_:
+	WSTR "Erreur : Division par zéro détectée à la ligne 58."
+	WNL
+	ERROR
+; end main program

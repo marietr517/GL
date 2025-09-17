@@ -1,0 +1,8 @@
+//gl54
+//test valide pour une somme de deux float
+
+{
+    float i = 2.2 ;
+    float j = 3.2 ; 
+    println(i + j);
+}

@@ -1,0 +1,7 @@
+// Description:
+//   Superclass de type int
+// Résultat
+//   Error :7:0: Super classe introuvable
+
+
+class A extends int {}

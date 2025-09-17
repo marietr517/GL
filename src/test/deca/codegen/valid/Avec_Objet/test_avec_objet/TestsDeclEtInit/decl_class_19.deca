@@ -1,0 +1,16 @@
+// Description : 
+// Redéfinition de méthode avec ajout de float.
+//
+// Résultat : 
+// Affiche "Résultat : 8.75" sur le terminal.
+
+class Calcul {
+    float resultat(float a, float b) {
+        return a * b;
+    }
+}
+
+{
+    Calcul obj = new Calcul();
+    println("Résultat : " , obj.resultat(2.5, 3.5));
+}

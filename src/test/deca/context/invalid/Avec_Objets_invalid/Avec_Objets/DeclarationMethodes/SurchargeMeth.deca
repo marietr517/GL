@@ -1,0 +1,16 @@
+//Description : 
+//  test de la surcharge de methode
+//Resultat :
+//  Error :13:4: la méthode est déja définie
+
+
+class Test{
+    int c;
+    void setC(int y){
+        c=y;
+    }
+
+    int setC(float i){
+        return 3;
+    }
+}

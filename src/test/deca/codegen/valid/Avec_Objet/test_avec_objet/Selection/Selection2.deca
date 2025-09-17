@@ -1,0 +1,17 @@
+class B {
+    int y = 20;
+    int getY() {
+        return this.y;
+    }
+}
+
+class A {
+    B x = new B();
+}
+
+{
+    A a = new A();
+    if(a.x.y== 20){
+        print ("On a bien accedé à l'attribut de B ");
+    }
+}

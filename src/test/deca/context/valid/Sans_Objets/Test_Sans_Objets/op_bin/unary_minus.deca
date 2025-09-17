@@ -1,0 +1,14 @@
+// Description:
+//    Programme minimaliste pour tester les opération binaires (unairy minus) .
+//
+// Resultats:
+//  -3
+//  -3.0
+//
+// Historique:
+//    cree le 02/01/2025
+
+{
+    println(-3);
+    println(-3.0);
+}

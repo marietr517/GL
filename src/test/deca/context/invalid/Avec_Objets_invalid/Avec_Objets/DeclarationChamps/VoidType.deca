@@ -1,0 +1,11 @@
+//  Description
+//  declaration d'un attribut avec comme type void 
+
+//  resultat:
+//  Error :10:19: le type de déclaration du champ ne doit pas etre un void
+
+
+
+class Test{
+    protected void x;
+}

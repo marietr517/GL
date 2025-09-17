@@ -1,0 +1,60 @@
+#include "Math.decah"
+
+class Test {
+
+    void testerAtan(Math M, float x, float expected, int testNum) {
+        float result, ulp, error;
+
+        // Calcul des résultats
+        result = M.atan(x);
+        ulp = M.ulp(expected);
+        error = M._abs(result - expected);
+
+        // Affichage des résultats
+        print("Test ", testNum, ": atan(", x,") ");
+
+        if (error <= ulp) {
+            println("correct à 1 ULP");
+        } else {
+            println("incorrect. Erreur = ", error, ", ULP = ", ulp);
+        }
+    }
+}
+
+{
+    Math M = new Math();
+    Test test = new Test();
+
+    // Liste des tests
+    test.testerAtan(M, 0.0, 0.0, 1);
+    test.testerAtan(M, 1.0, 0.7853981634, 2);          // atan(1) = π/4
+    test.testerAtan(M, -1.0, -0.7853981634, 3);        // atan(-1) = -π/4
+    test.testerAtan(M, 0.57735026919, 0.5235987756, 4); // atan(√3/3) = π/6
+    test.testerAtan(M, -0.57735026919, -0.5235987756, 5); // atan(-√3/3) = -π/6
+    test.testerAtan(M, 1.73205080757, 1.0471975512, 6);  // atan(√3) = π/3
+    test.testerAtan(M, -1.73205080757, -1.0471975512, 7); // atan(-√3) = -π/3
+    test.testerAtan(M, 10.0, 1.4711276743, 8);
+    test.testerAtan(M, -10.0, -1.4711276743, 9);
+    test.testerAtan(M, 100.0, 1.5607966601, 10);
+    test.testerAtan(M, -100.0, -1.5607966601, 11);
+    test.testerAtan(M, 0.2, 0.1973955598, 12);
+    test.testerAtan(M, -0.2, -0.1973955598, 13);
+    test.testerAtan(M, 0.5, 0.4636476090, 14);
+    test.testerAtan(M, -0.5, -0.4636476090, 15);
+    test.testerAtan(M, 2.0, 1.1071487178, 16);
+    test.testerAtan(M, -2.0, -1.1071487178, 17);
+    test.testerAtan(M, 0.3, 0.2914567945, 18);
+    test.testerAtan(M, -0.3, -0.2914567945, 19);
+    test.testerAtan(M, 0.7, 0.6107259644, 20);
+    test.testerAtan(M, -0.7, -0.6107259644, 21);
+    test.testerAtan(M, 3.0, 1.2490457724, 22);
+    test.testerAtan(M, -3.0, -1.2490457724, 23);
+    test.testerAtan(M, 5.0, 1.3734007669, 24);
+    test.testerAtan(M, -5.0, -1.3734007669, 25);
+    test.testerAtan(M, 0.9, 0.7328151018, 26);
+    test.testerAtan(M, -0.9, -0.7328151018, 27);
+    test.testerAtan(M, 7.0, 1.4288992722, 28);
+    test.testerAtan(M, -7.0, -1.4288992722, 29);
+    test.testerAtan(M, 15.0, 1.5042281630, 30);
+    test.testerAtan(M, -15.0, -1.5042281630, 31);
+}

@@ -1,0 +1,21 @@
+// Description : 
+// Création d'une classe avec un attribut entier.
+//
+// Résultat : 
+// Affiche "42" sur le terminal.
+//
+
+class MyClass {
+    int value;
+    void setValue(int v) {
+        this.value = v;
+    }
+    int getValue() {
+        return this.value;
+    }
+}
+{
+    MyClass obj = new MyClass();
+    obj.setValue(42);
+    println(obj.getValue());
+}

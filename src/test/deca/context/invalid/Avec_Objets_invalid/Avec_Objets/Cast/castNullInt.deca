@@ -1,0 +1,10 @@
+//  Description
+//      Cast explicite de null vers un type primitif
+//
+//  Résultat 
+//      Error : 
+//
+
+{
+    int x = (int) (null); // Cast invalide
+}

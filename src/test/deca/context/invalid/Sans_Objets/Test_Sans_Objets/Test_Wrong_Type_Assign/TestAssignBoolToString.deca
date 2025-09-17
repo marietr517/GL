@@ -1,0 +1,7 @@
+//gl54
+// test invalide pour un assign de int à un string
+
+{
+    string s ; 
+    s = true ; 
+}

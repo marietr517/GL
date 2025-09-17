@@ -1,0 +1,125 @@
+class Animal {
+    int age;
+    float weight;
+
+    void setAge(int newAge) {
+        age = newAge;
+    }
+
+    int getAge() {
+        return age;
+    }
+
+    void setWeight(float newWeight) {
+        weight = newWeight;
+    }
+
+    float getWeight() {
+        return weight;
+    }
+
+    void describe() {
+        println("This is an animal. Age: ", age, ", Weight: ", weight);
+    }
+}
+
+class Dog extends Animal {
+    boolean isBarking;
+
+    void bark() {
+        isBarking = true;
+        println("Woof! Woof!");
+    }
+
+    void stopBarking() {
+        isBarking = false;
+    }
+
+    void describe() {
+        int a=0;
+        if (isBarking){
+            a=1;
+        }
+        println("This is a dog. Age: ", age, ", Weight: ", weight, ", Barking: ",a);
+    }
+}
+
+class Cat extends Animal {
+    int livesLeft;
+
+    void setLives(int lives) {
+        livesLeft = lives;
+    }
+
+    int getLives() {
+        return livesLeft;
+    }
+
+    void describe() {
+        println("This is a cat. Age: ", age, ", Weight: ", weight, ", Lives left: ", livesLeft);
+    }
+}
+
+class Tiger extends Cat {
+    void roar() {
+        println("Roar! I am a tiger.");
+    }
+
+    void describe() {
+        println("This is a tiger. Age: ", age, ", Weight: ", weight, ", Lives left: ", livesLeft);
+    }
+}
+
+{
+    Animal a;
+    Dog d;
+    Cat c;
+    Tiger t;
+    Tiger castedTiger;
+
+    d = new Dog();
+    c = new Cat();
+    t = new Tiger();
+
+    println("Initial setup:");
+    d.setAge(5);
+    d.setWeight(20.5);
+    c.setAge(3);
+    c.setWeight(10.0);
+    c.setLives(9);
+    t.setAge(7);
+    t.setWeight(100.0);
+    t.setLives(7);
+
+    d.describe();
+    c.describe();
+    t.describe();
+
+    println("Dog barking:");
+    d.bark();
+    d.describe();
+
+    println("Tiger roaring:");
+    t.roar();
+
+    println("Casting and polymorphism:");
+    a = d;
+    println("Using Animal reference:");
+    a.describe();
+
+    a = t;
+    println("Using Animal reference for Tiger:");
+    a.describe();
+
+    if (a instanceof Tiger) {
+        castedTiger = (Tiger)(a);
+        castedTiger.roar();
+    }
+
+    println("Loop with cats:");
+    while (c.getLives() > 0) {
+        c.describe();
+        c.setLives(c.getLives() - 1);
+    }
+    println("The cat has no lives left.");
+}

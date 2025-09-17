@@ -1,0 +1,24 @@
+//Description
+//  Appel d'une méthode après upcast
+//
+//Résultat
+//  Error :23:19: La méthode creerInstance est introuvable dans la classe et ses classes sup !
+
+
+class X {
+    int obtenirValeur() {
+        return 1;
+    }
+}
+
+class Y extends X {
+    X creerInstance() {
+        return new X();
+    }
+}
+
+{
+    Y y = new Y();
+    X x = (X)(y);
+    x.creerInstance();
+}

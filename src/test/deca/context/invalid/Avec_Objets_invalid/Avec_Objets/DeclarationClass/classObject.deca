@@ -1,0 +1,8 @@
+// Description
+//  Rédéfinition de la classe Objet
+//
+// Resultats:
+//  classObject.deca:8:0: classe deja définie
+
+
+class Object{}

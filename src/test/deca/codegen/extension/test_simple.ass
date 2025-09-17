@@ -1,0 +1,889 @@
+	TSTO #20
+	BOV pile_pleine
+	ADDSP #20
+; start main program
+; Construction des tables des methodes
+; table de méthode object
+	LOAD #null, R0
+	STORE R0, 1(GB)
+	LOAD code.Object.equals, R0
+	STORE R0, 2(GB)
+; table de méthode Math
+	LEA 1(GB), R0
+	STORE R0, 3(GB)
+	LOAD code.Object.equals, R0
+	STORE R0, 4(GB)
+	LOAD code.Math.sin, R0
+	STORE R0, 5(GB)
+	LOAD code.Math.cos, R0
+	STORE R0, 6(GB)
+	LOAD code.Math.asin, R0
+	STORE R0, 7(GB)
+	LOAD code.Math.atan, R0
+	STORE R0, 8(GB)
+	LOAD code.Math._partieEntiere, R0
+	STORE R0, 9(GB)
+	LOAD code.Math._puissance, R0
+	STORE R0, 10(GB)
+	LOAD code.Math._logBase2, R0
+	STORE R0, 11(GB)
+	LOAD code.Math._abs, R0
+	STORE R0, 12(GB)
+	LOAD code.Math.ulp, R0
+	STORE R0, 13(GB)
+; Main program
+; Beginning of main instructions:
+	NEW #2, R2
+	BOV tas_plein
+	LEA 3(GB), R0
+	STORE R0, 0(R2)
+	PUSH R2
+	BSR init.Math
+	POP R2
+	STORE R2, 14(GB)
+	LOAD #0x1.921fb6p1, R2
+	STORE R2, 16(GB)
+	ADDSP #2
+	LOAD 14(GB), R2
+	STORE R2, 0(SP)
+	LOAD 16(GB), R2
+	LOAD #2, R3
+	FLOAT R3, R3
+	LOAD R3, R4
+	CMP #0x0.0p0, R4
+	BEQ zero_div_error_
+	DIV R3, R2
+	STORE R2, -1(SP)
+	LOAD 0(SP), R2
+	CMP #null, R2
+	BEQ dereferencement_null
+	LOAD 0(R2), R2
+	BSR 2(R2)
+	LOAD R0, R2
+	SUBSP #2
+	STORE R2, 15(GB)
+	WSTR "sin(pi/2) = "
+	LOAD 15(GB), R1
+	WFLOAT
+	WNL
+	HALT
+; End Main program
+; code de la méthode equals de la classe Object
+code.Object.equals:
+	TSTO #1
+	BOV pile_pleine
+	PUSH R2
+	LOAD -2(LB), R2
+	LOAD -3(LB), R0
+	CMP R2, R0
+	BEQ object.EqualTrue
+	LOAD #0, R0
+	BRA equals.End
+object.EqualTrue:
+	LOAD #1, R0
+equals.End:
+	POP R2
+	RTS
+; Initialiasation des champs de  Math
+init.Math:
+; Initialisation de  Math.pi
+	LOAD #0x1.921fb6p1, R0
+	LOAD -2(LB), R1
+	STORE R0, 1(R1)
+	RTS
+; code de la méthode sin
+code.Math.sin:
+	TSTO #7
+	BOV pile_pleine
+	ADDSP #5
+	PUSH R2
+	PUSH R3
+	LOAD #0x1.0c6f7ap-20, R2
+	STORE R2, 1(LB)
+	LOAD #0, R2
+	STORE R2, 5(LB)
+	LOAD -3(LB), R2
+	LOAD #2, R3
+	FLOAT R3, R3
+	LOAD -2(LB), R5
+	LOAD 1(R5), R4
+	MUL R4, R3
+	BOV overflow
+	LOAD -3(LB), R4
+	LOAD #2, R5
+	FLOAT R5, R5
+	LOAD -2(LB), R7
+	LOAD 1(R7), R6
+	MUL R6, R5
+	BOV overflow
+	LOAD R5, R6
+	CMP #0x0.0p0, R6
+	BEQ zero_div_error_
+	DIV R5, R4
+	INT R4, R4
+	FLOAT R4, R4
+	MUL R4, R3
+	BOV overflow
+	SUB R3, R2
+	BOV overflow
+	STORE R2, -3(LB)
+	LOAD -3(LB), R2
+	LOAD #0, R3
+	FLOAT R3, R3
+	CMP R3, R2
+	SLT R2
+	CMP #0, R2
+	BEQ Else_18_4
+	LOAD -3(LB), R2
+	OPP R2, R2
+	STORE R2, -3(LB)
+	LOAD #1, R2
+	STORE R2, 5(LB)
+	BRA EndIf_18_4
+Else_18_4:
+EndIf_18_4:
+	LOAD -3(LB), R2
+	LOAD -2(LB), R4
+	LOAD 1(R4), R3
+	LOAD #2, R4
+	FLOAT R4, R4
+	LOAD R4, R5
+	CMP #0x0.0p0, R5
+	BEQ zero_div_error_
+	DIV R4, R3
+	CMP R3, R2
+	SGT R2
+	CMP #0, R2
+	BEQ Else_24_4
+	LOAD -2(LB), R3
+	LOAD 1(R3), R2
+	LOAD -3(LB), R3
+	SUB R3, R2
+	BOV overflow
+	STORE R2, -3(LB)
+	BRA EndIf_24_4
+Else_24_4:
+EndIf_24_4:
+	LOAD -3(LB), R2
+	LOAD 1(LB), R3
+	CMP R3, R2
+	SLT R2
+	CMP #0, R2
+	BEQ Else_29_4
+	LOAD 5(LB), R2
+	CMP #0, R2
+	BEQ Else_30_8
+	LOAD -3(LB), R0
+	BRA fin.Math.sin
+	BRA EndIf_30_8
+Else_30_8:
+	LOAD -3(LB), R0
+	OPP R0, R0
+	BRA fin.Math.sin
+EndIf_30_8:
+	BRA EndIf_29_4
+Else_29_4:
+EndIf_29_4:
+	LOAD -3(LB), R2
+	LOAD -2(LB), R4
+	LOAD 1(R4), R3
+	LOAD #4, R4
+	FLOAT R4, R4
+	LOAD R4, R5
+	CMP #0x0.0p0, R5
+	BEQ zero_div_error_
+	DIV R4, R3
+	CMP R3, R2
+	SGT R2
+	CMP #0, R2
+	BEQ Else_38_4
+	LOAD 5(LB), R2
+	CMP #0, R2
+	BEQ Else_39_8
+	ADDSP #2
+	LOAD -2(LB), R2
+	STORE R2, 0(SP)
+	LOAD -2(LB), R3
+	LOAD 1(R3), R2
+	LOAD #2, R3
+	FLOAT R3, R3
+	LOAD R3, R4
+	CMP #0x0.0p0, R4
+	BEQ zero_div_error_
+	DIV R3, R2
+	LOAD -3(LB), R3
+	SUB R3, R2
+	BOV overflow
+	STORE R2, -1(SP)
+	LOAD 0(SP), R2
+	CMP #null, R2
+	BEQ dereferencement_null
+	LOAD 0(R2), R2
+	BSR 3(R2)
+	LOAD R0, R2
+	SUBSP #2
+	OPP R2, R2
+	BRA EndIf_39_8
+Else_39_8:
+	ADDSP #2
+	LOAD -2(LB), R0
+	STORE R0, 0(SP)
+	LOAD -2(LB), R2
+	LOAD 1(R2), R0
+	LOAD #2, R2
+	FLOAT R2, R2
+	LOAD R2, R3
+	CMP #0x0.0p0, R3
+	BEQ zero_div_error_
+	DIV R2, R0
+	LOAD -3(LB), R2
+	SUB R2, R0
+	BOV overflow
+	STORE R0, -1(SP)
+	LOAD 0(SP), R0
+	CMP #null, R0
+	BEQ dereferencement_null
+	LOAD 0(R0), R0
+	BSR 3(R0)
+	LOAD R0, R0
+	SUBSP #2
+	BRA fin.Math.sin
+EndIf_39_8:
+	BRA EndIf_38_4
+Else_38_4:
+EndIf_38_4:
+	LOAD -3(LB), R2
+	LOAD -3(LB), R3
+	MUL R3, R2
+	BOV overflow
+	STORE R2, 2(LB)
+	LOAD #0x1.0p0, R2
+	OPP R2, R2
+	LOAD #0x1.3bp12, R3
+	CMP #0x0.0p0, R3
+	BEQ zero_div_error_
+	DIV #0x1.3bp12, R2
+	STORE R2, 3(LB)
+	LOAD 3(LB), R2
+	LOAD 2(LB), R3
+	MUL R3, R2
+	BOV overflow
+	LOAD #0x1.0p0, R3
+	LOAD #0x1.ep6, R4
+	CMP #0x0.0p0, R4
+	BEQ zero_div_error_
+	DIV #0x1.ep6, R3
+	ADD R3, R2
+	BOV overflow
+	STORE R2, 3(LB)
+	LOAD 3(LB), R2
+	LOAD 2(LB), R3
+	MUL R3, R2
+	BOV overflow
+	LOAD #0x1.0p0, R3
+	OPP R3, R3
+	LOAD #0x1.8p2, R4
+	CMP #0x0.0p0, R4
+	BEQ zero_div_error_
+	DIV #0x1.8p2, R3
+	ADD R3, R2
+	BOV overflow
+	STORE R2, 3(LB)
+	LOAD 3(LB), R2
+	LOAD 2(LB), R3
+	MUL R3, R2
+	BOV overflow
+	ADD #0x1.0p0, R2
+	BOV overflow
+	STORE R2, 3(LB)
+	LOAD 3(LB), R2
+	LOAD -3(LB), R3
+	MUL R3, R2
+	BOV overflow
+	STORE R2, 4(LB)
+	LOAD 5(LB), R2
+	CMP #0, R2
+	BEQ Else_57_4
+	LOAD 4(LB), R2
+	OPP R2, R2
+	STORE R2, 4(LB)
+	BRA EndIf_57_4
+Else_57_4:
+EndIf_57_4:
+	LOAD 4(LB), R0
+	BRA fin.Math.sin
+	WSTR "Erreur : sortie de la méthode Math.sin sans return"
+	WNL
+	ERROR
+fin.Math.sin:
+	POP R3
+	POP R2
+	RTS
+; code de la méthode cos
+code.Math.cos:
+	TSTO #10
+	BOV pile_pleine
+	ADDSP #8
+	PUSH R2
+	PUSH R3
+	LOAD #0x1.0p0, R2
+	OPP R2, R2
+	LOAD #0x1.baf8p21, R3
+	CMP #0x0.0p0, R3
+	BEQ zero_div_error_
+	DIV #0x1.baf8p21, R2
+	STORE R2, 1(LB)
+	LOAD #0x1.0p0, R2
+	LOAD #0x1.3bp15, R3
+	CMP #0x0.0p0, R3
+	BEQ zero_div_error_
+	DIV #0x1.3bp15, R2
+	STORE R2, 2(LB)
+	LOAD #0x1.0p0, R2
+	OPP R2, R2
+	LOAD #0x1.68p9, R3
+	CMP #0x0.0p0, R3
+	BEQ zero_div_error_
+	DIV #0x1.68p9, R2
+	STORE R2, 3(LB)
+	LOAD #0x1.0p0, R2
+	LOAD #0x1.8p4, R3
+	CMP #0x0.0p0, R3
+	BEQ zero_div_error_
+	DIV #0x1.8p4, R2
+	STORE R2, 4(LB)
+	LOAD #0x1.0p0, R2
+	OPP R2, R2
+	LOAD #0x1.0p1, R3
+	CMP #0x0.0p0, R3
+	BEQ zero_div_error_
+	DIV #0x1.0p1, R2
+	STORE R2, 5(LB)
+	LOAD #0x1.0p0, R2
+	STORE R2, 6(LB)
+	LOAD 1(LB), R2
+	STORE R2, 7(LB)
+	LOAD #0, R2
+	STORE R2, 8(LB)
+E_Cond_78_8:
+	LOAD -3(LB), R2
+	LOAD -2(LB), R4
+	LOAD 1(R4), R3
+	OPP R3, R3
+	CMP R3, R2
+	SLT R2
+	CMP #1, R2
+	BNE E_Sortie_78_8
+E_Debut_78_8:
+	LOAD -3(LB), R2
+	LOAD #2, R3
+	FLOAT R3, R3
+	LOAD -2(LB), R5
+	LOAD 1(R5), R4
+	MUL R4, R3
+	BOV overflow
+	ADD R3, R2
+	BOV overflow
+	STORE R2, -3(LB)
+	BRA E_Cond_78_8
+E_Sortie_78_8:
+E_Cond_81_8:
+	LOAD -3(LB), R2
+	LOAD -2(LB), R4
+	LOAD 1(R4), R3
+	CMP R3, R2
+	SGT R2
+	CMP #1, R2
+	BNE E_Sortie_81_8
+E_Debut_81_8:
+	LOAD -3(LB), R2
+	LOAD #2, R3
+	FLOAT R3, R3
+	LOAD -2(LB), R5
+	LOAD 1(R5), R4
+	MUL R4, R3
+	BOV overflow
+	SUB R3, R2
+	BOV overflow
+	STORE R2, -3(LB)
+	BRA E_Cond_81_8
+E_Sortie_81_8:
+	LOAD -3(LB), R2
+	LOAD #2, R3
+	FLOAT R3, R3
+	LOAD -2(LB), R5
+	LOAD 1(R5), R4
+	MUL R4, R3
+	BOV overflow
+	LOAD -3(LB), R4
+	LOAD #2, R5
+	FLOAT R5, R5
+	LOAD -2(LB), R7
+	LOAD 1(R7), R6
+	MUL R6, R5
+	BOV overflow
+	LOAD R5, R6
+	CMP #0x0.0p0, R6
+	BEQ zero_div_error_
+	DIV R5, R4
+	INT R4, R4
+	FLOAT R4, R4
+	MUL R4, R3
+	BOV overflow
+	SUB R3, R2
+	BOV overflow
+	STORE R2, -3(LB)
+	LOAD -3(LB), R2
+	LOAD #0, R3
+	FLOAT R3, R3
+	CMP R3, R2
+	SLT R2
+	CMP #0, R2
+	BEQ Else_89_8
+	LOAD -3(LB), R2
+	OPP R2, R2
+	STORE R2, -3(LB)
+	BRA EndIf_89_8
+Else_89_8:
+EndIf_89_8:
+	LOAD -3(LB), R2
+	LOAD -2(LB), R4
+	LOAD 1(R4), R3
+	LOAD #2, R4
+	FLOAT R4, R4
+	LOAD R4, R5
+	CMP #0x0.0p0, R5
+	BEQ zero_div_error_
+	DIV R4, R3
+	CMP R3, R2
+	SGT R2
+	CMP #0, R2
+	BEQ Else_94_12
+	LOAD -2(LB), R3
+	LOAD 1(R3), R2
+	LOAD -3(LB), R3
+	SUB R3, R2
+	BOV overflow
+	STORE R2, -3(LB)
+	LOAD #1, R2
+	STORE R2, 8(LB)
+	BRA EndIf_94_12
+Else_94_12:
+EndIf_94_12:
+	LOAD -3(LB), R2
+	LOAD -2(LB), R4
+	LOAD 1(R4), R3
+	LOAD #4, R4
+	FLOAT R4, R4
+	LOAD R4, R5
+	CMP #0x0.0p0, R5
+	BEQ zero_div_error_
+	DIV R4, R3
+	CMP R3, R2
+	SGT R2
+	CMP #0, R2
+	BEQ Else_99_12
+	ADDSP #2
+	LOAD -2(LB), R0
+	STORE R0, 0(SP)
+	LOAD -2(LB), R2
+	LOAD 1(R2), R0
+	LOAD #2, R2
+	FLOAT R2, R2
+	LOAD R2, R3
+	CMP #0x0.0p0, R3
+	BEQ zero_div_error_
+	DIV R2, R0
+	LOAD -3(LB), R2
+	SUB R2, R0
+	BOV overflow
+	STORE R0, -1(SP)
+	LOAD 0(SP), R0
+	CMP #null, R0
+	BEQ dereferencement_null
+	LOAD 0(R0), R0
+	BSR 2(R0)
+	LOAD R0, R0
+	SUBSP #2
+	BRA fin.Math.cos
+	BRA EndIf_99_12
+Else_99_12:
+EndIf_99_12:
+	LOAD 7(LB), R2
+	LOAD -3(LB), R3
+	MUL R3, R2
+	BOV overflow
+	LOAD -3(LB), R3
+	MUL R3, R2
+	BOV overflow
+	LOAD 2(LB), R3
+	ADD R3, R2
+	BOV overflow
+	STORE R2, 7(LB)
+	LOAD 7(LB), R2
+	LOAD -3(LB), R3
+	MUL R3, R2
+	BOV overflow
+	LOAD -3(LB), R3
+	MUL R3, R2
+	BOV overflow
+	LOAD 3(LB), R3
+	ADD R3, R2
+	BOV overflow
+	STORE R2, 7(LB)
+	LOAD 7(LB), R2
+	LOAD -3(LB), R3
+	MUL R3, R2
+	BOV overflow
+	LOAD -3(LB), R3
+	MUL R3, R2
+	BOV overflow
+	LOAD 4(LB), R3
+	ADD R3, R2
+	BOV overflow
+	STORE R2, 7(LB)
+	LOAD 7(LB), R2
+	LOAD -3(LB), R3
+	MUL R3, R2
+	BOV overflow
+	LOAD -3(LB), R3
+	MUL R3, R2
+	BOV overflow
+	LOAD 5(LB), R3
+	ADD R3, R2
+	BOV overflow
+	STORE R2, 7(LB)
+	LOAD 7(LB), R2
+	LOAD -3(LB), R3
+	MUL R3, R2
+	BOV overflow
+	LOAD -3(LB), R3
+	MUL R3, R2
+	BOV overflow
+	LOAD 6(LB), R3
+	ADD R3, R2
+	BOV overflow
+	STORE R2, 7(LB)
+	LOAD 8(LB), R2
+	CMP #0, R2
+	BEQ Else_111_8
+	LOAD 7(LB), R2
+	OPP R2, R2
+	STORE R2, 7(LB)
+	BRA EndIf_111_8
+Else_111_8:
+EndIf_111_8:
+	LOAD 7(LB), R0
+	BRA fin.Math.cos
+	WSTR "Erreur : sortie de la méthode Math.cos sans return"
+	WNL
+	ERROR
+fin.Math.cos:
+	POP R3
+	POP R2
+	RTS
+; code de la méthode asin
+code.Math.asin:
+	TSTO #2
+	BOV pile_pleine
+	PUSH R2
+	PUSH R3
+	WSTR "asin(f) not yet implemented"
+	WNL
+	WSTR "Erreur : sortie de la méthode Math.asin sans return"
+	WNL
+	ERROR
+fin.Math.asin:
+	POP R3
+	POP R2
+	RTS
+; code de la méthode atan
+code.Math.atan:
+	TSTO #2
+	BOV pile_pleine
+	PUSH R2
+	PUSH R3
+	WSTR "atan(f) not yet implemented"
+	WNL
+	WSTR "Erreur : sortie de la méthode Math.atan sans return"
+	WNL
+	ERROR
+fin.Math.atan:
+	POP R3
+	POP R2
+	RTS
+; code de la méthode _partieEntiere
+code.Math._partieEntiere:
+	TSTO #3
+	BOV pile_pleine
+	ADDSP #1
+	PUSH R2
+	PUSH R3
+	LOAD -3(LB), R2
+	INT R2, R2
+	STORE R2, 1(LB)
+	LOAD -3(LB), R2
+	LOAD #0, R3
+	FLOAT R3, R3
+	CMP R3, R2
+	SLT R2
+	CMP #0, R2
+	BEQ false_and_126_18
+	LOAD 1(LB), R2
+	FLOAT R2, R2
+	LOAD -3(LB), R3
+	CMP R3, R2
+	SNE R2
+	CMP #0, R2
+	BEQ false_and_126_18
+	LOAD #1, R2
+	BRA end_and_126_18
+false_and_126_18:
+	LOAD #0, R2
+end_and_126_18:
+	CMP #0, R2
+	BEQ Else_126_8
+	LOAD 1(LB), R2
+	SUB #1, R2
+	BOV overflow
+	STORE R2, 1(LB)
+	BRA EndIf_126_8
+Else_126_8:
+EndIf_126_8:
+	LOAD 1(LB), R0
+	BRA fin.Math._partieEntiere
+	WSTR "Erreur : sortie de la méthode Math._partieEntiere sans return"
+	WNL
+	ERROR
+fin.Math._partieEntiere:
+	POP R3
+	POP R2
+	RTS
+; code de la méthode _puissance
+code.Math._puissance:
+	TSTO #3
+	BOV pile_pleine
+	ADDSP #1
+	PUSH R2
+	PUSH R3
+	LOAD #0x1.0p0, R2
+	STORE R2, 1(LB)
+	LOAD -3(LB), R2
+	CMP #0, R2
+	SGT R2
+	CMP #0, R2
+	BEQ Else_134_8
+E_Cond_135_12:
+	LOAD -3(LB), R2
+	CMP #0, R2
+	SGT R2
+	CMP #1, R2
+	BNE E_Sortie_135_12
+E_Debut_135_12:
+	LOAD 1(LB), R2
+	MUL #0x1.0p1, R2
+	BOV overflow
+	STORE R2, 1(LB)
+	LOAD -3(LB), R2
+	SUB #1, R2
+	BOV overflow
+	STORE R2, -3(LB)
+	BRA E_Cond_135_12
+E_Sortie_135_12:
+	BRA EndIf_134_8
+Else_134_8:
+E_Cond_140_12:
+	LOAD -3(LB), R2
+	CMP #0, R2
+	SLT R2
+	CMP #1, R2
+	BNE E_Sortie_140_12
+E_Debut_140_12:
+	LOAD 1(LB), R2
+	LOAD #0x1.0p1, R3
+	CMP #0x0.0p0, R3
+	BEQ zero_div_error_
+	DIV #0x1.0p1, R2
+	STORE R2, 1(LB)
+	LOAD -3(LB), R2
+	ADD #1, R2
+	BOV overflow
+	STORE R2, -3(LB)
+	BRA E_Cond_140_12
+E_Sortie_140_12:
+EndIf_134_8:
+	LOAD 1(LB), R0
+	BRA fin.Math._puissance
+	WSTR "Erreur : sortie de la méthode Math._puissance sans return"
+	WNL
+	ERROR
+fin.Math._puissance:
+	POP R3
+	POP R2
+	RTS
+; code de la méthode _logBase2
+code.Math._logBase2:
+	TSTO #3
+	BOV pile_pleine
+	ADDSP #1
+	PUSH R2
+	PUSH R3
+	LOAD #0, R2
+	STORE R2, 1(LB)
+E_Cond_150_8:
+	LOAD -3(LB), R2
+	CMP #0x1.0p1, R2
+	SGE R2
+	CMP #1, R2
+	BNE E_Sortie_150_8
+E_Debut_150_8:
+	LOAD -3(LB), R2
+	LOAD #0x1.0p1, R3
+	CMP #0x0.0p0, R3
+	BEQ zero_div_error_
+	DIV #0x1.0p1, R2
+	STORE R2, -3(LB)
+	LOAD 1(LB), R2
+	ADD #1, R2
+	BOV overflow
+	STORE R2, 1(LB)
+	BRA E_Cond_150_8
+E_Sortie_150_8:
+E_Cond_154_8:
+	LOAD -3(LB), R2
+	CMP #0x1.0p0, R2
+	SLT R2
+	CMP #1, R2
+	BNE E_Sortie_154_8
+E_Debut_154_8:
+	LOAD -3(LB), R2
+	MUL #0x1.0p1, R2
+	BOV overflow
+	STORE R2, -3(LB)
+	LOAD 1(LB), R2
+	SUB #1, R2
+	BOV overflow
+	STORE R2, 1(LB)
+	BRA E_Cond_154_8
+E_Sortie_154_8:
+	LOAD 1(LB), R0
+	BRA fin.Math._logBase2
+	WSTR "Erreur : sortie de la méthode Math._logBase2 sans return"
+	WNL
+	ERROR
+fin.Math._logBase2:
+	POP R3
+	POP R2
+	RTS
+; code de la méthode _abs
+code.Math._abs:
+	TSTO #2
+	BOV pile_pleine
+	PUSH R2
+	PUSH R3
+	LOAD -3(LB), R2
+	LOAD #0, R3
+	FLOAT R3, R3
+	CMP R3, R2
+	SGE R2
+	CMP #0, R2
+	BEQ Else_162_8
+	LOAD -3(LB), R0
+	BRA fin.Math._abs
+	BRA EndIf_162_8
+Else_162_8:
+	LOAD -3(LB), R0
+	OPP R0, R0
+	BRA fin.Math._abs
+EndIf_162_8:
+	WSTR "Erreur : sortie de la méthode Math._abs sans return"
+	WNL
+	ERROR
+fin.Math._abs:
+	POP R3
+	POP R2
+	RTS
+; code de la méthode ulp
+code.Math.ulp:
+	TSTO #3
+	BOV pile_pleine
+	ADDSP #1
+	PUSH R2
+	PUSH R3
+	LOAD -3(LB), R2
+	CMP #0x0.0p0, R2
+	SEQ R2
+	CMP #0, R2
+	BEQ Else_171_8
+	LOAD #0x1.0p-126, R0
+	BRA fin.Math.ulp
+	BRA EndIf_171_8
+Else_171_8:
+EndIf_171_8:
+	ADDSP #2
+	LOAD -2(LB), R2
+	STORE R2, 0(SP)
+	ADDSP #2
+	LOAD -2(LB), R2
+	STORE R2, 0(SP)
+	LOAD -3(LB), R2
+	STORE R2, -1(SP)
+	LOAD 0(SP), R2
+	CMP #null, R2
+	BEQ dereferencement_null
+	LOAD 0(R2), R2
+	BSR 9(R2)
+	LOAD R0, R2
+	SUBSP #2
+	STORE R2, -1(SP)
+	LOAD 0(SP), R2
+	CMP #null, R2
+	BEQ dereferencement_null
+	LOAD 0(R2), R2
+	BSR 8(R2)
+	LOAD R0, R2
+	SUBSP #2
+	STORE R2, 1(LB)
+	ADDSP #2
+	LOAD -2(LB), R0
+	STORE R0, 0(SP)
+	LOAD 1(LB), R0
+	SUB #23, R0
+	BOV overflow
+	STORE R0, -1(SP)
+	LOAD 0(SP), R0
+	CMP #null, R0
+	BEQ dereferencement_null
+	LOAD 0(R0), R0
+	BSR 7(R0)
+	LOAD R0, R0
+	SUBSP #2
+	BRA fin.Math.ulp
+	WSTR "Erreur : sortie de la méthode Math.ulp sans return"
+	WNL
+	ERROR
+fin.Math.ulp:
+	POP R3
+	POP R2
+	RTS
+overflow:
+	WSTR "dépassement dans le calcul:overflow"
+	WNL
+	ERROR
+pile_pleine:
+	WSTR "la pile est pleine"
+	WNL
+	ERROR
+dereferencement_null:
+	WSTR "Erreur : dereferencement de null"
+	WNL
+	ERROR
+zero_div_error_:
+	WSTR "Erreur : Division par zéro détectée à la ligne 151.18"
+	WNL
+	ERROR
+tas_plein:
+	WSTR "le tas est plein"
+	WNL
+	ERROR
+; end main program

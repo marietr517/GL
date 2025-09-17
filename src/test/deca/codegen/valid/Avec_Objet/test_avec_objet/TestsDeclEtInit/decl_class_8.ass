@@ -1,0 +1,196 @@
+	TSTO #10
+	BOV pile_pleine
+	ADDSP #10
+; start main program
+; Construction des tables des methodes
+; table de méthode object
+	LOAD #null, R0
+	STORE R0, 1(GB)
+	LOAD code.Object.equals, R0
+	STORE R0, 2(GB)
+; table de méthode Point
+	LEA 1(GB), R0
+	STORE R0, 3(GB)
+	LOAD code.Point.equals, R0
+	STORE R0, 4(GB)
+; Main program
+; Beginning of main instructions:
+	NEW #3, R2
+	BOV tas_plein
+	LEA 3(GB), R0
+	STORE R0, 0(R2)
+	PUSH R2
+	BSR init.Point
+	POP R2
+	STORE R2, 6(GB)
+	NEW #3, R2
+	BOV tas_plein
+	LEA 3(GB), R0
+	STORE R0, 0(R2)
+	PUSH R2
+	BSR init.Point
+	POP R2
+	STORE R2, 7(GB)
+	ADDSP #2
+	LOAD 6(GB), R2
+	STORE R2, 0(SP)
+	LOAD 7(GB), R2
+	STORE R2, -1(SP)
+	LOAD 0(SP), R2
+	CMP #null, R2
+	BEQ dereferencement_null
+	LOAD 0(R2), R2
+	BSR 1(R2)
+	LOAD R0, R2
+	SUBSP #2
+	STORE R2, 8(GB)
+	LOAD #5, R2
+	LOAD 6(GB), R3
+	CMP #null, R3
+	BEQ dereferencement.null
+	STORE R2, 1(R3)
+	LOAD #10, R2
+	LOAD 6(GB), R3
+	CMP #null, R3
+	BEQ dereferencement.null
+	STORE R2, 2(R3)
+	LOAD #5, R2
+	LOAD 7(GB), R3
+	CMP #null, R3
+	BEQ dereferencement.null
+	STORE R2, 1(R3)
+	LOAD #10, R2
+	LOAD 7(GB), R3
+	CMP #null, R3
+	BEQ dereferencement.null
+	STORE R2, 2(R3)
+	LOAD 8(GB), R2
+	CMP #0, R2
+	BEQ Else_30_4
+	LOAD #1, R2
+	STORE R2, 5(GB)
+	BRA EndIf_30_4
+Else_30_4:
+	LOAD #0, R2
+	STORE R2, 5(GB)
+EndIf_30_4:
+	LOAD 5(GB), R1
+	WINT
+	WNL
+	HALT
+; End Main program
+; code de la méthode equals de la classe Object
+code.Object.equals:
+	TSTO #1
+	BOV pile_pleine
+	PUSH R2
+	LOAD -2(LB), R2
+	LOAD -3(LB), R0
+	CMP R2, R0
+	BEQ object.EqualTrue
+	LOAD #0, R0
+	BRA equals.End
+object.EqualTrue:
+	LOAD #1, R0
+equals.End:
+	POP R2
+	RTS
+; Initialiasation des champs de  Point
+init.Point:
+; Initialisation de  Point.x
+	LOAD #0, R0
+	LOAD -2(LB), R1
+	STORE R0, 1(R1)
+; Initialisation de  Point.y
+	LOAD #0, R0
+	LOAD -2(LB), R1
+	STORE R0, 2(R1)
+	RTS
+; code de la méthode equals
+code.Point.equals:
+	TSTO #3
+	BOV pile_pleine
+	ADDSP #1
+	PUSH R2
+	PUSH R3
+	LOAD -3(LB), R2
+	CMP #null, R2
+	BEQ Cast_Possible11.18
+	LOAD 0(R2), R3
+Cast_Check11.18:
+	LEA 3(GB), R4
+	CMP R3, R4
+	BEQ Cast_Possible11.18
+	CMP #null, R3
+	BEQ Cast_Not_Possible11.18
+	LOAD 0(R3), R3
+	BRA Cast_Check11.18
+Cast_Not_Possible11.18:
+	WSTR "Erreur : Cast non possible"
+	WNL
+	ERROR
+Cast_Possible11.18:
+Cast_End11.18:
+	STORE R2, 1(LB)
+	LOAD -2(LB), R2
+	CMP #null, R2
+	BEQ dereferencement.null
+	LOAD 1(R2), R2
+	LOAD 1(LB), R3
+	CMP #null, R3
+	BEQ dereferencement.null
+	LOAD 1(R3), R3
+	CMP R3, R2
+	SEQ R2
+	CMP #0, R2
+	BEQ false_and_12_26
+	LOAD -2(LB), R2
+	CMP #null, R2
+	BEQ dereferencement.null
+	LOAD 2(R2), R2
+	LOAD 1(LB), R3
+	CMP #null, R3
+	BEQ dereferencement.null
+	LOAD 2(R3), R3
+	CMP R3, R2
+	SEQ R2
+	CMP #0, R2
+	BEQ false_and_12_26
+	LOAD #1, R2
+	BRA end_and_12_26
+false_and_12_26:
+	LOAD #0, R2
+end_and_12_26:
+	CMP #0, R2
+	BEQ Else_12_8
+	LOAD #1, R0
+	BRA fin.Point.equals
+	BRA EndIf_12_8
+Else_12_8:
+	LOAD #0, R0
+	BRA fin.Point.equals
+EndIf_12_8:
+	WSTR "Erreur : sortie de la méthode Point.equals sans return"
+	WNL
+	ERROR
+fin.Point.equals:
+	POP R3
+	POP R2
+	RTS
+pile_pleine:
+	WSTR "la pile est pleine"
+	WNL
+	ERROR
+dereferencement_null:
+	WSTR "Erreur : dereferencement de null"
+	WNL
+	ERROR
+dereferencement.null:
+	WSTR "Erreur : dereferencement de null"
+	WNL
+	ERROR
+tas_plein:
+	WSTR "le tas est plein"
+	WNL
+	ERROR
+; end main program

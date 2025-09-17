@@ -1,0 +1,11 @@
+{
+    float a = 6.0, b = 4.0, c = 10.0;
+
+    boolean resultat = ((a - b) * c != 5.0);
+
+    if (resultat) {
+        println("vrai");
+    } else {
+        println("faux");
+    }
+}

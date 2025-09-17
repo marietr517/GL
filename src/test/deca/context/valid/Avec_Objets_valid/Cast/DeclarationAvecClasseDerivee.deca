@@ -1,0 +1,10 @@
+//Description
+//  Déclarer une variable de classe P avec newQ() où Q extends P
+//
+
+
+class P {}
+class Q extends P {}
+{
+    P p = new Q();
+}

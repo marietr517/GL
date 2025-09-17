@@ -1,0 +1,10 @@
+//gl 54
+//test valid cast int float
+//test valid cast float float
+
+{
+    float i = 3.5 ; 
+    float j;
+    int x = (int)(i);
+    j=(float)(i);
+}

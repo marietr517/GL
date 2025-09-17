@@ -1,0 +1,14 @@
+//  Description
+//  Test  d'upcast
+//
+//  Résultat : 
+//  ok
+
+
+class X {}
+class Y extends X {}
+
+{
+    Y y = new Y();
+    X x = (X)(y);
+}

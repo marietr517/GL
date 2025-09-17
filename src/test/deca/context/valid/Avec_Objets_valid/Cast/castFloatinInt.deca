@@ -1,0 +1,14 @@
+//  Description
+//  Cast d'un float en int
+//
+//  Résultat : 
+//  ok
+
+
+{
+    float valeur = 1.2;
+    int resultat1 = (int)(1.0);
+    int resultat2 = (int)(valeur);
+    int resultat3 = (int)(resultat2);
+    int resultat4 = (int)(1);
+}

@@ -1,0 +1,59 @@
+// Description:
+//    Tests du while avec des conditions combinées && et ||, ajout de deux nouvelles boucles.
+//
+// Résultats:
+//    Entrée dans le premier while
+//    Entrée dans le premier while
+//    Entrée dans le deuxième while
+//    Entrée dans le deuxième while
+//    Entrée dans le troisième while
+//    Entrée dans le troisième while
+//    Entrée dans le quatrième while
+//    Entrée dans le quatrième while
+//    Entrée dans le cinquième while
+//    Entrée dans le cinquième while
+
+{
+    // Déclarations
+    int a, b, c;
+
+    // Initialisations
+    a = 2;
+    b = 4;
+    c = 3;
+
+    // Premier while
+    while ((a >= 1) && (b <= 5)) {
+        println("Entrée dans le premier while");
+        a = a - 1;
+        b = b + 1;
+    }
+
+    // Deuxième while
+    while ((a < 1) || (b > 3)) {
+        println("Entrée dans le deuxième while");
+        a = a + 1;
+        b = b - 1;
+    }
+
+    // Troisième while
+    while (((a == 1) && (b >= 2)) || ((a == 2) && (b <= 1))) {
+        println("Entrée dans le troisième while");
+        a = a * 2;
+        b = b - 1;
+    }
+
+    // Quatrième while
+    while ((c > 0) && (b > 0)) {
+        println("Entrée dans le quatrième while");
+        c = c - 1;
+        b = b - 1;
+    }
+
+    // Cinquième while
+    while ((a > 2) || (c <= 1)) {
+        println("Entrée dans le cinquième while");
+        a = a - 1;
+        c = c + 1;
+    }
+}

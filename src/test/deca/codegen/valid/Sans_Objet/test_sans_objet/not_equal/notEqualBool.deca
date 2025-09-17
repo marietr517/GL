@@ -1,0 +1,11 @@
+{
+    boolean b1=true;
+    boolean b2=false;
+
+    if(b1!=b2){
+        println("les booleens sont différents");
+
+    }else{
+        println("false");
+    }
+}

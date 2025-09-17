@@ -1,0 +1,52 @@
+	TSTO #4
+	BOV pile_pleine
+	ADDSP #4
+; start main program
+; Construction des tables des methodes
+; table de méthode object
+	LOAD #null, R0
+	STORE R0, 1(GB)
+	LOAD code.Object.equals, R0
+	STORE R0, 2(GB)
+; Main program
+; Beginning of main instructions:
+	LOAD #34, R2
+	STORE R2, 3(GB)
+	LOAD #245, R2
+	STORE R2, 4(GB)
+	LOAD 3(GB), R2
+	LOAD 4(GB), R3
+	CMP R3, R2
+	SGT R2
+	CMP #0, R2
+	BEQ Else_10_4
+	WSTR "true"
+	WNL
+	BRA EndIf_10_4
+Else_10_4:
+	WSTR "false"
+	WNL
+EndIf_10_4:
+	HALT
+; End Main program
+; code de la méthode equals de la classe Object
+code.Object.equals:
+	TSTO #1
+	BOV pile_pleine
+	PUSH R2
+	LOAD -2(LB), R2
+	LOAD -3(LB), R0
+	CMP R2, R0
+	BEQ object.EqualTrue
+	LOAD #0, R0
+	BRA equals.End
+object.EqualTrue:
+	LOAD #1, R0
+equals.End:
+	POP R2
+	RTS
+pile_pleine:
+	WSTR "la pile est pleine"
+	WNL
+	ERROR
+; end main program

@@ -1,0 +1,11 @@
+    
+{    
+    int c;
+    float z;
+    c=10;
+    z = (float)(c) / 3.0;
+    println("bon passage du cast");
+   
+    
+
+}

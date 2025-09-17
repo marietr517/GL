@@ -1,0 +1,16 @@
+// Description :
+//    Déclaration d'une classe et création d'une instance avec `new`.
+//
+// Résultats :
+//    ok
+//
+
+class X {
+    protected int entier = -1;
+    float decimal = entier;
+    boolean actif = true;
+}
+
+{
+    X objetX = new X(); // Création d'une instance de X avec `new`
+}

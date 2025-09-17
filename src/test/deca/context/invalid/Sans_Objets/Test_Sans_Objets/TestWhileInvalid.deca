@@ -1,0 +1,13 @@
+//gl54
+//test invalide pour une boucle while avec une condition invalide
+
+{
+    int a = 5;
+    while(a){                  //condition invalide
+        //doit generer une erreur
+        
+        println("je suis dans la boucle while !!");
+
+
+    }
+}

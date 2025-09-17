@@ -1,0 +1,14 @@
+{
+    // Déclarations des variables
+    int a = 6, b = 4, c = 10;
+
+    // Évaluation d'une condition logique
+    boolean resultat = ((a - b) * c != 5);
+
+    // Affichage du résultat
+    if (resultat) {
+        println("vrai");
+    } else {
+        println("faux");
+    }
+}

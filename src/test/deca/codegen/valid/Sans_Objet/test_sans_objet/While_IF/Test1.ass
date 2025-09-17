@@ -1,0 +1,94 @@
+	TSTO #4
+	BOV pile_pleine
+	ADDSP #4
+; start main program
+; Construction des tables des methodes
+; table de méthode object
+	LOAD #null, R0
+	STORE R0, 1(GB)
+	LOAD code.Object.equals, R0
+	STORE R0, 2(GB)
+; Main program
+; Beginning of main instructions:
+	LOAD #0, R2
+	STORE R2, 3(GB)
+	LOAD #0, R2
+	STORE R2, 4(GB)
+E_Cond_3_4:
+	LOAD 3(GB), R2
+	CMP #3, R2
+	SLT R2
+	CMP #1, R2
+	BNE E_Sortie_3_4
+E_Debut_3_4:
+	LOAD #0, R2
+	STORE R2, 4(GB)
+E_Cond_5_8:
+	LOAD 4(GB), R2
+	CMP #3, R2
+	SLT R2
+	CMP #1, R2
+	BNE E_Sortie_5_8
+E_Debut_5_8:
+	LOAD 3(GB), R2
+	LOAD 4(GB), R3
+	CMP R3, R2
+	SEQ R2
+	CMP #0, R2
+	BEQ Else_6_12
+	WSTR "Les indices i et j sont égaux : i="
+	LOAD 3(GB), R1
+	WINT
+	WSTR " j="
+	LOAD 4(GB), R1
+	WINT
+	WNL
+	BRA EndIf_6_12
+Else_6_12:
+	WSTR "Les indices i et j sont différents : i="
+	LOAD 3(GB), R1
+	WINT
+	WSTR " j="
+	LOAD 4(GB), R1
+	WINT
+	WNL
+EndIf_6_12:
+	LOAD 4(GB), R2
+	ADD #1, R2
+	BOV overflow
+	STORE R2, 4(GB)
+	BRA E_Cond_5_8
+E_Sortie_5_8:
+	LOAD 3(GB), R2
+	ADD #1, R2
+	BOV overflow
+	STORE R2, 3(GB)
+	BRA E_Cond_3_4
+E_Sortie_3_4:
+	HALT
+; End Main program
+; code de la méthode equals de la classe Object
+code.Object.equals:
+	TSTO #1
+	BOV pile_pleine
+	PUSH R2
+	LOAD -2(LB), R2
+	LOAD -3(LB), R0
+	CMP R2, R0
+	BEQ object.EqualTrue
+	LOAD #0, R0
+	BRA equals.End
+object.EqualTrue:
+	LOAD #1, R0
+equals.End:
+	POP R2
+	RTS
+overflow:
+	WSTR "dépassement dans le calcul:overflow"
+	WNL
+	ERROR
+pile_pleine:
+	WSTR "la pile est pleine"
+	WNL
+	ERROR
+; end main program

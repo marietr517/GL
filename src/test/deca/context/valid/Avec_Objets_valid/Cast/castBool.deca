@@ -1,0 +1,11 @@
+//  Description : 
+//  Cast d'un boolean en boolean
+//
+//  Résultat : 
+//  ok
+
+
+{
+    boolean a = true;
+    boolean x = (boolean)(a);
+}

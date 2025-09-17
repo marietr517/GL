@@ -1,0 +1,13 @@
+// Description:
+//    Programme minimaliste pour tester les opération binaires (not equals).
+//
+// Resultats:
+//  no results
+//
+// Historique:
+//    cree le 02/01/2025
+
+{
+    boolean x = 1 != 2;
+    boolean y = 1 != 1;
+}

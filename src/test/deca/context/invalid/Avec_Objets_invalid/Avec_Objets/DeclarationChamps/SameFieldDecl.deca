@@ -1,0 +1,10 @@
+//Description
+//declartion d'un champ qui a le meme nom
+//resultat:
+// Error :9:10: champ déja défini en classe courante 
+
+
+class Test{
+    int x;
+    float x;
+}

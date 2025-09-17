@@ -1,0 +1,9 @@
+// Description :
+//     declaration et initialization de champs.
+
+class X {
+    //declaration + initialization
+    protected int value = -187;
+    float decimalValue = value;
+    boolean isActive = true;
+}

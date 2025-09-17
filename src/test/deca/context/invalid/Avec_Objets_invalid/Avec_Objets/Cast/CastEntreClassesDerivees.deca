@@ -1,0 +1,12 @@
+//Description
+//  Cast de deux classes qui extend la même classe (!= Object)
+//Résultat : 
+//  Error : 11:6: le cast ici n'est pas possible
+
+
+class P {}
+class X extends P {}
+class Y extends P {}
+{
+    X x = new Y();
+}

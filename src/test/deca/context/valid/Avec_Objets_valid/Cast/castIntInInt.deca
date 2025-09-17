@@ -1,0 +1,16 @@
+// Description :
+//      Cast de l'attribut d'une classe
+//
+// Résultat :
+//      ok
+
+class Parent {
+    int x;
+}
+
+class Child extends Parent {}
+
+{
+    Parent p = new Child();
+    int y = (int) (p.x);
+}

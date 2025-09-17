@@ -1,0 +1,708 @@
+	TSTO #45
+	BOV pile_pleine
+	ADDSP #45
+; start main program
+; Construction des tables des methodes
+; table de méthode object
+	LOAD #null, R0
+	STORE R0, 1(GB)
+	LOAD code.Object.equals, R0
+	STORE R0, 2(GB)
+; table de méthode Animal
+	LEA 1(GB), R0
+	STORE R0, 3(GB)
+	LOAD code.Object.equals, R0
+	STORE R0, 4(GB)
+	LOAD code.Animal.setAge, R0
+	STORE R0, 5(GB)
+	LOAD code.Animal.getAge, R0
+	STORE R0, 6(GB)
+	LOAD code.Animal.setWeight, R0
+	STORE R0, 7(GB)
+	LOAD code.Animal.getWeight, R0
+	STORE R0, 8(GB)
+	LOAD code.Animal.describe, R0
+	STORE R0, 9(GB)
+; table de méthode Dog
+	LEA 3(GB), R0
+	STORE R0, 10(GB)
+	LOAD code.Object.equals, R0
+	STORE R0, 11(GB)
+	LOAD code.Animal.setAge, R0
+	STORE R0, 12(GB)
+	LOAD code.Animal.getAge, R0
+	STORE R0, 13(GB)
+	LOAD code.Animal.setWeight, R0
+	STORE R0, 14(GB)
+	LOAD code.Animal.getWeight, R0
+	STORE R0, 15(GB)
+	LOAD code.Dog.describe, R0
+	STORE R0, 16(GB)
+	LOAD code.Dog.bark, R0
+	STORE R0, 17(GB)
+	LOAD code.Dog.stopBarking, R0
+	STORE R0, 18(GB)
+; table de méthode Cat
+	LEA 3(GB), R0
+	STORE R0, 19(GB)
+	LOAD code.Object.equals, R0
+	STORE R0, 20(GB)
+	LOAD code.Animal.setAge, R0
+	STORE R0, 21(GB)
+	LOAD code.Animal.getAge, R0
+	STORE R0, 22(GB)
+	LOAD code.Animal.setWeight, R0
+	STORE R0, 23(GB)
+	LOAD code.Animal.getWeight, R0
+	STORE R0, 24(GB)
+	LOAD code.Cat.describe, R0
+	STORE R0, 25(GB)
+	LOAD code.Cat.setLives, R0
+	STORE R0, 26(GB)
+	LOAD code.Cat.getLives, R0
+	STORE R0, 27(GB)
+; table de méthode Tiger
+	LEA 19(GB), R0
+	STORE R0, 28(GB)
+	LOAD code.Object.equals, R0
+	STORE R0, 29(GB)
+	LOAD code.Animal.setAge, R0
+	STORE R0, 30(GB)
+	LOAD code.Animal.getAge, R0
+	STORE R0, 31(GB)
+	LOAD code.Animal.setWeight, R0
+	STORE R0, 32(GB)
+	LOAD code.Animal.getWeight, R0
+	STORE R0, 33(GB)
+	LOAD code.Tiger.describe, R0
+	STORE R0, 34(GB)
+	LOAD code.Cat.setLives, R0
+	STORE R0, 35(GB)
+	LOAD code.Cat.getLives, R0
+	STORE R0, 36(GB)
+	LOAD code.Tiger.roar, R0
+	STORE R0, 37(GB)
+; Main program
+; Beginning of main instructions:
+	LOAD #null, R2
+	STORE R2, 38(GB)
+	LOAD #null, R2
+	STORE R2, 39(GB)
+	LOAD #null, R2
+	STORE R2, 40(GB)
+	LOAD #null, R2
+	STORE R2, 41(GB)
+	LOAD #null, R2
+	STORE R2, 42(GB)
+	NEW #4, R2
+	BOV tas_plein
+	LEA 10(GB), R0
+	STORE R0, 0(R2)
+	PUSH R2
+	BSR init.Dog
+	POP R2
+	STORE R2, 39(GB)
+	NEW #4, R2
+	BOV tas_plein
+	LEA 19(GB), R0
+	STORE R0, 0(R2)
+	PUSH R2
+	BSR init.Cat
+	POP R2
+	STORE R2, 40(GB)
+	NEW #4, R2
+	BOV tas_plein
+	LEA 28(GB), R0
+	STORE R0, 0(R2)
+	PUSH R2
+	BSR init.Tiger
+	POP R2
+	STORE R2, 41(GB)
+	WSTR "Initial setup:"
+	WNL
+	ADDSP #2
+	LOAD 39(GB), R2
+	STORE R2, 0(SP)
+	LOAD #5, R2
+	STORE R2, -1(SP)
+	LOAD 0(SP), R2
+	CMP #null, R2
+	BEQ dereferencement_null
+	LOAD 0(R2), R2
+	BSR 2(R2)
+	SUBSP #2
+	ADDSP #2
+	LOAD 39(GB), R2
+	STORE R2, 0(SP)
+	LOAD #0x1.48p4, R2
+	STORE R2, -1(SP)
+	LOAD 0(SP), R2
+	CMP #null, R2
+	BEQ dereferencement_null
+	LOAD 0(R2), R2
+	BSR 4(R2)
+	SUBSP #2
+	ADDSP #2
+	LOAD 40(GB), R2
+	STORE R2, 0(SP)
+	LOAD #3, R2
+	STORE R2, -1(SP)
+	LOAD 0(SP), R2
+	CMP #null, R2
+	BEQ dereferencement_null
+	LOAD 0(R2), R2
+	BSR 2(R2)
+	SUBSP #2
+	ADDSP #2
+	LOAD 40(GB), R2
+	STORE R2, 0(SP)
+	LOAD #0x1.4p3, R2
+	STORE R2, -1(SP)
+	LOAD 0(SP), R2
+	CMP #null, R2
+	BEQ dereferencement_null
+	LOAD 0(R2), R2
+	BSR 4(R2)
+	SUBSP #2
+	ADDSP #2
+	LOAD 40(GB), R2
+	STORE R2, 0(SP)
+	LOAD #9, R2
+	STORE R2, -1(SP)
+	LOAD 0(SP), R2
+	CMP #null, R2
+	BEQ dereferencement_null
+	LOAD 0(R2), R2
+	BSR 7(R2)
+	SUBSP #2
+	ADDSP #2
+	LOAD 41(GB), R2
+	STORE R2, 0(SP)
+	LOAD #7, R2
+	STORE R2, -1(SP)
+	LOAD 0(SP), R2
+	CMP #null, R2
+	BEQ dereferencement_null
+	LOAD 0(R2), R2
+	BSR 2(R2)
+	SUBSP #2
+	ADDSP #2
+	LOAD 41(GB), R2
+	STORE R2, 0(SP)
+	LOAD #0x1.9p6, R2
+	STORE R2, -1(SP)
+	LOAD 0(SP), R2
+	CMP #null, R2
+	BEQ dereferencement_null
+	LOAD 0(R2), R2
+	BSR 4(R2)
+	SUBSP #2
+	ADDSP #2
+	LOAD 41(GB), R2
+	STORE R2, 0(SP)
+	LOAD #7, R2
+	STORE R2, -1(SP)
+	LOAD 0(SP), R2
+	CMP #null, R2
+	BEQ dereferencement_null
+	LOAD 0(R2), R2
+	BSR 7(R2)
+	SUBSP #2
+	ADDSP #1
+	LOAD 39(GB), R2
+	STORE R2, 0(SP)
+	LOAD 0(SP), R2
+	CMP #null, R2
+	BEQ dereferencement_null
+	LOAD 0(R2), R2
+	BSR 6(R2)
+	SUBSP #1
+	ADDSP #1
+	LOAD 40(GB), R2
+	STORE R2, 0(SP)
+	LOAD 0(SP), R2
+	CMP #null, R2
+	BEQ dereferencement_null
+	LOAD 0(R2), R2
+	BSR 6(R2)
+	SUBSP #1
+	ADDSP #1
+	LOAD 41(GB), R2
+	STORE R2, 0(SP)
+	LOAD 0(SP), R2
+	CMP #null, R2
+	BEQ dereferencement_null
+	LOAD 0(R2), R2
+	BSR 6(R2)
+	SUBSP #1
+	WSTR "Dog barking:"
+	WNL
+	ADDSP #1
+	LOAD 39(GB), R2
+	STORE R2, 0(SP)
+	LOAD 0(SP), R2
+	CMP #null, R2
+	BEQ dereferencement_null
+	LOAD 0(R2), R2
+	BSR 7(R2)
+	SUBSP #1
+	ADDSP #1
+	LOAD 39(GB), R2
+	STORE R2, 0(SP)
+	LOAD 0(SP), R2
+	CMP #null, R2
+	BEQ dereferencement_null
+	LOAD 0(R2), R2
+	BSR 6(R2)
+	SUBSP #1
+	WSTR "Tiger roaring:"
+	WNL
+	ADDSP #1
+	LOAD 41(GB), R2
+	STORE R2, 0(SP)
+	LOAD 0(SP), R2
+	CMP #null, R2
+	BEQ dereferencement_null
+	LOAD 0(R2), R2
+	BSR 9(R2)
+	SUBSP #1
+	WSTR "Casting and polymorphism:"
+	WNL
+	LOAD 39(GB), R2
+	STORE R2, 38(GB)
+	WSTR "Using Animal reference:"
+	WNL
+	ADDSP #1
+	LOAD 38(GB), R2
+	STORE R2, 0(SP)
+	LOAD 0(SP), R2
+	CMP #null, R2
+	BEQ dereferencement_null
+	LOAD 0(R2), R2
+	BSR 6(R2)
+	SUBSP #1
+	LOAD 41(GB), R2
+	STORE R2, 38(GB)
+	WSTR "Using Animal reference for Tiger:"
+	WNL
+	ADDSP #1
+	LOAD 38(GB), R2
+	STORE R2, 0(SP)
+	LOAD 0(SP), R2
+	CMP #null, R2
+	BEQ dereferencement_null
+	LOAD 0(R2), R2
+	BSR 6(R2)
+	SUBSP #1
+	LOAD 38(GB), R2
+	CMP #null, R2
+	BEQ instanceof_false114.10
+	LOAD 0(R2), R2
+	LEA 28(GB), R3
+instanceof_check114.10:
+	CMP R3, R2
+	BEQ instanceof_true114.10
+	CMP #null, R2
+	BEQ instanceof_false114.10
+	LOAD 0(R2), R2
+	BRA instanceof_check114.10
+instanceof_true114.10:
+	LOAD #1, R2
+	BRA instanceof_end114.10
+instanceof_false114.10:
+	LOAD #0, R2
+instanceof_end114.10:
+	CMP #0, R2
+	BEQ Else_114_4
+	LOAD 38(GB), R2
+	CMP #null, R2
+	BEQ Cast_Possible115.22
+	LOAD 0(R2), R3
+Cast_Check115.22:
+	LEA 28(GB), R4
+	CMP R3, R4
+	BEQ Cast_Possible115.22
+	CMP #null, R3
+	BEQ Cast_Not_Possible115.22
+	LOAD 0(R3), R3
+	BRA Cast_Check115.22
+Cast_Not_Possible115.22:
+	WSTR "Erreur : Cast non possible"
+	WNL
+	ERROR
+Cast_Possible115.22:
+Cast_End115.22:
+	STORE R2, 42(GB)
+	ADDSP #1
+	LOAD 42(GB), R2
+	STORE R2, 0(SP)
+	LOAD 0(SP), R2
+	CMP #null, R2
+	BEQ dereferencement_null
+	LOAD 0(R2), R2
+	BSR 9(R2)
+	SUBSP #1
+	BRA EndIf_114_4
+Else_114_4:
+EndIf_114_4:
+	WSTR "Loop with cats:"
+	WNL
+E_Cond_120_4:
+	ADDSP #1
+	LOAD 40(GB), R2
+	STORE R2, 0(SP)
+	LOAD 0(SP), R2
+	CMP #null, R2
+	BEQ dereferencement_null
+	LOAD 0(R2), R2
+	BSR 8(R2)
+	LOAD R0, R2
+	SUBSP #1
+	CMP #0, R2
+	SGT R2
+	CMP #1, R2
+	BNE E_Sortie_120_4
+E_Debut_120_4:
+	ADDSP #1
+	LOAD 40(GB), R2
+	STORE R2, 0(SP)
+	LOAD 0(SP), R2
+	CMP #null, R2
+	BEQ dereferencement_null
+	LOAD 0(R2), R2
+	BSR 6(R2)
+	SUBSP #1
+	ADDSP #2
+	LOAD 40(GB), R2
+	STORE R2, 0(SP)
+	ADDSP #1
+	LOAD 40(GB), R2
+	STORE R2, 0(SP)
+	LOAD 0(SP), R2
+	CMP #null, R2
+	BEQ dereferencement_null
+	LOAD 0(R2), R2
+	BSR 8(R2)
+	LOAD R0, R2
+	SUBSP #1
+	SUB #1, R2
+	BOV overflow
+	STORE R2, -1(SP)
+	LOAD 0(SP), R2
+	CMP #null, R2
+	BEQ dereferencement_null
+	LOAD 0(R2), R2
+	BSR 7(R2)
+	SUBSP #2
+	BRA E_Cond_120_4
+E_Sortie_120_4:
+	WSTR "The cat has no lives left."
+	WNL
+	HALT
+; End Main program
+; code de la méthode equals de la classe Object
+code.Object.equals:
+	TSTO #1
+	BOV pile_pleine
+	PUSH R2
+	LOAD -2(LB), R2
+	LOAD -3(LB), R0
+	CMP R2, R0
+	BEQ object.EqualTrue
+	LOAD #0, R0
+	BRA equals.End
+object.EqualTrue:
+	LOAD #1, R0
+equals.End:
+	POP R2
+	RTS
+; Initialiasation des champs de  Animal
+init.Animal:
+; Initialisation de  Animal.age
+	LOAD #0, R0
+	LOAD -2(LB), R1
+	STORE R0, 1(R1)
+; Initialisation de  Animal.weight
+	LOAD #0x0.0p0, R0
+	LOAD -2(LB), R1
+	STORE R0, 2(R1)
+	RTS
+; code de la méthode setAge
+code.Animal.setAge:
+	TSTO #2
+	BOV pile_pleine
+	PUSH R2
+	PUSH R3
+	LOAD -3(LB), R2
+	LOAD -2(LB), R3
+	STORE R2, 1(R3)
+fin.Animal.setAge:
+	POP R3
+	POP R2
+	RTS
+; code de la méthode getAge
+code.Animal.getAge:
+	TSTO #2
+	BOV pile_pleine
+	PUSH R2
+	PUSH R3
+	LOAD -2(LB), R2
+	LOAD 1(R2), R0
+	BRA fin.Animal.getAge
+	WSTR "Erreur : sortie de la méthode Animal.getAge sans return"
+	WNL
+	ERROR
+fin.Animal.getAge:
+	POP R3
+	POP R2
+	RTS
+; code de la méthode setWeight
+code.Animal.setWeight:
+	TSTO #2
+	BOV pile_pleine
+	PUSH R2
+	PUSH R3
+	LOAD -3(LB), R2
+	LOAD -2(LB), R3
+	STORE R2, 2(R3)
+fin.Animal.setWeight:
+	POP R3
+	POP R2
+	RTS
+; code de la méthode getWeight
+code.Animal.getWeight:
+	TSTO #2
+	BOV pile_pleine
+	PUSH R2
+	PUSH R3
+	LOAD -2(LB), R2
+	LOAD 2(R2), R0
+	BRA fin.Animal.getWeight
+	WSTR "Erreur : sortie de la méthode Animal.getWeight sans return"
+	WNL
+	ERROR
+fin.Animal.getWeight:
+	POP R3
+	POP R2
+	RTS
+; code de la méthode describe
+code.Animal.describe:
+	TSTO #2
+	BOV pile_pleine
+	PUSH R2
+	PUSH R3
+	WSTR "This is an animal. Age: "
+	LOAD -2(LB), R2
+	LOAD 1(R2), R1
+	WINT
+	WSTR ", Weight: "
+	LOAD -2(LB), R2
+	LOAD 2(R2), R1
+	WFLOAT
+	WNL
+fin.Animal.describe:
+	POP R3
+	POP R2
+	RTS
+; Initialiasation des champs de  Dog
+init.Dog:
+	TSTO #3
+	BOV pile_pleine
+	LOAD -2(LB), R1
+; Initialisation de  Dog.isBarking
+	LOAD #0, R0
+	STORE R0, 3(R1)
+; Appel de l'initialisation des champs hérités de Animal
+	PUSH R1
+	BSR init.Animal
+	SUBSP #1
+	RTS
+; code de la méthode bark
+code.Dog.bark:
+	TSTO #2
+	BOV pile_pleine
+	PUSH R2
+	PUSH R3
+	LOAD #1, R2
+	LOAD -2(LB), R3
+	STORE R2, 3(R3)
+	WSTR "Woof! Woof!"
+	WNL
+fin.Dog.bark:
+	POP R3
+	POP R2
+	RTS
+; code de la méthode stopBarking
+code.Dog.stopBarking:
+	TSTO #2
+	BOV pile_pleine
+	PUSH R2
+	PUSH R3
+	LOAD #0, R2
+	LOAD -2(LB), R3
+	STORE R2, 3(R3)
+fin.Dog.stopBarking:
+	POP R3
+	POP R2
+	RTS
+; code de la méthode describe
+code.Dog.describe:
+	TSTO #3
+	BOV pile_pleine
+	ADDSP #1
+	PUSH R2
+	PUSH R3
+	LOAD #0, R2
+	STORE R2, 1(LB)
+	LOAD -2(LB), R3
+	LOAD 3(R3), R2
+	CMP #0, R2
+	BEQ Else_40_8
+	LOAD #1, R2
+	STORE R2, 1(LB)
+	BRA EndIf_40_8
+Else_40_8:
+EndIf_40_8:
+	WSTR "This is a dog. Age: "
+	LOAD -2(LB), R2
+	LOAD 1(R2), R1
+	WINT
+	WSTR ", Weight: "
+	LOAD -2(LB), R2
+	LOAD 2(R2), R1
+	WFLOAT
+	WSTR ", Barking: "
+	LOAD 1(LB), R1
+	WINT
+	WNL
+fin.Dog.describe:
+	POP R3
+	POP R2
+	RTS
+; Initialiasation des champs de  Cat
+init.Cat:
+	TSTO #3
+	BOV pile_pleine
+	LOAD -2(LB), R1
+; Initialisation de  Cat.livesLeft
+	LOAD #0, R0
+	STORE R0, 3(R1)
+; Appel de l'initialisation des champs hérités de Animal
+	PUSH R1
+	BSR init.Animal
+	SUBSP #1
+	RTS
+; code de la méthode setLives
+code.Cat.setLives:
+	TSTO #2
+	BOV pile_pleine
+	PUSH R2
+	PUSH R3
+	LOAD -3(LB), R2
+	LOAD -2(LB), R3
+	STORE R2, 3(R3)
+fin.Cat.setLives:
+	POP R3
+	POP R2
+	RTS
+; code de la méthode getLives
+code.Cat.getLives:
+	TSTO #2
+	BOV pile_pleine
+	PUSH R2
+	PUSH R3
+	LOAD -2(LB), R2
+	LOAD 3(R2), R0
+	BRA fin.Cat.getLives
+	WSTR "Erreur : sortie de la méthode Cat.getLives sans return"
+	WNL
+	ERROR
+fin.Cat.getLives:
+	POP R3
+	POP R2
+	RTS
+; code de la méthode describe
+code.Cat.describe:
+	TSTO #2
+	BOV pile_pleine
+	PUSH R2
+	PUSH R3
+	WSTR "This is a cat. Age: "
+	LOAD -2(LB), R2
+	LOAD 1(R2), R1
+	WINT
+	WSTR ", Weight: "
+	LOAD -2(LB), R2
+	LOAD 2(R2), R1
+	WFLOAT
+	WSTR ", Lives left: "
+	LOAD -2(LB), R2
+	LOAD 3(R2), R1
+	WINT
+	WNL
+fin.Cat.describe:
+	POP R3
+	POP R2
+	RTS
+; Initialiasation des champs de  Tiger
+init.Tiger:
+	TSTO #3
+	BOV pile_pleine
+	LOAD -2(LB), R1
+; Appel de l'initialisation des champs hérités de Cat
+	PUSH R1
+	BSR init.Cat
+	SUBSP #1
+	RTS
+; code de la méthode roar
+code.Tiger.roar:
+	TSTO #2
+	BOV pile_pleine
+	PUSH R2
+	PUSH R3
+	WSTR "Roar! I am a tiger."
+	WNL
+fin.Tiger.roar:
+	POP R3
+	POP R2
+	RTS
+; code de la méthode describe
+code.Tiger.describe:
+	TSTO #2
+	BOV pile_pleine
+	PUSH R2
+	PUSH R3
+	WSTR "This is a tiger. Age: "
+	LOAD -2(LB), R2
+	LOAD 1(R2), R1
+	WINT
+	WSTR ", Weight: "
+	LOAD -2(LB), R2
+	LOAD 2(R2), R1
+	WFLOAT
+	WSTR ", Lives left: "
+	LOAD -2(LB), R2
+	LOAD 3(R2), R1
+	WINT
+	WNL
+fin.Tiger.describe:
+	POP R3
+	POP R2
+	RTS
+overflow:
+	WSTR "dépassement dans le calcul:overflow"
+	WNL
+	ERROR
+pile_pleine:
+	WSTR "la pile est pleine"
+	WNL
+	ERROR
+dereferencement_null:
+	WSTR "Erreur : dereferencement de null"
+	WNL
+	ERROR
+tas_plein:
+	WSTR "le tas est plein"
+	WNL
+	ERROR
+; end main program

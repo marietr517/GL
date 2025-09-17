@@ -1,0 +1,1 @@
+/home/trikimariem/ensimag/GL/Projet_GL/gl54/src/test/deca/.minimal-test.1646693/source/syntax-ko.deca:1:9: mismatched input '}' expecting {'false', 'new', 'null', 'readInt', 'readFloat', 'this', 'true', '(', ')', '-', '!', IDENT, INT, FLOAT, STRING}

@@ -1,0 +1,18 @@
+class A {
+    int value;
+
+    void init(int value) {
+        this.value = value;
+    }
+}
+
+{
+    A obj = new A();
+    obj.init(5);
+    if(obj == null){
+        print ("L'objet est Null");
+    }
+    if(!(obj == null)){
+        print ("L'objet n'est pas Null");
+    }
+}

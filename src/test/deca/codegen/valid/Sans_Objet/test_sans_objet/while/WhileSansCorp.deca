@@ -1,0 +1,5 @@
+{
+   int x = 0;
+   while ((x=x+1) < 5){}; 
+   println("x après la boucle = ", x);
+}

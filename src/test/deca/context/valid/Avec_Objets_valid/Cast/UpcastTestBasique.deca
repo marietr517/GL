@@ -1,0 +1,28 @@
+//  Description
+//  Tests multiples d'upcasts
+//
+//  Résultat : 
+//  ok
+
+
+
+class X {}
+class Y extends X {}
+class Z extends X {}
+class W extends Z {}
+class V extends W {}
+class U extends W {}
+class T extends Y {}
+class S extends Y {}
+class R extends T {}
+
+{
+    Y y = new Y();
+    X x = (X)(y);
+    V v = new V();
+    W w = (W)(v);
+    X x1 = (X)(w);
+    X x2 = (X)(x1);
+    R r = new R();
+    Object obj = (Object)(r);
+}

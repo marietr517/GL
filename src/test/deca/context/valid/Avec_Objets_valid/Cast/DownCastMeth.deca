@@ -1,0 +1,18 @@
+//Description
+//  Appel d'un attribut après upcast
+
+
+class M {
+    int valeur;
+}
+
+class N extends M {
+    M objetM;
+}
+
+{
+    N n = new N();
+    M m = (N)(n);
+    m.valeur;
+    n.objetM;
+}

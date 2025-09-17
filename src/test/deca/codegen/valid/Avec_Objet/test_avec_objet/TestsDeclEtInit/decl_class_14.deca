@@ -1,0 +1,16 @@
+// Description : 
+// Méthode statique pour effectuer une opération.
+//
+// Résultat : 
+// Affiche "10 + 20 = 30" sur le terminal.
+
+class Mathematiques {
+    int addition(int a, int b) {
+        return a + b;
+    }
+}
+
+{
+    Mathematiques Math= new Mathematiques ();
+    println("10 + 20 = " , Math.addition(10, 20));
+}

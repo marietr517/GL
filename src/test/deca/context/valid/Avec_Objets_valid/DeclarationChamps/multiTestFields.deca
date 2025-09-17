@@ -1,0 +1,35 @@
+// Description :
+//    Test avancé de déclaration et initialisation de champs
+// Résultats :
+//    Compilation réussie.
+
+class A {
+    int entier = 42;    // Champ entier public 
+    float decimal = 3.14; // Champ flottant protégé
+    protected boolean actif = true; // Champ booléen protégé
+}
+
+class B extends A {
+    int autreEntier = entier;       // Hérite de A et utilise un champ protégé
+    float autreDecimal = decimal;  // Champ flottant hérité
+}
+
+class C extends B {
+    A instanceA = new A();         // Champ de type objet défini
+    B instanceB = new B();         // Champ de type objet dérivé
+    boolean copieActif = actif;    // Accède à un champ protégé hérité
+}
+
+{
+    // Création des objets
+    A objetA = new A();
+    B objetB = new B();
+    C objetC = new C();
+
+    // Accès aux champs
+    int x = objetA.entier;
+    float y = objetB.decimal;
+    
+
+    
+}

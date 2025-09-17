@@ -1,0 +1,12 @@
+//  Description
+//  Déclarer une variable de classe M avec newN() où N extends M
+//
+//  Résultat : 
+//  ok
+
+
+class M {}
+class N extends M {}
+{
+    M m = new N();
+}

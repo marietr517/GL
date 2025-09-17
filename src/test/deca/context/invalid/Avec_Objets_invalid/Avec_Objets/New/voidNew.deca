@@ -1,0 +1,8 @@
+//Description : 
+//  class fantome
+//Resultat : 
+//  Error :7:8: pas de compatibilité dans l'initialisation
+
+{
+    int x=new void();
+}

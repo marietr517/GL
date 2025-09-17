@@ -1,0 +1,56 @@
+// Description :
+//     declaration de champs et accès après multiple héritage.
+//
+// Resultat :
+//    ok
+
+class X {
+    int integerValue = 1;
+    float floatValue = 1.0f;
+    boolean isActive = true;
+    boolean notActive=false;
+    int b=678;
+    int a=b;
+}
+
+class Y extends X {}
+class Z extends Y {}
+class W extends Z {}
+class V extends W {}
+class U extends V {}
+{
+    U u = new U();
+    V v = new V();
+    W w = new W();
+    Z z = new Z();
+    Y y = new Y();
+    X x = new X();
+
+    int integerField;
+    float floatField;
+    boolean booleanField;
+
+    integerField = u.integerValue;
+    floatField = u.floatValue;
+    booleanField = u.isActive;
+
+    integerField = v.integerValue;
+    floatField = v.floatValue;
+    booleanField = v.isActive;
+
+    integerField = w.integerValue;
+    floatField = w.floatValue;
+    booleanField = w.isActive;
+
+    integerField = z.integerValue;
+    floatField = z.floatValue;
+    booleanField = z.isActive;
+
+    integerField = y.integerValue;
+    floatField = y.floatValue;
+    booleanField = y.isActive;
+
+    integerField = x.integerValue;
+    floatField = x.floatValue;
+    booleanField = x.isActive;
+}

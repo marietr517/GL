@@ -1,0 +1,26 @@
+// Description :
+//    Utilisation de `this` comme paramètre d'une méthode.
+//
+// Résultat :
+//    ok
+
+class A {
+    int obtenirValeur(B b) {
+        return b.entier;
+    }
+}
+
+class B {
+    int entier = 5;
+
+    int tester(A a) {
+        return a.obtenirValeur(this); // Passe l'instance courante comme paramètre
+    }
+}
+
+{
+    A a = new A();
+    B b = new B();
+
+    println(b.tester(a)); // Affiche la valeur 5
+}

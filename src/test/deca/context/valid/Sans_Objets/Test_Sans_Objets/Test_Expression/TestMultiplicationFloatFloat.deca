@@ -1,0 +1,8 @@
+//gl54
+//test valide pour une multiplication de deux float
+
+{
+    float x= 3.12;
+    float y = 0.45 ; 
+    println(x*y) ;
+}

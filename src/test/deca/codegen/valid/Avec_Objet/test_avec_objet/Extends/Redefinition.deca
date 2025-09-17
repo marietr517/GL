@@ -1,0 +1,16 @@
+class A {
+    int getValue() {
+        return 10;
+    }
+}
+
+class B extends A {
+    int getValue() {
+        return 20; 
+    }
+}
+
+{
+    B b = new B();
+    println(b.getValue()); // Devrait afficher 20
+}

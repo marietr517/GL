@@ -1,0 +1,8 @@
+//gl54
+//Test valide pour while(false)
+
+{
+    while(false){
+        println("TestWhileFalse  je ne dois pas apparaitre" );
+    }
+}

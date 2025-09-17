@@ -1,0 +1,10 @@
+//gl54
+//invalid test pour une utilisation d'un type  non defifni 
+
+
+{
+    A a ;
+
+    //type A non defini ici 
+    //doit generer une erreur
+}

@@ -1,0 +1,8 @@
+//gl54
+//Test valide pour une multiplication de deux entiers 
+
+{
+    int i = 3 ;
+    int j = 4 ; 
+    println(i*j);
+}

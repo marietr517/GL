@@ -1,0 +1,8 @@
+{
+    // Cas 1 : Cast du float vers un int pour effectuer un modulo
+    float x = 5.75;
+    int y = 2;
+    int result = (int)(x) % y;
+    println(result);
+}
+

@@ -1,0 +1,23 @@
+// Description : 
+// Test de polymorphisme avec une référence de type parent.
+//
+// Résultat : 
+// Affiche "Bonjour de l'enfant !" sur le terminal.
+//
+
+class Parent {
+    void bonjour() {
+        println("Bonjour du parent !");
+    }
+}
+
+class Child extends Parent {
+    void bonjour() {
+        println("Bonjour de l'enfant !");
+    }
+}
+
+{
+    Parent ref = new Child();
+    ref.bonjour();
+}

@@ -1,0 +1,17 @@
+//Description : 
+//  acces a un champ non visible pour la classe B 
+
+//Resultat : 
+//  Error :16:9: On ne peut pas accéder à  l'attribut x dans main car il s'agit d'un attribut protected !
+
+class A{
+	protected float x;
+}
+class B{
+	A a;
+	
+}
+{
+	B b=new B();
+	float k=b.a.x;
+}

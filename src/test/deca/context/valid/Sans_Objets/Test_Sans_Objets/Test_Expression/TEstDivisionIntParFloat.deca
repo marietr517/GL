@@ -1,0 +1,9 @@
+//gl54
+//test valide pour une division de int par float 
+
+{
+    int i = 3 ;
+    float x = 3.45 ;
+    println(i/x);
+    
+}

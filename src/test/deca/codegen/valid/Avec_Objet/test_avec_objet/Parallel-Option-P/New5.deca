@@ -1,0 +1,15 @@
+//on va tester la génération avec l'option -P
+class A {
+    int x = 5;
+}
+
+class B {
+    A a=null;
+}
+
+{
+    B b = new B();
+    
+    b.a = new A(); 
+    println(b.a.x); // Devrait afficher 5
+}

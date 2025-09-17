@@ -1,0 +1,10 @@
+Entrée dans le premier while
+Entrée dans le premier while
+Entrée dans le deuxième while
+Entrée dans le deuxième while
+Entrée dans le deuxième while
+Entrée dans le quatrième while
+Entrée dans le quatrième while
+Entrée dans le quatrième while
+Entrée dans le cinquième while
+Entrée dans le cinquième while

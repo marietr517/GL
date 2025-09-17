@@ -1,0 +1,8 @@
+//gl54
+// test invalid avec une somme de float est string 
+{
+    
+    println(3.53 + "Texte");
+
+    //doit generer une  erreur 
+}

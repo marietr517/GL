@@ -1,0 +1,13 @@
+// Description:
+//    Test de comparaison > entre des floats littéraux.
+//
+// Résultats:
+//    false
+
+{
+    if (0.2 >= 1.2) {
+        println("true");
+    } else {
+        println("false");
+    }
+}

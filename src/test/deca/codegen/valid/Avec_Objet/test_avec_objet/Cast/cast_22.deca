@@ -1,0 +1,18 @@
+// Description : 
+// Conversion explicite d'un float vers un int lors d'un calcul.
+//
+// Résultat : 
+// Affiche "Résultat : 8" sur le terminal.
+
+class Calculateur {
+    float valeur = 8.5;
+
+    int obtenirEntier() {
+        return (int)(valeur);
+    }
+}
+
+{
+    Calculateur c = new Calculateur();
+    println("Résultat : " , c.obtenirEntier());
+}

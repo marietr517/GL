@@ -1,0 +1,18 @@
+{
+    boolean bool1 = true;
+    boolean bool2 = false;
+    
+    print("Not true = " );
+    if(!bool1){
+        println ("  true");
+    } else{
+        println("false");
+    }
+
+    print("Not false = ");
+    if(!bool2){
+        print ("true");
+    } else{
+        print("false");
+    }
+}

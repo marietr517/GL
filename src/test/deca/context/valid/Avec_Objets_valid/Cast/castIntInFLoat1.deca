@@ -1,0 +1,10 @@
+// Description :
+//      Cast implicite d'un int vers un float dans une expression
+//
+// Résultat :
+//      ok
+
+{
+    int x = 5;
+    float result = x + 3.5;
+}

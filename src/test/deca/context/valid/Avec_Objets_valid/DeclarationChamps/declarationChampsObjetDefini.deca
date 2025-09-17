@@ -1,0 +1,12 @@
+// Description :
+//    Déclaration et initialisation de champs de type objet défini.
+//
+// Résultats :
+//    Compilation réussie.
+
+class A {}
+
+class B {
+    A objetA;      // Champ de type objet défini par la classe A
+    Object objetY; // Champ de type Object
+}

@@ -1,0 +1,11 @@
+// Description : 
+// Cast de null en une classe spécifique.
+//
+// Résultat : 
+// Aucun affichage car aucun accès aux champs ou méthodes.
+
+class Classe {}
+
+{
+    Classe obj = (Classe)(null);
+}

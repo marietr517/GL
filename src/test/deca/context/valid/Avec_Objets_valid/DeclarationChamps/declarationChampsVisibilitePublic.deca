@@ -1,0 +1,11 @@
+// Description :
+//    Déclaration de champs avec visibilité par défaut (package-private).
+//
+// Résultats :
+//    Compilation réussie.
+
+class A {
+    int entier;
+    float decimal = 1.0f;
+    boolean actif;
+}

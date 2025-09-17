@@ -1,0 +1,19 @@
+// Description : 
+// Cast pour utiliser une méthode spécifique.
+//
+// Résultat : 
+// Affiche "Méthode spécifique à Fille" sur le terminal.
+
+class Parent {}
+
+class Fille extends Parent {
+    void afficher() {
+        println("Méthode spécifique à Fille");
+    }
+}
+
+{
+    Parent p = new Fille();
+    Fille f = (Fille)(p);
+    f.afficher();
+}

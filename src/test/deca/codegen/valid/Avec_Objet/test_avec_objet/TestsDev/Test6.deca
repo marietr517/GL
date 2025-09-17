@@ -1,0 +1,185 @@
+class Shape {
+    float area;
+    float perimeter;
+
+    void computeArea() {
+        area = 0.0;
+    }
+
+    void computePerimeter() {
+        perimeter = 0.0;
+    }
+
+    void describe() {
+        println("Shape: Area = ", area, ", Perimeter = ", perimeter);
+    }
+}
+
+class Circle extends Shape {
+    float radius;
+
+    void setRadius(float r) {
+        radius = r;
+    }
+
+    float getRadius() {
+        return radius;
+    }
+
+    void computeArea() {
+        area = 3.14 * radius * radius;
+    }
+
+    void computePerimeter() {
+        perimeter = 2 * 3.14 * radius;
+    }
+
+    void describe() {
+        println("Circle: Radius = ", radius, ", Area = ", area, ", Perimeter = ", perimeter);
+    }
+}
+
+class Rectangle extends Shape {
+    float length;
+    float width;
+
+    void setDimensions(float l, float w) {
+        length = l;
+        width = w;
+    }
+
+    void computeArea() {
+        area = length * width;
+    }
+
+    void computePerimeter() {
+        perimeter = 2 * (length + width);
+    }
+
+    void describe() {
+        println("Rectangle: Length = ", length, ", Width = ", width, ", Area = ", area, ", Perimeter = ", perimeter);
+    }
+}
+
+class Triangle extends Shape {
+    float base;
+    float height;
+    float sideA;
+    float sideB;
+
+    void setDimensions(float b, float h, float a, float sB) {
+        base = b;
+        height = h;
+        sideA = a;
+        sideB = sB;
+    }
+
+    void computeArea() {
+        area = (base * height) / 2;
+    }
+
+    void computePerimeter() {
+        perimeter = base + sideA + sideB;
+    }
+
+    void describe() {
+        println("Triangle: Base = ", base, ", Height = ", height, ", Area = ", area, ", Perimeter = ", perimeter);
+    }
+}
+
+class AdvancedShape extends Rectangle {
+    float diagonal;
+
+    void computeDiagonal() {
+        float lengthSquared;
+        float widthSquared;
+        float estimate;
+        float epsilon;
+
+        lengthSquared = length * length;
+        widthSquared = width * width;
+        diagonal = lengthSquared + widthSquared;
+
+        // Approximation de la racine carrée avec Newton-Raphson
+        estimate = diagonal / 2;  // Première estimation
+        epsilon = 0.0001;        // Précision souhaitée
+
+        while ((estimate * estimate) - diagonal > epsilon || diagonal - (estimate * estimate) > epsilon) {
+            estimate = (estimate + diagonal / estimate) / 2;
+        }
+
+        diagonal = estimate;
+    }
+
+    void describe() {
+        computeDiagonal();
+        println("Advanced Rectangle: Length = ", length, ", Width = ", width, ", Diagonal = ", diagonal, ", Area = ", area, ", Perimeter = ", perimeter);
+    }
+}
+
+{
+    Shape shape;
+    Circle circle;
+    Rectangle rectangle;
+    Triangle triangle;
+    AdvancedShape advancedRectangle;
+     int counter;
+     AdvancedShape castedShape;
+
+    circle = new Circle();
+    rectangle = new Rectangle();
+    triangle = new Triangle();
+    advancedRectangle = new AdvancedShape();
+
+    println("Initialization and calculations:");
+
+    circle.setRadius(5.0);
+    circle.computeArea();
+    circle.computePerimeter();
+    circle.describe();
+
+    rectangle.setDimensions(10.0, 5.0);
+    rectangle.computeArea();
+    rectangle.computePerimeter();
+    rectangle.describe();
+
+    triangle.setDimensions(6.0, 4.0, 5.0, 7.0);
+    triangle.computeArea();
+    triangle.computePerimeter();
+    triangle.describe();
+
+    advancedRectangle.setDimensions(8.0, 6.0);
+    advancedRectangle.computeArea();
+    advancedRectangle.computePerimeter();
+    advancedRectangle.describe();
+
+    println("Polymorphism and casting:");
+    shape = circle;
+    shape.describe();
+
+    shape = rectangle;
+    shape.describe();
+
+    if (shape instanceof AdvancedShape) {
+        
+        castedShape = (AdvancedShape)(shape);
+        castedShape.describe();
+    } else {
+        println("Shape is not an advanced rectangle.");
+    }
+
+    println("Loop and complex computation:");
+   
+    counter = 0;
+
+    while (counter < 3) {
+        println("Iteration ", counter);
+        triangle.setDimensions(counter * 2.0, counter * 3.0, counter + 2.0, counter + 3.0);
+        triangle.computeArea();
+        triangle.computePerimeter();
+        triangle.describe();
+        counter = counter + 1;
+    }
+
+    println("End of program.");
+}

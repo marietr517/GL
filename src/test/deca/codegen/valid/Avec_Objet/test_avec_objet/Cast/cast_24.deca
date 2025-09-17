@@ -1,0 +1,20 @@
+// Description : 
+// Cast multiple entre float et int.
+//
+// Résultat : 
+// Affiche "Entier : 7, Flottant : 7.0" sur le terminal.
+
+class Conversion {
+    float valFloat = 7.9;
+
+    void afficherConversions() {
+        int entier = (int)(valFloat);
+        float retourFloat = (float)(entier);
+        println("Entier : " , entier , ", Flottant : " , retourFloat);
+    }
+}
+
+{
+    Conversion obj = new Conversion();
+    obj.afficherConversions();
+}

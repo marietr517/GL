@@ -1,0 +1,19 @@
+// Description:
+//    Test d'affichage et de constantess
+//
+// Résultats:
+//    2.50000e+00
+//    42
+//    Texte exemple
+//    8
+//    2.00000e+01
+
+{
+    int a = 8;
+    float b = 2.5;
+    println(2.5);
+    println(42);
+    println("Texte exemple @%***#!");
+    println(a);
+    println(a * b);
+}

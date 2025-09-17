@@ -1,0 +1,9 @@
+//gl54
+//test valide pour une expresssion de bool and bool
+
+{
+    boolean t = true ; 
+    boolean f = false ; 
+    boolean a=t && f ;
+
+}

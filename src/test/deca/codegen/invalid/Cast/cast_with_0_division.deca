@@ -1,0 +1,13 @@
+// Description : 
+// Cast d'un `float` vers `int`, suivi d'une division par zéro.
+//
+// Résultat : 
+// Erreur d'exécution : division par zéro.
+
+class Test {
+    int x = (int)(3.5) / 0; // Cast valide mais erreur à l'exécution
+}
+
+{
+    Test a = new Test();
+}

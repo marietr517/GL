@@ -1,0 +1,6 @@
+//gl54
+// test invalide pour une declaration avec un type mais sans identifiant 
+
+{
+    int ;
+}

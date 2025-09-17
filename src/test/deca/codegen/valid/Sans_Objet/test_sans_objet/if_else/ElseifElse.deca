@@ -1,0 +1,10 @@
+{
+    int a = -5;
+    if (a > 0) {
+        println("Resultat positif");
+    } else if (a == 0) {
+        println("Resultat null");
+    } else {
+        println("Resultat negatif");
+    }
+}

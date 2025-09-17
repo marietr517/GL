@@ -1,0 +1,15 @@
+{
+    int i = 0, j = 0;
+    while (i < 3) {
+        j = 0;
+        while (j < 3) {
+            if (i == j) {
+                println("Les indices i et j sont égaux : i=", i, " j=", j);
+            } else {
+                println("Les indices i et j sont différents : i=", i, " j=", j);
+            }
+            j=j+1;
+        }
+        i=i+1;
+    }
+}
